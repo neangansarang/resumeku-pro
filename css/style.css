@@ -22,13 +22,15 @@
     --border:     var(--stone-200);
     --white:      #ffffff;
     --shadow:     0 12px 40px rgba(30,26,22,0.10), 0 4px 16px rgba(30,26,22,0.07);
+
+    --body-pad-x: 272px;
   }
 
   body {
     font-family: 'Inter', sans-serif;
     background: #e4e0d8;
     min-height: 100vh;
-    padding: 32px 272px 32px;
+    padding: 32px var(--body-pad-x);
     color: var(--text);
     background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221920%22%20height%3D%221080%22%20viewBox%3D%220%200%201920%201080%22%3E%0A%3Ctext%20x%3D%22192%22%20y%3D%22108%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%20192%20108%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%22576%22%20y%3D%22108%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%20576%20108%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%22960%22%20y%3D%22108%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%20960%20108%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%221344%22%20y%3D%22108%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%201344%20108%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%221728%22%20y%3D%22108%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%201728%20108%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%22192%22%20y%3D%22324%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%20192%20324%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%22576%22%20y%3D%22324%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%20576%20324%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%22960%22%20y%3D%22324%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%20960%20324%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%221344%22%20y%3D%22324%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%201344%20324%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%221728%22%20y%3D%22324%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%201728%20324%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%22192%22%20y%3D%22540%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%20192%20540%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%22576%22%20y%3D%22540%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%20576%20540%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%22960%22%20y%3D%22540%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%20960%20540%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%221344%22%20y%3D%22540%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%201344%20540%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%221728%22%20y%3D%22540%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%201728%20540%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%22192%22%20y%3D%22756%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%20192%20756%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%22576%22%20y%3D%22756%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%20576%20756%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%22960%22%20y%3D%22756%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%20960%20756%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%221344%22%20y%3D%22756%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%201344%20756%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%221728%22%20y%3D%22756%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%201728%20756%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%22192%22%20y%3D%22972%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%20192%20972%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%22576%22%20y%3D%22972%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%20576%20972%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%22960%22%20y%3D%22972%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%20960%20972%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%221344%22%20y%3D%22972%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%201344%20972%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3Ctext%20x%3D%221728%22%20y%3D%22972%22%20font-family%3D%22%27Open%20Sans%27%2C%27Helvetica%20Neue%27%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20fill%3D%22%23d4cfc7%22%20fill-opacity%3D%220.3%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-30%201728%20972%29%22%20letter-spacing%3D%224%22%3ERESUMEKU%202026%3C/text%3E%0A%3C/svg%3E");
     background-repeat: no-repeat;
@@ -50,6 +52,20 @@
     box-shadow: var(--shadow);
     padding: 10px 22px;
     margin-bottom: 28px;
+    transition:
+      margin .45s cubic-bezier(.4, 0, .2, 1),
+      padding .45s cubic-bezier(.4, 0, .2, 1),
+      top .45s cubic-bezier(.4, 0, .2, 1),
+      border-radius .45s cubic-bezier(.4, 0, .2, 1),
+      box-shadow .45s ease;
+  }
+  /* State: navbar melebar full-bleed saat user scroll ke atas */
+  .navbar.expanded {
+    margin-inline: calc(-1 * var(--body-pad-x));
+    padding-inline: 40px;
+    border-radius: 0;
+    top: 0;
+    box-shadow: 0 10px 30px rgba(30, 26, 22, 0.14);
   }
   .nav-brand {
     font-family: 'Inter', sans-serif;
@@ -98,10 +114,15 @@
     display: block;
     animation: fadeIn .35s ease;
   }
-  #page-blog.page.active {
+  #page-blog.page.active,
+  #page-achieve.page.active {
     display: flex;
     justify-content: flex-end;
     animation: fadeIn .35s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .navbar { transition: none; }
   }
 
   @keyframes fadeIn {
@@ -122,22 +143,7 @@
     min-height: 1100px;
     position: relative;
   }
-  .cv-card::after {
-    content: '';
-    position: absolute;
-    bottom: 0; right: 0;
-    width: 52px; height: 52px;
-    background: linear-gradient(135deg,
-      var(--white) 44%,
-      var(--stone-300) 50%,
-      var(--stone-200) 56%,
-      var(--stone-50) 62%,
-      var(--white) 100%);
-    clip-path: polygon(100% 0, 100% 100%, 0 100%);
-    border-radius: 0 0 6px 0;
-    z-index: 10;
-    filter: drop-shadow(-2px -2px 4px rgba(0,0,0,0.12));
-  }
+
 
   .book-wrapper {
     display: flex;
@@ -197,12 +203,16 @@
     color: var(--sage);
   }
   .achieve-body { flex: 1; min-width: 0; }
+  .achieve-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1px 8px; }
   .achieve-title {
+    flex: 1 1 0;
     font-size: 13px;
     font-weight: 600;
     color: var(--stone-800);
     line-height: 1.4;
+    min-width: 0;
   }
+  .achieve-year { flex: 0 0 auto; margin-left: auto; font-size: 10.5px; color: var(--stone-500); white-space: nowrap; }
   .achieve-meta {
     font-size: 10.5px;
     color: var(--stone-500);
@@ -309,7 +319,7 @@
     color: var(--stone-500);
   }
 
-  .social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .social-grid { display: flex; flex-direction: column; gap: 7px; }
   .social-item {
     display: flex;
     align-items: center;
@@ -410,22 +420,31 @@
   }
   .exp-company { font-size: 11.5px; color: var(--stone-500); margin-bottom: 10px; }
   .exp-company i { color: var(--stone-400); font-size: 9px; margin-right: 4px; }
-  .exp-bullets { padding-left: 13px; }
+  .exp-sub-title { font-size: 11px; font-weight: 600; color: var(--stone-700); margin-bottom: 4px; margin-top: 8px; text-transform: uppercase; letter-spacing: 0.3px; }
+  .exp-bullets { padding-left: 13px; margin-left: 15px; }
   .exp-bullets li { font-size: 11.5px; color: var(--stone-600); line-height: 1.7; margin-bottom: 2px; }
   .exp-divider { border: none; border-top: 1px dashed var(--stone-200); margin: 13px 0; }
 
   /* Education */
-  .edu-item { display: flex; gap: 14px; margin-bottom: 13px; }
+  .edu-item { display: flex; gap: 8px; margin-bottom: 13px; }
   .edu-year {
-    font-size: 10.5px;
-    color: var(--stone-500);
-    font-weight: 500;
-    background: var(--stone-100);
-    border: 1px solid var(--stone-200);
+    font-size: 10px;
+    color: var(--stone-600);
+    font-weight: 600;
+    background: var(--stone-200);
+    border: 1px solid var(--stone-300);
     padding: 2px 8px;
-    border-radius: 4px;
+    border-radius: 5px;
     white-space: nowrap;
+    flex-shrink: 0;
     align-self: flex-start;
+  }
+  .edu-content { flex: 1; }
+  .edu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
   }
   .edu-school {
     font-size: 13px;
@@ -433,38 +452,20 @@
     color: var(--stone-800);
     font-family: 'Inter', sans-serif;
     text-transform: uppercase;
-    display: flex;
-    justify-content: space-between;
   }
-  .edu-degree { font-size: 11.5px; color: var(--stone-500); margin-top: 2px; }
-  .edu-gpa { font-size: 10.5px; color: var(--sage); margin-top: 3px; }
-  .edu-item > div:last-child { flex: 1; }
-
-  /* Certifications */
-  .cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-  .cert-item {
-    background: var(--stone-50);
-    border: 1px solid var(--stone-200);
-    border-radius: 7px;
-    padding: 9px 11px;
-    display: flex;
-    gap: 9px;
-    align-items: flex-start;
+  .edu-dash {
+    flex: 1;
+    min-width: 12px;
+    border-bottom: 1px dashed var(--stone-300);
+    align-self: center;
   }
-  .cert-icon {
-    width: 28px; height: 28px;
-    border-radius: 5px;
-    background: var(--stone-200);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
+  .edu-degree {
+    font-size: 11.5px;
     color: var(--stone-500);
-    flex-shrink: 0;
+    text-align: right;
+    white-space: nowrap;
   }
-  .cert-name { font-size: 11px; font-weight: 600; color: var(--stone-700); line-height: 1.3; }
-  .cert-issuer { font-size: 10px; color: var(--stone-400); margin-top: 2px; }
-  .cert-year { font-size: 9.5px; color: var(--sage); margin-top: 2px; }
+  .edu-gpa { font-size: 10.5px; color: var(--sage); margin-top: 3px; }
 
   /* Projects */
   .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
@@ -490,7 +491,7 @@
 
   /* ── BLOG PAGE ── */
   .blog-page { margin: 0 0px; }
-  .blog-page.has-detail .blog-grid { flex: 3; grid-template-columns: 1fr; }
+  .blog-page.has-detail .blog-grid { flex: 2 1 0%; grid-template-columns: 1fr; }
   .blog-header {
     background: var(--stone-800);
     border-radius: 8px;
@@ -537,6 +538,19 @@
     object-fit: cover;
     display: block;
   }
+  /* Thumbnail ikon (halaman Achieve & Contribute) */
+  .blog-thumb-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--stone-800);
+    border-bottom: 1px solid var(--stone-700);
+  }
+  .blog-thumb-icon i {
+    font-size: 38px;
+    color: var(--sage-mid);
+  }
+  .blog-card:hover .blog-thumb-icon i { color: var(--stone-100); }
   .blog-card-body { padding: 14px; }
   .blog-category {
     font-size: 9.5px;
@@ -566,7 +580,7 @@
   /* ── POST DETAIL (inline, no modal) ── */
   .post-detail-wrap {
     display: none;
-    flex: 7;
+    flex: 290%;
     min-width: 0;
     flex-direction: column;
   }
@@ -630,33 +644,36 @@
   /* ── RESPONSIVE — TABLET & DESKTOP (skip mobile) ── */
 
   @media (max-width: 1550px) {
-    body { padding: 32px 100px; }
+    body { --body-pad-x: 100px; }
     .book-wrapper { flex-wrap: wrap; gap: 20px; }
     .cv-card { width: 100%; flex-shrink: 1; }
     .cv-card-right { width: 100%; }
   }
 
   @media (max-width: 1200px) {
-    body { padding: 32px 60px; }
+    body { --body-pad-x: 60px; }
     .nav-brand { width: auto; }
     .blog-grid { grid-template-columns: repeat(3, 1fr); }
   }
 
   @media (max-width: 900px) {
-    body { padding: 24px 32px; }
+    body { --body-pad-x: 32px; padding: 24px var(--body-pad-x); }
     .blog-grid { grid-template-columns: repeat(2, 1fr); }
     .blog-layout { flex-direction: column; }
     .blog-page.has-detail .blog-grid { flex: none; width: 100%; }
     .post-detail-wrap { flex: none; width: 100%; }
-    .cert-grid { grid-template-columns: 1fr; }
     .project-grid { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 768px) {
-    body { padding: 20px; }
+    body { --body-pad-x: 20px; padding: 20px var(--body-pad-x); }
     .navbar { padding: 10px 16px; }
+    .navbar.expanded { padding-inline: 20px; }
     .cv-card { grid-template-columns: 1fr; }
     .sidebar { border-right: none; border-bottom: 1px solid var(--stone-200); }
     .profile-photo { width: 140px; height: 140px; }
     .main-header-name { font-size: 28px; }
   }
+
+/* Grid wrapper (blog & achieve) */
+.content-grid-section { margin-top: 0; width: 100%; }

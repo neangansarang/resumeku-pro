@@ -1,0 +1,315 @@
+{
+  "profile": {
+    "name": "Asep Septiadi",
+    "title": "System Analyst - 6+ Tahun Pengalaman - S1 Teknik Informatika",
+    "bio": "Saya adalah seorang Full Stack Developer berpengalaman dengan lebih dari 6 tahun membangun produk digital dari hulu ke hilir. Spesialisasi dalam pengembangan aplikasi web berbasis React dan Laravel, serta memiliki ketertarikan kuat pada arsitektur sistem yang skalabel dan pengalaman pengguna yang intuitif. Saya terbiasa bekerja dalam tim lintas fungsi dan mampu memimpin proyek dari tahap perencanaan hingga deployment produksi.",
+    "photo_path": "src/images/photo_profile.png"
+  },
+  "contact": {
+    "phone": "+62813 2409 1141",
+    "email": "septiadi.imail@gmail.com",
+    "location": "Jakasetia, Bekasi Selatan",
+    "whatsapp": "wa.me/6281324091141",
+    "telegram": "@aspsptyd"
+  },
+  "social_media": [
+    {
+      "platform": "LinkedIn",
+      "url": "https://linkedin.com/in/aspsptyd",
+      "icon": "fab fa-linkedin-in"
+    },
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/@tinytrickz",
+      "icon": "fab fa-youtube"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/sarangkamarang",
+      "icon": "fab fa-instagram"
+    },
+    {
+      "platform": "Twitter",
+      "url": "https://twitter.com/aspsptyd",
+      "icon": "fab fa-twitter"
+    },
+    {
+      "platform": "dev.to",
+      "url": "https://dev.to/aspsptyd",
+      "icon": "fab fa-dev"
+    }
+  ],
+  "skills": [
+    {
+      "name": "JavaScript",
+      "percentage": 90
+    },
+    {
+      "name": "PHP / Laravel",
+      "percentage": 85
+    },
+    {
+      "name": "React.js",
+      "percentage": 88
+    },
+    {
+      "name": "Node.js",
+      "percentage": 80
+    },
+    {
+      "name": "Python",
+      "percentage": 70
+    },
+    {
+      "name": "MySQL Database",
+      "percentage": 82
+    },
+    {
+      "name": "Linux",
+      "percentage": 98
+    },
+    {
+      "name": "HTML / CSS / Tailwind",
+      "percentage": 95
+    },
+    {
+      "name": "Git / CI-CD",
+      "percentage": 85
+    }
+  ],
+  "abilities": [
+    "Leadership",
+    "Project Management",
+    "Problem Solving",
+    "Komunikasi Aktif",
+    "Teamwork",
+    "Adaptif",
+    "Initiatif",
+    "Analisis Data",
+    "Agile / Scrum",
+    "Drafting"
+  ],
+  "experiences": [
+    {
+      "role": "System Analyst & Associate PM",
+      "company": "Goodeva Technology - Bekasi",
+      "period": "Jan 2026 - Des 2026",
+      "period_start": "Jan 2026",
+      "period_end": "Des 2026",
+      "description": "",
+      "job_desk": [
+        "Mengumpulkan, menganalisis, dan memformulasikan kebutuhan sistem dan fitur dari pengguna maupun stakeholder bisnis.",
+        "Menyusun dokumen spesifikasi teknis dan fungsional sistem secara detail dan terstruktur, serta membuat pemetaan alur sistem dalam bentuk flowchart, wireframe, dan dokumen pendukung lainnya.",
+        "Menyusun dan mengelola backlog pengembangan, termasuk menulis user stories, acceptance criteria, dan memprioritaskan task berdasarkan nilai bisnis dan kebutuhan pengguna.",
+        "Berkoordinasi aktif dengan tim desain, pengembang, QA, dan stakeholder untuk memastikan pengembangan fitur berjalan sesuai rencana dan standar kualitas.",
+        "Melakukan validasi awal terhadap fitur dan sistem yang dikembangkan, termasuk dukungan dalam proses UAT (User Acceptance Test), serta memberikan masukan untuk perbaikan.",
+        "Melakukan review hasil pengembangan sistem secara berkala, menganalisis masalah teknis, serta mengusulkan solusi atau perbaikan terhadap kendala yang ditemukan.",
+        "Menyusun dan memelihara dokumentasi teknis, fungsional, serta panduan penggunaan sistem agar selalu up-to-date dan mudah dipahami oleh tim terkait.",
+        "Mendukung Product Manager dalam perencanaan roadmap produk, riset pasar dan pengguna, serta evaluasi performa produk pasca-rilis.",
+        "Mengupayakan perbaikan proses secara berkelanjutan demi meningkatkan kualitas produk dan mencapai stabilitas sistem, termasuk target zero major bug.",
+        "Menjadi penghubung antara kebutuhan bisnis dan solusi teknis, memastikan semua pihak memiliki pemahaman yang sama terhadap arah dan tujuan pengembangan."
+      ],
+      "achievements": [
+        "Meningkatkan Performa Testing dengan Tools Checklist Test Case yang Terstruktur dengan Menghitung Proses Testnya"
+      ]
+    },
+    {
+      "role": "Team Lead - Divisi Product & Implementation",
+      "company": "Goodeva Technology - Bekasi",
+      "period": "Jan 2025 - Jan 2026",
+      "period_start": "Jan 2025",
+      "period_end": "Jan 2026",
+      "description": "",
+      "job_desk": [],
+      "achievements": []
+    },
+    {
+      "role": "Team Lead - Divisi Mobile Engineer",
+      "company": "Goodeva Technology - Bekasi",
+      "period": "Nov 2024 - Jan 2025",
+      "period_start": "Nov 2024",
+      "period_end": "Jan 2025",
+      "description": "",
+      "job_desk": [],
+      "achievements": []
+    },
+    {
+      "role": "React Native Engineer",
+      "company": "Goodeva Technology - Bekasi",
+      "period": "Jun 2023 - Feb 2024",
+      "period_start": "Jun 2023",
+      "period_end": "Feb 2024",
+      "description": "",
+      "job_desk": [],
+      "achievements": []
+    },
+    {
+      "role": "Android Developer",
+      "company": "Goodeva Technology - Bekasi",
+      "period": "Jun 2021 - Jun 2023",
+      "period_start": "Jun 2021",
+      "period_end": "Jun 2023",
+      "description": "",
+      "job_desk": [],
+      "achievements": []
+    },
+    {
+      "role": "Staff Programmer",
+      "company": "SMK Islam Rabbaanii Islamic School - Cikarang",
+      "period": "Jul 2019 - Juni 2021",
+      "period_start": "Jul 2019",
+      "period_end": "Juni 2021",
+      "description": "",
+      "job_desk": [
+        "Mengembangkan aplikasi Android untuk sistem pemesanan menu kafe yang terintegrasi dengan fitur barcode/QR code scanning guna mempercepat proses pemesanan pelanggan.",
+        "Membangun aplikasi pemesanan tiket wisata, mulai dari analisis kebutuhan, implementasi fitur, hingga pengujian aplikasi sebelum rilis.",
+        "Mengembangkan sistem presensi siswa berbasis Android menggunakan barcode scanning untuk meningkatkan akurasi dan efisiensi pencatatan kehadiran.",
+        "Merancang dan mengimplementasikan antarmuka (UI) serta alur pengguna (UX) agar aplikasi mudah digunakan dan memberikan pengalaman pengguna yang optimal.",
+        "Mengintegrasikan aplikasi dengan database dan REST API untuk proses autentikasi, pengelolaan data, serta sinkronisasi informasi secara real-time.",
+        "Melakukan debugging, troubleshooting, dan optimalisasi performa aplikasi guna memastikan stabilitas dan kualitas sistem.",
+        "Berkolaborasi dengan tim analis, desainer, dan penguji dalam proses pengembangan perangkat lunak menggunakan tahapan Software Development Life Cycle (SDLC).",
+        "Menyusun dokumentasi teknis, struktur database, dan dokumentasi API untuk mendukung proses pengembangan serta pemeliharaan aplikasi.",
+        "Melaksanakan pengujian fungsional (functional testing) dan memperbaiki bug berdasarkan hasil User Acceptance Testing (UAT) maupun masukan pengguna."
+      ],
+      "achievements": [
+        "Berhasil menyelesaikan tiga proyek utama, yaitu Aplikasi Pemesanan Menu Kafe berbasis Android dengan Barcode Scanner, Aplikasi Pemesanan Tiket Wisata, dan Aplikasi Presensi Siswa berbasis Barcode Scanner sesuai target pengembangan."
+      ]
+    },
+    {
+      "role": "Teacher & Staff Programmer",
+      "company": "SMK Islam Rabbaanii Islamic School - Cikarang",
+      "period": "Jul 2016 - Jul 2019",
+      "period_start": "Jul 2016",
+      "period_end": "Jul 2019",
+      "description": "",
+      "job_desk": [
+        "Menyusun silabus, modul pembelajaran, dan materi praktik pengembangan aplikasi sesuai kurikulum SMK dan kebutuhan industri.",
+        "Mengajar konsep pemrograman dasar hingga lanjutan, termasuk Object-Oriented Programming (OOP), struktur data, algoritma, dan software engineering.",
+        "Membimbing siswa dalam pengembangan aplikasi berbasis web, mobile, maupun desktop menggunakan metodologi pengembangan perangkat lunak.",
+        "Mengarahkan siswa dalam penerapan Software Development Life Cycle (SDLC), mulai dari analisis kebutuhan, perancangan, implementasi, pengujian, hingga deployment.",
+        "Melatih siswa menggunakan tools dan teknologi pengembangan seperti Git, GitHub, database relasional, framework, serta IDE untuk membangun aplikasi yang memenuhi standar industri.",
+        "Melakukan review kode (code review), debugging, serta memberikan bimbingan terkait penerapan clean code dan best practice dalam pengembangan perangkat lunak.",
+        "Mengevaluasi hasil proyek pengembangan aplikasi siswa melalui penilaian fungsionalitas, kualitas kode, dokumentasi, dan presentasi proyek.",
+        "Membimbing siswa dalam penyelesaian tugas akhir, project-based learning, dan persiapan kompetisi atau uji kompetensi keahlian (UKK) di bidang pengembangan aplikasi.",
+        "Mengembangkan media pembelajaran, studi kasus, dan proyek simulasi yang mencerminkan kebutuhan dunia industri agar meningkatkan kompetensi praktis siswa.",
+        "Berkolaborasi dengan tim guru dan mitra industri untuk menyelaraskan materi pembelajaran dengan perkembangan teknologi dan kebutuhan pasar kerja."
+      ],
+      "achievements": [
+        "Membimbing maks 20 siswa (1 kelas) dalam pengembangan proyek aplikasi berbasis web dan mobile setiap tahun.",
+        "Meningkatkan tingkat kelulusan Uji Kompetensi Keahlian (UKK) hingga lebih dari 95%.",
+        "Mengembangkan lebih dari 20 modul praktikum pengembangan aplikasi yang digunakan sebagai bahan ajar.",
+        "Membimbing siswa menghasilkan aplikasi yang digunakan sebagai proyek internal sekolah.",
+        "Mengimplementasikan pembelajaran Project-Based Learning (PjBL) sehingga siswa memiliki portofolio aplikasi sebelum lulus.",
+        "Membimbing siswa membuat buku hasil belajar selama 2 semester (ganjil & genap)"
+      ]
+    },
+    {
+      "role": "STAFF IT SUPPORT",
+      "company": "Kampus STT Pelita Bangsa - Cikarang",
+      "period": "Feb 2015 - Jul 2017",
+      "period_start": "Feb 2015",
+      "period_end": "Jul 2017",
+      "description": "",
+      "job_desk": [
+        "Support Maintenance PC Lab Komputer Kampus",
+        "Troubleshot Jaringan, Komputer Server dan PC Lab hingga Staff Kampus",
+        "Berkoordinasi dengan Dosen IT Kampus terkait Plan Pengerjaan hingga Eksekusi lapangan",
+        "Membantu Dosen menjadi Dosen Pembimbing Kelas"
+      ],
+      "achievements": [
+        "Troubleshot Jaringan, PC Lab hingga Staff Kampus hingga Operasional Berjalan dengan Lancar",
+        "Membantu Dosen IT Kampus dalam Pengerjaan Proyek-proyek Installasi Jaringan hingga Installasi PC Lab Kampus"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Teknik Otomotif",
+      "institution": "SMKI Al-Muhajirin Boarding School Cikarang",
+      "gpa": "Nilai rata-rata 89",
+      "period": "2010 - 2013",
+      "description": ""
+    },
+    {
+      "degree": "S1 - Teknik Informatika",
+      "institution": "STT Pelita Bangsa Cikarang",
+      "gpa": "IPK 3.00",
+      "period": "2013 - 2017",
+      "description": ""
+    }
+  ],
+  "projects": [
+    {
+      "name": "LMS – Learning Platform",
+      "description": "Platform e-learning dengan kursus video, kuis interaktif, sertifikat, dan sistem tracking progres siswa.",
+      "tech_stack": "PHP, MySQL, FFmpeg",
+      "link": ""
+    },
+    {
+      "name": "CI/CD Pipeline Tool",
+      "description": "Alat otomasi deployment berbasis Docker dan GitHub Actions untuk mempercepat proses rilis dari 4 jam menjadi 15 menit.",
+      "tech_stack": "Docker, GitHub Actions, Bash",
+      "link": ""
+    },
+    {
+      "name": "Telemedicine App",
+      "description": "Aplikasi konsultasi dokter online dengan video call, resep digital, dan integrasi apotek untuk 50K+ pengguna aktif.",
+      "tech_stack": "React Native, WebRTC, Firebase",
+      "link": ""
+    },
+    {
+      "name": "HR Management System",
+      "description": "Sistem manajemen SDM meliputi absensi, penggajian, penilaian kinerja, dan manajemen cuti berbasis web.",
+      "tech_stack": "Vue.js, Node.js, PostgreSQL",
+      "link": ""
+    },
+    {
+      "name": "E-Commerce Platform",
+      "description": "Platform belanja online lengkap dengan fitur multi-vendor, payment gateway, dan dashboard analitik real-time untuk seller.",
+      "tech_stack": "Laravel, React, MySQL",
+      "link": ""
+    }
+  ],
+  "awards": [
+    {
+      "name": "AWS Certified Cloud Practitioner",
+      "issuer": "Amazon Web Services",
+      "year": "2023",
+      "year_start": "2023",
+      "year_end": "2026"
+    },
+    {
+      "name": "Best Developer Award 2024",
+      "issuer": "PT Tech Innovasi",
+      "year": "2024",
+      "year_start": "2024",
+      "year_end": "2027"
+    }
+  ],
+  "personal_data": [
+    {
+      "label": "Tanggal Lahir",
+      "value": "1994-09-21",
+      "icon": "fas fa-cake-candles",
+      "type": "date"
+    },
+    {
+      "label": "Umur",
+      "value": "",
+      "icon": "fas fa-hourglass-half",
+      "type": "age"
+    },
+    {
+      "label": "Tempat Lahir",
+      "value": "Indramayu, Jawa Barat",
+      "icon": "fas fa-map-marker-alt",
+      "type": "text"
+    },
+    {
+      "label": "Domisili",
+      "value": "Bekasi",
+      "icon": "fas fa-house",
+      "type": "text"
+    }
+  ]
+}
