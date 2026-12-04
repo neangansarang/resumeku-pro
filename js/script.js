@@ -57,7 +57,7 @@ function renderSection(key) {
 
 // Badge filter (rendered in dedicated container above grid)
   if (cfg.filters) {
-    const opts = [{ v: 'all', l: 'SEMUA' }].concat(cfg.filters.map(f => ({ v: f, l: f.toUpperCase() })));
+    const opts = [{ v: 'all', l: 'FILTER ALL' }].concat(cfg.filters.map(f => ({ v: f, l: f.toUpperCase() })));
     const filterHtml = `<div class="blog-filter">` +
       opts.map(o => `<button type="button" class="filter-badge${activeFilter[key] === o.v ? ' active' : ''}" data-value="${o.v}"
         onclick="setFilter('${key}','${o.v}')">${o.l}</button>`).join('') +
@@ -134,6 +134,10 @@ function openPost(key, i) {
   // Show panel
   root.querySelector('.post-detail-wrap').classList.add('open');
   root.querySelector('.blog-page').classList.add('has-detail');
+  if (cfg.filterId) {
+    const filterSection = document.getElementById(cfg.filterId).closest('section');
+    if (filterSection) filterSection.classList.add('is-hidden');
+  }
   openSection = key;
 }
 
@@ -145,6 +149,10 @@ function closePost(key) {
 
   root.querySelector('.post-detail-wrap').classList.remove('open');
   root.querySelector('.blog-page').classList.remove('has-detail');
+  if (cfg.filterId) {
+    const filterSection = document.getElementById(cfg.filterId).closest('section');
+    if (filterSection) filterSection.classList.remove('is-hidden');
+  }
   root.querySelectorAll('.blog-card').forEach(c => {
     c.classList.remove('active', 'hide-card');
   });

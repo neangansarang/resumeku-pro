@@ -513,7 +513,7 @@
 
   /* ── BLOG PAGE ── */
   .blog-page { margin: 0 0px; }
-  .blog-page.has-detail .blog-grid { flex: 3; grid-template-columns: 1fr; }
+  .blog-page.has-detail .blog-grid { flex: 2 1 0%; grid-template-columns: 1fr; }
   .blog-header {
     background: var(--stone-800);
     border-radius: 8px;
@@ -602,7 +602,7 @@
   /* ── POST DETAIL (inline, no modal) ── */
   .post-detail-wrap {
     display: none;
-    flex: 7;
+    flex: 290%;
     min-width: 0;
     flex-direction: column;
   }
@@ -702,7 +702,11 @@
 .blog-filter { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; align-items: flex-start; }
 .filter-badge { padding: 4px 10px; border: 1px solid #d8d8d8; border-radius: 6px; background: #f7f7f7; cursor: pointer; font-size: 11px; font-weight: 600; letter-spacing: .4px; color: #555; line-height: 1.2; width: 120px; text-align: center; }
 .filter-badge:hover { background: #ececec; }
-.filter-badge.active { background: #2563a8; color: #fff; border-color: #2563a8; }
+.filter-badge.active { background: #2e2b28; color: #fff; border-color: #2563a8; }
 
 .achieve-filter-section { margin-bottom: 16px; }
 .achieve-grid-section { margin-top: 0; }
+
+.blog-card.hide-filtered { display: none; }
+
+.is-hidden { display: none; }
