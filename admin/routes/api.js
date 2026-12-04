@@ -241,35 +241,6 @@ router.delete('/education/:id', (req, res) => {
   res.json({ success: true });
 });
 
-// ─── Certifications ───
-router.get('/certifications', (req, res) => {
-  res.json(getDb().prepare('SELECT * FROM certifications ORDER BY sort_order').all());
-});
-
-router.post('/certifications', (req, res) => {
-  const { name, issuer, link } = req.body;
-  const db = getDb();
-  const maxOrder = db.prepare('SELECT COALESCE(MAX(sort_order), 0) + 1 AS next FROM certifications').get().next;
-  db.prepare('INSERT INTO certifications (name, issuer, link, sort_order) VALUES (?, ?, ?, ?)')
-    .run(name, issuer || '', link || '', maxOrder);
-  syncJson();
-  res.json({ success: true });
-});
-
-router.put('/certifications/:id', (req, res) => {
-  const { name, issuer, link } = req.body;
-  getDb().prepare('UPDATE certifications SET name = ?, issuer = ?, link = ? WHERE id = ?')
-    .run(name, issuer || '', link || '', req.params.id);
-  syncJson();
-  res.json({ success: true });
-});
-
-router.delete('/certifications/:id', (req, res) => {
-  getDb().prepare('DELETE FROM certifications WHERE id = ?').run(req.params.id);
-  syncJson();
-  res.json({ success: true });
-});
-
 // ─── Projects ───
 router.get('/projects', (req, res) => {
   res.json(getDb().prepare('SELECT * FROM projects ORDER BY sort_order').all());
@@ -305,19 +276,19 @@ router.get('/awards', (req, res) => {
 });
 
 router.post('/awards', (req, res) => {
-  const { name, issuer, year } = req.body;
+  const { name, issuer, year, year_start, year_end } = req.body;
   const db = getDb();
   const maxOrder = db.prepare('SELECT COALESCE(MAX(sort_order), 0) + 1 AS next FROM awards').get().next;
-  db.prepare('INSERT INTO awards (name, issuer, year, sort_order) VALUES (?, ?, ?, ?)')
-    .run(name, issuer || '', year || '', maxOrder);
+  db.prepare('INSERT INTO awards (name, issuer, year, year_start, year_end, sort_order) VALUES (?, ?, ?, ?, ?, ?)')
+    .run(name, issuer || '', year || '', year_start || '', year_end || '', maxOrder);
   syncJson();
   res.json({ success: true });
 });
 
 router.put('/awards/:id', (req, res) => {
-  const { name, issuer, year } = req.body;
-  getDb().prepare('UPDATE awards SET name = ?, issuer = ?, year = ? WHERE id = ?')
-    .run(name, issuer || '', year || '', req.params.id);
+  const { name, issuer, year, year_start, year_end } = req.body;
+  getDb().prepare('UPDATE awards SET name = ?, issuer = ?, year = ?, year_start = ?, year_end = ? WHERE id = ?')
+    .run(name, issuer || '', year || '', year_start || '', year_end || '', req.params.id);
   syncJson();
   res.json({ success: true });
 });

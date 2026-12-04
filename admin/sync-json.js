@@ -12,9 +12,8 @@ function syncJson() {
   const socialMedia = db.prepare('SELECT platform, url, icon FROM social_media ORDER BY sort_order').all();
   const skills = db.prepare('SELECT name, percentage FROM skills ORDER BY sort_order').all();
   const abilities = db.prepare('SELECT name FROM abilities ORDER BY id').all().map(a => a.name);
-  const certifications = db.prepare('SELECT name, issuer, link FROM certifications ORDER BY sort_order').all();
   const projects = db.prepare('SELECT name, description, tech_stack, link FROM projects ORDER BY sort_order').all();
-  const awards = db.prepare('SELECT name, issuer, year FROM awards ORDER BY sort_order').all();
+  const awards = db.prepare('SELECT name, issuer, year, year_start, year_end FROM awards ORDER BY sort_order').all();
   const personalData = db.prepare('SELECT label, value, icon, type FROM personal_data ORDER BY sort_order').all();
 
   const educationRows = db.prepare('SELECT * FROM education ORDER BY sort_order').all();
@@ -59,7 +58,6 @@ function syncJson() {
     abilities: abilities,
     experiences: experiences,
     education: education,
-    certifications: certifications,
     projects: projects,
     awards: awards,
     personal_data: personalData

@@ -87,7 +87,6 @@ body
     │       │       ├── .profile-text About me
     │       │       ├── .exp-item × N Work experience
     │       │       ├── .edu-item × N Education
-    │       │       ├── .cert-grid    Certifications (2-col grid)
     │       │       └── .project-grid Projects (2-col grid)
     │       │
     │       └── .cv-card-right       Right card (flex: 1)
@@ -204,7 +203,7 @@ To change the theme, update the variable values in `:root`.
 
 | Technique | Usage |
 |-----------|-------|
-| CSS Grid | `.cv-card` (two columns), `.cert-grid`, `.project-grid`, `.social-grid` |
+| CSS Grid | `.cv-card` (two columns), `.project-grid`, `.social-grid` |
 | Flexbox | `.book-wrapper`, `.cv-main`, `.exp-header`, `.blog-layout`, `.navbar` |
 | Sticky positioning | `.navbar` (`top: 20px`) |
 

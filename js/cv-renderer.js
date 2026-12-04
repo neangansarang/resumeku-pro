@@ -20,6 +20,14 @@ function formatDateID(iso) {
   return `${hari[d.getDay()]}, ${d.getDate()} ${bulan[d.getMonth()]} ${d.getFullYear()}`;
 }
 
+function formatPeriod(item) {
+  const start = item.year_start || '';
+  const end = item.year_end || '';
+  if (start && end) return `${start}-${end}`;
+  if (start || end) return start || end;
+  return item.year || '';
+}
+
 function renderSidebar(data) {
   const sidebar = document.getElementById('cv-sidebar');
   const p = data.profile || {};
@@ -101,7 +109,6 @@ function renderMain(data) {
   const p = data.profile || {};
   const exps = data.experiences || [];
   const edu = data.education || [];
-  const certs = data.certifications || [];
   const projects = data.projects || [];
 
   let html = '';
@@ -172,21 +179,6 @@ function renderMain(data) {
     html += `</div>`;
   }
 
-  // Certifications
-  if (certs.length) {
-    html += `<div><div class="main-section-title">// Sertifikat</div><div class="cert-grid">`;
-    certs.forEach(c => {
-      html += `<div class="cert-item">
-        <div class="cert-icon"><i class="fas fa-certificate"></i></div>
-        <div>
-          <div class="cert-name">${c.name}</div>
-          ${c.issuer ? `<div class="cert-issuer">${c.issuer}</div>` : ''}
-        </div>
-      </div>`;
-    });
-    html += `</div></div>`;
-  }
-
   // Projects
   if (projects.length) {
     html += `<div><div class="main-section-title">// Proyek</div><div class="project-grid">`;
@@ -215,11 +207,15 @@ function renderRight(data) {
 
   let html = `<div class="right-section"><div class="right-section-title">// Penghargaan & Sertifikasi</div>`;
   awards.forEach(a => {
+    const period = formatPeriod(a);
     html += `<div class="achieve-item">
       <div class="achieve-icon"><i class="fas fa-medal"></i></div>
       <div class="achieve-body">
-        <div class="achieve-title">${a.name}</div>
-        <div class="achieve-meta">${a.issuer ? a.issuer + (a.year ? ' · ' + a.year : '') : (a.year || '')}</div>
+        <div class="achieve-head">
+          <div class="achieve-title">${a.name}</div>
+          ${period ? `<div class="achieve-year">${period}</div>` : ''}
+        </div>
+        ${a.issuer ? `<div class="achieve-meta">${a.issuer}</div>` : ''}
         ${a.description ? `<div class="achieve-desc">${a.description}</div>` : ''}
       </div>
     </div>`;

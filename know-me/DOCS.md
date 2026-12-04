@@ -86,7 +86,6 @@ resume-asep/
 │       ├── abilities.html
 │       ├── experiences.html
 │       ├── education.html
-│       ├── certifications.html
 │       ├── projects.html
 │       └── awards.html
 │
@@ -121,9 +120,8 @@ resume-asep/
 | `experiences` | id, role, company, period_start, period_end, description, sort_order | Pengalaman kerja |
 | `experience_bullets` | id, experience_id, text, sort_order | Poin detail (CASCADE delete) |
 | `education` | id, degree, institution, gpa, period, description, sort_order | Pendidikan |
-| `certifications` | id, name, issuer, link, sort_order | Sertifikasi |
 | `projects` | id, name, description, tech_stack, link, sort_order | Proyek |
-| `awards` | id, name, issuer, year, sort_order | Penghargaan |
+| `awards` | id, name, issuer, year, year_start, year_end, sort_order | Penghargaan & sertifikasi |
 
 ### Relasi
 
@@ -236,15 +234,6 @@ Semua endpoint `API` membutuhkan session login (kecuali `/auth/login`).
 | `POST` | `/api/education` | Tambah (degree, institution, gpa, period, description) |
 | `PUT` | `/api/education/:id` | Update |
 | `DELETE` | `/api/education/:id` | Hapus |
-
-### Certifications
-
-| Method | Endpoint | Deskripsi |
-|---|---|---|
-| `GET` | `/api/certifications` | List semua |
-| `POST` | `/api/certifications` | Tambah (name, issuer, link) |
-| `PUT` | `/api/certifications/:id` | Update |
-| `DELETE` | `/api/certifications/:id` | Hapus |
 
 ### Projects
 
@@ -380,14 +369,11 @@ File `data/data.json` yang di-generate memiliki struktur berikut:
       "description": "Bandung"
     }
   ],
-  "certifications": [
-    { "name": "AWS Certified Solutions Architect", "issuer": "Amazon Web Services", "link": "" }
-  ],
   "projects": [
     { "name": "E-Commerce Platform", "description": "...", "tech_stack": "Laravel, React, MySQL", "link": "" }
   ],
   "awards": [
-    { "name": "Best Developer Award 2024", "issuer": "PT Tech Innovasi", "year": "2024" }
+    { "name": "Best Developer Award 2024", "issuer": "PT Tech Innovasi", "year": "2024", "year_start": "2024", "year_end": "2027" }
   ]
 }
 ```

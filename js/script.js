@@ -46,25 +46,12 @@ const achievements = [
 /* ── Section config: blog & achieve memakai struktur/kelas yang sama ── */
 const SECTIONS = {
   blog:    { items: () => posts,        gridId: 'blog-grid',     rootId: 'page-blog',    pfx: 'post-detail' },
-achieve: { items: () => achievements, gridId: 'achieve-grid', filterId: 'achieve-filter', rootId: 'page-achieve', pfx: 'achieve-detail',
-              filters: ['Achievement', 'Contribution'] }
+  achieve: { items: () => achievements, gridId: 'achieve-grid', rootId: 'page-achieve', pfx: 'achieve-detail' }
 };
 let openSection = null;
-const activeFilter = { blog: 'all', achieve: 'all' };
 
 function renderSection(key) {
   const cfg = SECTIONS[key];
-
-// Badge filter (rendered in dedicated container above grid)
-  if (cfg.filters) {
-    const opts = [{ v: 'all', l: 'FILTER ALL' }].concat(cfg.filters.map(f => ({ v: f, l: f.toUpperCase() })));
-    const filterHtml = `<div class="blog-filter">` +
-      opts.map(o => `<button type="button" class="filter-badge${activeFilter[key] === o.v ? ' active' : ''}" data-value="${o.v}"
-        onclick="setFilter('${key}','${o.v}')">${o.l}</button>`).join('') +
-      `</div>`;
-    const filterEl = document.getElementById(cfg.filterId);
-    if (filterEl) filterEl.innerHTML = filterHtml;
-  }
 
   document.getElementById(cfg.gridId).innerHTML = cfg.items().map((p, i) => `
     <div class="blog-card" onclick="openPost('${key}', ${i})">
@@ -78,40 +65,6 @@ function renderSection(key) {
         <div class="blog-card-meta"><i class="far fa-calendar-alt"></i>${p.date} &nbsp;·&nbsp; <i class="far fa-clock"></i>${p.readTime}</div>
       </div>
     </div>`).join('');
-
-  // Terapkan filter tersimpan (saat render ulang)
-  if (cfg.filters) applyFilter(key);
-}
-
-/* ── Filter kartu di area blog-grid ── */
-function setFilter(key, value) {
-  const cfg = SECTIONS[key];
-  if (!cfg.filters) return;
-
-  // Tutup panel detail dulu supaya tidak ada kartu tersembunyi yang panelnya masih terbuka
-  if (openSection === key) closePost(key);
-
-  activeFilter[key] = value;
-
-  // Update class active badge (scoped ke halaman section ini)
-  const root = document.getElementById(cfg.rootId);
-  root.querySelectorAll('.filter-badge').forEach(b => {
-    b.classList.toggle('active', b.getAttribute('data-value') === value);
-  });
-
-  applyFilter(key);
-}
-
-function applyFilter(key) {
-  const cfg = SECTIONS[key];
-  const value = activeFilter[key];
-  const root = document.getElementById(cfg.rootId);
-
-  root.querySelectorAll('.blog-card').forEach((card, idx) => {
-    const item = cfg.items()[idx];
-    const show = value === 'all' || (item && item.category === value);
-    card.classList.toggle('hide-filtered', !show);
-  });
 }
 
 function openPost(key, i) {
@@ -134,10 +87,6 @@ function openPost(key, i) {
   // Show panel
   root.querySelector('.post-detail-wrap').classList.add('open');
   root.querySelector('.blog-page').classList.add('has-detail');
-  if (cfg.filterId) {
-    const filterSection = document.getElementById(cfg.filterId).closest('section');
-    if (filterSection) filterSection.classList.add('is-hidden');
-  }
   openSection = key;
 }
 
@@ -149,10 +98,6 @@ function closePost(key) {
 
   root.querySelector('.post-detail-wrap').classList.remove('open');
   root.querySelector('.blog-page').classList.remove('has-detail');
-  if (cfg.filterId) {
-    const filterSection = document.getElementById(cfg.filterId).closest('section');
-    if (filterSection) filterSection.classList.remove('is-hidden');
-  }
   root.querySelectorAll('.blog-card').forEach(c => {
     c.classList.remove('active', 'hide-card');
   });

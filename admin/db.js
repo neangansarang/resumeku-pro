@@ -96,14 +96,6 @@ function initTables() {
       sort_order INTEGER NOT NULL DEFAULT 0
     );
 
-    CREATE TABLE IF NOT EXISTS certifications (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      name TEXT NOT NULL,
-      issuer TEXT NOT NULL DEFAULT '',
-      link TEXT NOT NULL DEFAULT '',
-      sort_order INTEGER NOT NULL DEFAULT 0
-    );
-
     CREATE TABLE IF NOT EXISTS projects (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       name TEXT NOT NULL,
@@ -118,6 +110,8 @@ function initTables() {
       name TEXT NOT NULL,
       issuer TEXT NOT NULL DEFAULT '',
       year TEXT NOT NULL DEFAULT '',
+      year_start TEXT NOT NULL DEFAULT '',
+      year_end TEXT NOT NULL DEFAULT '',
       sort_order INTEGER NOT NULL DEFAULT 0
     );
 
@@ -149,6 +143,24 @@ function initTables() {
   if (!cols.includes('telegram')) {
     db.exec("ALTER TABLE contact ADD COLUMN telegram TEXT NOT NULL DEFAULT ''");
   }
+
+  // Migrasi: tambahkan kolom tahun mulai/selesai jika belum ada
+  let awardsPeriodBaru = false;
+  const awardsCols = db.prepare('PRAGMA table_info(awards)').all().map(c => c.name);
+  ['year_start', 'year_end'].forEach(column => {
+    if (!awardsCols.includes(column)) {
+      db.exec(`ALTER TABLE awards ADD COLUMN ${column} TEXT NOT NULL DEFAULT ''`);
+      if (column === 'year_start') awardsPeriodBaru = true;
+    }
+  });
+
+  // Isi awal: tahun mulai mengikuti field year lama (hanya saat kolom baru dibuat)
+  if (awardsPeriodBaru) {
+    db.exec("UPDATE awards SET year_start = year WHERE year_start = '' AND year <> ''");
+  }
+
+  // Migrasi: hapus tabel certifications yang sudah tidak dipakai
+  db.exec('DROP TABLE IF EXISTS certifications');
 
   // Migrasi: hapus experience_bullets lama jika ada
   const tables = db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map(t => t.name);

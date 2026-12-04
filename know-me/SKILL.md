@@ -131,7 +131,6 @@ Padding `36px 30px`, flex column dengan `gap: 24px`. Berisi section-section:
 | Profil | `.profile-text` | Paragraf deskripsi diri |
 | Pengalaman kerja | `.exp-item` | Role, perusahaan, bullet poin |
 | Pendidikan | `.edu-item` | Tahun (badge), Sekolah (uppercase, Inter, kiri-kanan), gelar, IPK |
-| Sertifikat | `.cert-grid > .cert-item` | Grid 2 kolom, ikon + nama + issuer |
 | Proyek | `.project-grid > .project-item` | Grid 2 kolom, nama + deskripsi + tags |
 
 #### Template `exp-item` (pengalaman kerja):
@@ -170,18 +169,6 @@ Tahun pendidikan menggunakan style **badge** (sama seperti `.exp-period`). Nama 
 > `.edu-year` otomatis tampil sebagai badge (background, border, padding, radius).
 > `.edu-school` menggunakan Inter, uppercase, dan `display: flex; justify-content: space-between` untuk posisi kiri-kanan.
 > Inner `<div>` konten diberi `flex: 1` agar "KOTA" berada di ujung kanan.
-
-#### Template `cert-item` (sertifikat):
-```html
-<div class="cert-item">
-  <div class="cert-icon"><i class="fab fa-nama-ikon"></i></div>
-  <div>
-    <div class="cert-name">Nama Sertifikat</div>
-    <div class="cert-issuer">Lembaga Penerbit</div>
-    <div class="cert-year">YYYY</div>
-  </div>
-</div>
-```
 
 #### Template `project-item` (proyek):
 ```html
@@ -403,7 +390,6 @@ Ketika ingin mengupdate CV, periksa urutan ini:
 - [ ] **Kemampuan:** `.ability-tag` di sidebar
 - [ ] **Pengalaman:** `.exp-item` (terbaru di atas, hapus `<hr>` terakhir)
 - [ ] **Pendidikan:** `.edu-item` (tahun badge, sekolah uppercase kiri-kanan, gelar, IPK)
-- [ ] **Sertifikat:** `.cert-item` di `.cert-grid`
 - [ ] **Proyek:** `.project-item` di `.project-grid`
 - [ ] **Right card:** `.achieve-item`, `.interest-tag`, skill bar bahasa di `.cv-card-right`
 - [ ] **Blog:** tambah/edit objek di array `posts` di `js/script.js`

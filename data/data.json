@@ -210,8 +210,16 @@
       "period_start": "Feb 2015",
       "period_end": "Jul 2017",
       "description": "",
-      "job_desk": [],
-      "achievements": []
+      "job_desk": [
+        "Support Maintenance PC Lab Komputer Kampus",
+        "Troubleshot Jaringan, Komputer Server dan PC Lab hingga Staff Kampus",
+        "Berkoordinasi dengan Dosen IT Kampus terkait Plan Pengerjaan hingga Eksekusi lapangan",
+        "Membantu Dosen menjadi Dosen Pembimbing Kelas"
+      ],
+      "achievements": [
+        "Troubleshot Jaringan, PC Lab hingga Staff Kampus hingga Operasional Berjalan dengan Lancar",
+        "Membantu Dosen IT Kampus dalam Pengerjaan Proyek-proyek Installasi Jaringan hingga Installasi PC Lab Kampus"
+      ]
     }
   ],
   "education": [
@@ -228,33 +236,6 @@
       "gpa": "IPK 3.00",
       "period": "2013 - 2017",
       "description": ""
-    }
-  ],
-  "certifications": [
-    {
-      "name": "Professional Scrum Master I",
-      "issuer": "Scrum.org",
-      "link": "https://github.com/neangansarang/resumeku-pro"
-    },
-    {
-      "name": "CompTIA Security+",
-      "issuer": "CompTIA",
-      "link": ""
-    },
-    {
-      "name": "Meta React Developer",
-      "issuer": "Meta / Coursera",
-      "link": ""
-    },
-    {
-      "name": "Google Cloud Professional",
-      "issuer": "Google Cloud",
-      "link": ""
-    },
-    {
-      "name": "AWS Certified Solutions Architect",
-      "issuer": "Amazon Web Services",
-      "link": ""
     }
   ],
   "projects": [
@@ -291,24 +272,18 @@
   ],
   "awards": [
     {
-      "name": "Google Project Management Certificate",
-      "issuer": "Google / Coursera",
-      "year": "2023"
-    },
-    {
-      "name": "Juara 1 Hackathon Nasional 2023",
-      "issuer": "Kemenkominfo",
-      "year": "2023"
-    },
-    {
       "name": "AWS Certified Cloud Practitioner",
       "issuer": "Amazon Web Services",
-      "year": "2023"
+      "year": "2023",
+      "year_start": "2023",
+      "year_end": "2026"
     },
     {
       "name": "Best Developer Award 2024",
       "issuer": "PT Tech Innovasi",
-      "year": "2024"
+      "year": "2024",
+      "year_start": "2024",
+      "year_end": "2027"
     }
   ],
   "personal_data": [

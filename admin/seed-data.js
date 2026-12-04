@@ -97,14 +97,6 @@ const insEdu = db.prepare('INSERT INTO education (degree, institution, gpa, peri
 insEdu.run('S1 Teknik Informatika', 'Universitas Telkom', 'IPK Akhir: 3.72 / 4.00 · Cumlaude', '2013 – 2017', 'Bandung', 2);
 insEdu.run('Rekayasa Perangkat Lunak (RPL)', 'SMK Negeri 4', 'Nilai rata-rata: 87.5 · Lulusan Terbaik', '2010 – 2013', 'Bandung', 1);
 
-// Certifications
-const insCert = db.prepare('INSERT INTO certifications (name, issuer, sort_order) VALUES (?, ?, ?)');
-insCert.run('AWS Certified Solutions Architect', 'Amazon Web Services', 5);
-insCert.run('Google Cloud Professional', 'Google Cloud', 4);
-insCert.run('Meta React Developer', 'Meta / Coursera', 3);
-insCert.run('CompTIA Security+', 'CompTIA', 2);
-insCert.run('Professional Scrum Master I', 'Scrum.org', 1);
-
 // Projects
 const insProj = db.prepare('INSERT INTO projects (name, description, tech_stack, sort_order) VALUES (?, ?, ?, ?)');
 insProj.run('E-Commerce Platform', 'Platform belanja online lengkap dengan fitur multi-vendor, payment gateway, dan dashboard analitik real-time untuk seller.', 'Laravel, React, MySQL', 5);
@@ -114,11 +106,11 @@ insProj.run('CI/CD Pipeline Tool', 'Alat otomasi deployment berbasis Docker dan 
 insProj.run('LMS – Learning Platform', 'Platform e-learning dengan kursus video, kuis interaktif, sertifikat, dan sistem tracking progres siswa.', 'PHP, MySQL, FFmpeg', 1);
 
 // Awards
-const insAward = db.prepare('INSERT INTO awards (name, issuer, year, sort_order) VALUES (?, ?, ?, ?)');
-insAward.run('Best Developer Award 2024', 'PT Tech Innovasi', '2024', 4);
-insAward.run('AWS Certified Cloud Practitioner', 'Amazon Web Services', '2023', 3);
-insAward.run('Juara 1 Hackathon Nasional 2023', 'Kemenkominfo', '2023', 2);
-insAward.run('Google Project Management Certificate', 'Google / Coursera', '2023', 1);
+const insAward = db.prepare('INSERT INTO awards (name, issuer, year, year_start, year_end, sort_order) VALUES (?, ?, ?, ?, ?, ?)');
+insAward.run('Best Developer Award 2024', 'PT Tech Innovasi', '2024', '2024', '', 4);
+insAward.run('AWS Certified Cloud Practitioner', 'Amazon Web Services', '2023', '2023', '2026', 3);
+insAward.run('Juara 1 Hackathon Nasional 2023', 'Kemenkominfo', '2023', '2023', '', 2);
+insAward.run('Google Project Management Certificate', 'Google / Coursera', '2023', '2023', '2026', 1);
 
 console.log('[seed-data] All CV data imported successfully!');
 closeDb();
