@@ -120,7 +120,17 @@
       "period_start": "Jan 2025",
       "period_end": "Jan 2026",
       "description": "",
-      "job_desk": [],
+      "job_desk": [
+        "Menjalankan fungsi manajemen untuk memastikan kualitas output produk dan layanan sebelum di-deliver ke klien.",
+        "Merancang inovasi dan pengembangan produk yang sesuai dengan customer centric.",
+        "Melakukan improvement berkelanjutan untuk meningkatkan user experience.",
+        "Monitoring dan evaluasi pencapaian OKR pada Dept. PQIM.",
+        "Problem solving terhadap kendala-kendala yang muncul di internal PQIM.",
+        "Performance review dan evaluasi KPI Tim PQIM.",
+        "Memastikan tercapainya SLA.",
+        "Membangun komunikasi yang clear dan jelas.",
+        "Problem solving terhadap permasalahan yang dihadapi Tim PQIM."
+      ],
       "achievements": []
     },
     {
@@ -130,7 +140,14 @@
       "period_start": "Nov 2024",
       "period_end": "Jan 2025",
       "description": "",
-      "job_desk": [],
+      "job_desk": [
+        "Support ISO 27001:2022 sampai dengan sertifikasi",
+        "Membuat dan memantau jadwal (timeframe) dari ekspektasi perusahaan dalam bentuk agenda daily, weekly, monthly sampai dengan annual",
+        "Bertanggung jawab untuk mengelola dan mengawasi operasional sehari-hari tim mobile engineer",
+        "Berkoordinasi dengan tim IT Support After Sales menerima report client, menganalisa temuan bug sampai dengan CR untuk selanjutnya di proses untuk mengoptimalkan produk",
+        "Memonitor rilis produk & kelengkapan dokumentasi",
+        "Mengembangkan team untuk visi kedepan guna menghasilkan fitur-fitur baru yang dapat mensupport produk existing atau terbaru"
+      ],
       "achievements": []
     },
     {
@@ -140,8 +157,16 @@
       "period_start": "Jun 2023",
       "period_end": "Feb 2024",
       "description": "",
-      "job_desk": [],
-      "achievements": []
+      "job_desk": [
+        "Maintain & Develop Goodeva Project Omsetku & SalesTrace Mobile iOS & Android",
+        "Melakukan Riset untuk Mengintegrasikan Pembayaran In App Purchase Android PlayStore In App Pruchase & iOS dengan RevenueCat untuk Sandbox Testing",
+        "Melakukan Bug Fixing temuan issue User",
+        "Melakukan Koordinasi dengan tim QA untuk memvalidasi User-user dengan beberapa tipe Role"
+      ],
+      "achievements": [
+        "Mengintegrasikan In App Purchase pada aplikasi Omsetku dan SalesTrace",
+        "Merilis Aplikasi Omsetku dan SalesTrace to PlayStore & AppStore"
+      ]
     },
     {
       "role": "Android Developer",
@@ -150,8 +175,18 @@
       "period_start": "Jun 2021",
       "period_end": "Jun 2023",
       "description": "",
-      "job_desk": [],
-      "achievements": []
+      "job_desk": [
+        "Maintain & Develop Goodeva Product Smartsafety",
+        "Develop, Fixing hingga Merilis Aplikasi Pertahara",
+        "Koordinasi dengan Tim QA untuk Memvalidasi Aplikasi sebelum Merilisnya ke User",
+        "Berkoordinasi dengan Leader terkait Plan Pengerjaan Task Harian",
+        "Melakukan Riset tools dan plugin kedalam Aplikasi Smartsafety dan Project"
+      ],
+      "achievements": [
+        "Berhasil Mengintegrasikan App Usage dan Merilis kedalam System Smartsafety untuk Melihat Penggunaan Apps pada User guna tim teknis site melakukan Evaluasi terhadap Driver yang tidak tidur yang bisa Menyebabkan Fatigue",
+        "Merilis Aplikasi Pertahara",
+        "Memaintain Aplikasi Product Smartsafety"
+      ]
     },
     {
       "role": "Staff Programmer",
