@@ -1,7 +1,7 @@
 {
   "profile": {
     "name": "Asep Septiadi",
-    "title": "System Analyst - 6+ Tahun Pengalaman - S1 Teknik Informatika",
+    "title": "System Analyst - 6+ Tahun Pengalaman Bidang IT - S1 Teknik Informatika",
     "bio": "Saya adalah seorang Full Stack Developer berpengalaman dengan lebih dari 6 tahun membangun produk digital dari hulu ke hilir. Spesialisasi dalam pengembangan aplikasi web berbasis React dan Laravel, serta memiliki ketertarikan kuat pada arsitektur sistem yang skalabel dan pengalaman pengguna yang intuitif. Saya terbiasa bekerja dalam tim lintas fungsi dan mampu memimpin proyek dari tahap perencanaan hingga deployment produksi.",
     "photo_path": "src/images/photo_profile.png"
   },
@@ -275,30 +275,6 @@
   ],
   "projects": [
     {
-      "name": "LMS – Learning Platform",
-      "description": "Platform e-learning dengan kursus video, kuis interaktif, sertifikat, dan sistem tracking progres siswa.",
-      "tech_stack": "PHP, MySQL, FFmpeg",
-      "link": ""
-    },
-    {
-      "name": "CI/CD Pipeline Tool",
-      "description": "Alat otomasi deployment berbasis Docker dan GitHub Actions untuk mempercepat proses rilis dari 4 jam menjadi 15 menit.",
-      "tech_stack": "Docker, GitHub Actions, Bash",
-      "link": ""
-    },
-    {
-      "name": "Telemedicine App",
-      "description": "Aplikasi konsultasi dokter online dengan video call, resep digital, dan integrasi apotek untuk 50K+ pengguna aktif.",
-      "tech_stack": "React Native, WebRTC, Firebase",
-      "link": ""
-    },
-    {
-      "name": "HR Management System",
-      "description": "Sistem manajemen SDM meliputi absensi, penggajian, penilaian kinerja, dan manajemen cuti berbasis web.",
-      "tech_stack": "Vue.js, Node.js, PostgreSQL",
-      "link": ""
-    },
-    {
       "name": "E-Commerce Platform",
       "description": "Platform belanja online lengkap dengan fitur multi-vendor, payment gateway, dan dashboard analitik real-time untuk seller.",
       "tech_stack": "Laravel, React, MySQL",
@@ -307,18 +283,32 @@
   ],
   "awards": [
     {
-      "name": "AWS Certified Cloud Practitioner",
-      "issuer": "Amazon Web Services",
-      "year": "2023",
-      "year_start": "2023",
-      "year_end": "2026"
-    },
-    {
-      "name": "Best Developer Award 2024",
-      "issuer": "PT Tech Innovasi",
+      "name": "Sertifikat Awareness ISO 27001:2022 - Goodeva Technology",
+      "issuer": "PT. WINSA IDE SOLUTION",
       "year": "2024",
       "year_start": "2024",
-      "year_end": "2027"
+      "year_end": "2024"
+    },
+    {
+      "name": "Sertifikat Pelatihan Audit Internal ISO 27001:2022 - Goodeva Technology",
+      "issuer": "PT. WINSA IDE SOLUTION",
+      "year": "2024",
+      "year_start": "2024",
+      "year_end": "2024"
+    },
+    {
+      "name": "Data Classification and Summarization Using IBM Granite",
+      "issuer": "IBM",
+      "year": "2025",
+      "year_start": "2025",
+      "year_end": "2025"
+    },
+    {
+      "name": "Student Developer Initiative - Data Classification and Summarization",
+      "issuer": "Hacktiv8 Indonesia",
+      "year": "2025",
+      "year_start": "2025",
+      "year_end": "2025"
     }
   ],
   "personal_data": [
