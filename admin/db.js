@@ -159,6 +159,12 @@ function initTables() {
     db.exec("UPDATE awards SET year_start = year WHERE year_start = '' AND year <> ''");
   }
 
+  // Migrasi: tambahkan kolom attachment_path untuk lampiran award
+  const attachmentCols = db.prepare('PRAGMA table_info(awards)').all().map(c => c.name);
+  if (!attachmentCols.includes('attachment_path')) {
+    db.exec("ALTER TABLE awards ADD COLUMN attachment_path TEXT NOT NULL DEFAULT ''");
+  }
+
   // Migrasi: hapus tabel certifications yang sudah tidak dipakai
   db.exec('DROP TABLE IF EXISTS certifications');
 

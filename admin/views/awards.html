@@ -35,7 +35,7 @@
       <div class="bg-white rounded-lg shadow overflow-hidden">
         <table class="w-full text-left">
           <thead class="bg-stone-100 text-stone-600 text-sm">
-            <tr><th class="p-3">Nama</th><th class="p-3">Issuer</th><th class="p-3">Year</th><th class="p-3">Mulai</th><th class="p-3">Selesai</th><th class="p-3">Aksi</th></tr>
+            <tr><th class="p-3">Nama</th><th class="p-3">Issuer</th><th class="p-3">Year</th><th class="p-3">Mulai</th><th class="p-3">Selesai</th><th class="p-3">Lampiran</th><th class="p-3">Aksi</th></tr>
           </thead>
           <tbody id="tableBody" class="text-sm text-stone-700"></tbody>
         </table>
@@ -47,6 +47,7 @@
       <h2 class="text-lg font-semibold mb-4" id="modalTitle">Tambah Award</h2>
       <form id="itemForm" class="space-y-3">
         <input type="hidden" name="id">
+        <input type="hidden" name="attachment_path">
         <div>
           <label class="block text-sm font-medium text-stone-700">Nama Award</label>
           <input type="text" name="name" required class="w-full px-3 py-2 border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-stone-500">
@@ -67,6 +68,20 @@
           <label class="block text-sm font-medium text-stone-700">Tahun Selesai</label>
           <input type="text" name="year_end" placeholder="2026" class="w-full px-3 py-2 border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-stone-500">
         </div>
+        <div>
+          <label class="block text-sm font-medium text-stone-700">Lampiran (PDF / Gambar)</label>
+          <input type="file" name="attachment" accept="application/pdf,image/jpeg,image/pjpeg,image/png,image/gif,image/webp,image/avif,image/bmp,.jfif"
+            class="w-full text-sm text-stone-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-stone-100 file:text-stone-700 hover:file:bg-stone-200">
+          <p class="text-xs text-stone-400 mt-1" style="font-style: italic;">*) Maks. 10 MB. Pilih file baru untuk mengganti lampiran yang ada.</p>
+          <div id="attachmentCurrent" class="hidden mt-2 text-xs flex items-center gap-3">
+            <span id="attachmentName" class="text-stone-600 truncate"></span>
+            <a id="attachmentLink" href="#" target="_blank" rel="noopener" class="text-blue-600 hover:underline">Lihat</a>
+            <label class="flex items-center gap-1 text-red-600 cursor-pointer whitespace-nowrap">
+              <input type="checkbox" name="remove_attachment"> Hapus lampiran
+            </label>
+          </div>
+        </div>
+        <div id="formError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded p-2"></div>
         <div class="flex gap-2 justify-end pt-2">
           <button type="button" onclick="closeForm()" class="px-4 py-2 border border-stone-300 rounded text-stone-600 hover:bg-stone-50">Batal</button>
           <button type="submit" class="px-4 py-2 bg-stone-700 text-white rounded hover:bg-stone-800">Simpan</button>
@@ -76,8 +91,35 @@
   </div>
   <script>
     let items = [];
+    const MAX_ATTACHMENT_SIZE = 10 * 1024 * 1024;
+    const ALLOWED_MIME = ['application/pdf', 'image/jpeg', 'image/pjpeg', 'image/png', 'image/gif', 'image/webp', 'image/avif', 'image/bmp'];
+    const ALLOWED_EXT = ['.pdf', '.jpg', '.jpeg', '.jfif', '.png', '.gif', '.webp', '.avif', '.bmp'];
+
+    function showFormError(message) {
+      const el = document.getElementById('formError');
+      el.textContent = message;
+      el.classList.remove('hidden');
+    }
+    function clearFormError() {
+      const el = document.getElementById('formError');
+      el.textContent = '';
+      el.classList.add('hidden');
+    }
+    async function readJsonResponse(res, label) {
+      const type = res.headers.get('content-type') || '';
+      if (!res.ok || !type.includes('application/json')) {
+        let detail = '';
+        try { detail = (await res.json()).error || ''; } catch (e) { detail = ''; }
+        throw new Error(`${label} gagal (HTTP ${res.status})${detail ? ': ' + detail : ''}`);
+      }
+      return res.json();
+    }
     async function load() {
       const res = await fetch('/api/awards');
+      if (!res.ok) {
+        console.error('[awards] gagal memuat data:', res.status);
+        return;
+      }
       items = await res.json();
       render();
     }
@@ -89,6 +131,7 @@
           <td class="p-3">${item.year || '-'}</td>
           <td class="p-3">${item.year_start || '-'}</td>
           <td class="p-3">${item.year_end || '-'}</td>
+          <td class="p-3">${item.attachment_path ? `<a href="/${item.attachment_path}" target="_blank" rel="noopener" class="text-blue-600 hover:underline">Lihat</a>` : '<span class="text-stone-400">-</span>'}</td>
           <td class="p-3 space-x-2">
             <button onclick='editItem(${JSON.stringify(item).replace(/'/g,"&#39;")})' class="text-blue-600 hover:underline">Edit</button>
             <button onclick="deleteItem(${item.id})" class="text-red-600 hover:underline">Hapus</button>
@@ -97,6 +140,7 @@
       `).join('');
     }
     function openForm(data) {
+      clearFormError();
       document.getElementById('modal').classList.remove('hidden');
       const form = document.getElementById('itemForm');
       form.reset();
@@ -109,26 +153,84 @@
         form.querySelector('[name="year_start"]').value = data.year_start || '';
         form.querySelector('[name="year_end"]').value = data.year_end || '';
       }
+      const path = data ? (data.attachment_path || '') : '';
+      form.querySelector('[name="attachment_path"]').value = path;
+      const current = document.getElementById('attachmentCurrent');
+      current.classList.toggle('hidden', !path);
+      if (path) {
+        document.getElementById('attachmentName').textContent = path.split('/').pop();
+        document.getElementById('attachmentLink').href = '/' + path;
+      }
+      form.querySelector('[name="remove_attachment"]').checked = false;
     }
     function closeForm() { document.getElementById('modal').classList.add('hidden'); }
     function editItem(data) { openForm(data); }
     async function deleteItem(id) {
       if (!confirm('Hapus award ini?')) return;
-      await fetch(`/api/awards/${id}`, { method: 'DELETE' });
-      await load();
+      try {
+        const res = await fetch(`/api/awards/${id}`, { method: 'DELETE' });
+        await readJsonResponse(res, 'Hapus award');
+        await load();
+      } catch (err) {
+        console.error('[awards] gagal menghapus:', err);
+        alert(err.message || 'Gagal menghapus award.');
+      }
     }
     document.getElementById('itemForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const form = new FormData(e.target);
-      const payload = { name: form.get('name'), issuer: form.get('issuer'), year: form.get('year'), year_start: form.get('year_start'), year_end: form.get('year_end') };
-      const id = form.get('id');
-      if (id) {
-        await fetch(`/api/awards/${id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      } else {
-        await fetch('/api/awards', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      clearFormError();
+      const saveBtn = document.querySelector('#itemForm button[type="submit"]');
+      const originalLabel = saveBtn.textContent;
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Menyimpan...';
+
+      try {
+        const form = new FormData(e.target);
+        const payload = {
+          name: form.get('name'),
+          issuer: form.get('issuer'),
+          year: form.get('year'),
+          year_start: form.get('year_start'),
+          year_end: form.get('year_end'),
+          attachment_path: form.get('attachment_path') || ''
+        };
+
+        const attachment = form.get('attachment');
+        if (attachment && attachment.size > 0) {
+          const ext = '.' + (attachment.name.split('.').pop() || '').toLowerCase();
+          if (attachment.size > MAX_ATTACHMENT_SIZE) {
+            throw new Error('Ukuran lampiran maksimal 10 MB.');
+          }
+          if (!ALLOWED_MIME.includes(attachment.type) || !ALLOWED_EXT.includes(ext)) {
+            throw new Error('Format lampiran tidak didukung. Gunakan PDF atau gambar (JPG, PNG, GIF, WebP, AVIF, BMP).');
+          }
+          const uploadForm = new FormData();
+          uploadForm.append('attachment', attachment);
+          const uploadRes = await fetch('/api/awards/upload-attachment', { method: 'POST', body: uploadForm });
+          const uploadData = await readJsonResponse(uploadRes, 'Unggah lampiran');
+          if (!uploadData.success) throw new Error(uploadData.error || 'Gagal mengunggah lampiran.');
+          payload.attachment_path = uploadData.attachment_path;
+        } else if (form.get('remove_attachment') === 'on') {
+          payload.attachment_path = '';
+        }
+
+        const id = form.get('id');
+        const saveRes = await fetch(id ? `/api/awards/${id}` : '/api/awards', {
+          method: id ? 'PUT' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        await readJsonResponse(saveRes, 'Simpan award');
+
+        closeForm();
+        await load();
+      } catch (err) {
+        console.error('[awards] gagal menyimpan:', err);
+        showFormError(err.message || 'Gagal menyimpan award. Silakan coba lagi.');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = originalLabel;
       }
-      closeForm();
-      await load();
     });
     load();
   </script>

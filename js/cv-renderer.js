@@ -1,6 +1,8 @@
+let awardsData = [];
+
 async function renderCV() {
   try {
-    const res = await fetch('/data/data.json');
+    const res = await fetch(new URL('data/data.json', document.baseURI));
     if (!res.ok) throw new Error('Failed to fetch');
     const data = await res.json();
     renderSidebar(data);
@@ -39,7 +41,7 @@ function renderSidebar(data) {
   let html = '';
 
   // Profile photo
-  const photoSrc = p.photo_path ? '/' + p.photo_path : 'src/images/photo_profile.jpg';
+  const photoSrc = resolveAssetPath(p.photo_path || 'src/images/photo_profile.jpg');
   html += `<div><div class="profile-photo-wrap"><img src="${photoSrc}" alt="${p.name || 'Profile'}" class="profile-photo"></div></div>`;
 
   // Contact
@@ -199,6 +201,7 @@ function renderMain(data) {
 function renderRight(data) {
   const right = document.getElementById('cv-right');
   const awards = data.awards || [];
+  awardsData = awards;
 
   if (!awards.length) {
     right.innerHTML = '';
@@ -206,10 +209,10 @@ function renderRight(data) {
   }
 
   let html = `<div class="right-section"><div class="right-section-title">// Penghargaan & Sertifikasi</div>`;
-  awards.forEach(a => {
+  awards.forEach((a, i) => {
     const period = formatPeriod(a);
     html += `<div class="achieve-item">
-      <div class="achieve-icon"><i class="fas fa-medal"></i></div>
+      <button type="button" class="achieve-icon" onclick="openAwardModal(${i})" title="Lihat detail sertifikasi" aria-label="Lihat detail sertifikasi"><i class="fas fa-medal"></i></button>
       <div class="achieve-body">
         <div class="achieve-head">
           <div class="achieve-title">${a.name}</div>
@@ -224,5 +227,82 @@ function renderRight(data) {
 
   right.innerHTML = html;
 }
+
+/* ── AWARD ATTACHMENT MODAL ── */
+function resolveAssetPath(p) {
+  return new URL(String(p).replace(/^\/+/, ''), document.baseURI).href;
+}
+
+function buildEmptyState(message) {
+  const wrap = document.createElement('div');
+  wrap.className = 'award-modal-empty';
+  wrap.innerHTML = '<i class="fas fa-file-circle-question"></i><p></p>';
+  wrap.querySelector('p').textContent = message;
+  return wrap;
+}
+
+function openAwardModal(index) {
+  const a = awardsData[index];
+  if (!a) return;
+
+  const modal = document.getElementById('award-modal');
+  const body = document.getElementById('award-modal-body');
+  const footer = document.getElementById('award-modal-footer');
+  const link = document.getElementById('award-modal-link');
+
+  document.getElementById('award-modal-title').textContent = a.name || 'Sertifikasi';
+  const period = formatPeriod(a);
+  document.getElementById('award-modal-meta').textContent = [a.issuer, period].filter(Boolean).join(' • ');
+
+  body.replaceChildren();
+  footer.classList.add('hidden');
+
+  if (a.description) {
+    const desc = document.createElement('p');
+    desc.className = 'award-modal-desc';
+    desc.textContent = a.description;
+    body.appendChild(desc);
+  }
+
+  if (a.attachment_path) {
+    const url = resolveAssetPath(a.attachment_path);
+    const ext = (a.attachment_path.split('.').pop() || '').toLowerCase();
+    if (ext === 'pdf') {
+      const frame = document.createElement('iframe');
+      frame.src = url;
+      frame.className = 'award-modal-frame';
+      frame.title = a.name || 'Lampiran PDF';
+      body.appendChild(frame);
+    } else {
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = a.name || 'Lampiran gambar';
+      img.className = 'award-modal-image';
+      img.onerror = () => {
+        img.remove();
+        body.appendChild(buildEmptyState('Lampiran tidak dapat ditampilkan.'));
+      };
+      body.appendChild(img);
+    }
+    link.href = url;
+    link.querySelector('span').textContent = ext === 'pdf' ? 'Buka PDF di tab baru' : 'Buka gambar di tab baru';
+    footer.classList.remove('hidden');
+  } else {
+    body.appendChild(buildEmptyState('Belum ada lampiran untuk sertifikasi ini.'));
+  }
+
+  modal.classList.remove('hidden');
+  document.body.classList.add('modal-open');
+  modal.querySelector('.award-modal-close').focus();
+}
+
+function closeAwardModal() {
+  document.getElementById('award-modal').classList.add('hidden');
+  document.body.classList.remove('modal-open');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeAwardModal();
+});
 
 document.addEventListener('DOMContentLoaded', renderCV);

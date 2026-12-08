@@ -1,9 +1,9 @@
 {
   "profile": {
     "name": "Asep Septiadi",
-    "title": "System Analyst - 6+ Tahun Pengalaman Bidang IT - S1 Teknik Informatika",
+    "title": "Software Engineer - 6+ Tahun Pengalaman Bidang IT - S1 Teknik Informatika",
     "bio": "Saya adalah seorang Full Stack Developer berpengalaman dengan lebih dari 6 tahun membangun produk digital dari hulu ke hilir. Spesialisasi dalam pengembangan aplikasi web berbasis React dan Laravel, serta memiliki ketertarikan kuat pada arsitektur sistem yang skalabel dan pengalaman pengguna yang intuitif. Saya terbiasa bekerja dalam tim lintas fungsi dan mampu memimpin proyek dari tahap perencanaan hingga deployment produksi.",
-    "photo_path": "src/images/photo_profile.png"
+    "photo_path": "src/images/photo_profile.jpg"
   },
   "contact": {
     "phone": "+62813 2409 1141",
@@ -93,9 +93,9 @@
     {
       "role": "System Analyst & Associate PM",
       "company": "Goodeva Technology - Bekasi",
-      "period": "Jan 2026 - Des 2026",
+      "period": "Jan 2026 - Present",
       "period_start": "Jan 2026",
-      "period_end": "Des 2026",
+      "period_end": "Present",
       "description": "",
       "job_desk": [
         "Mengumpulkan, menganalisis, dan memformulasikan kebutuhan sistem dan fitur dari pengguna maupun stakeholder bisnis.",
@@ -287,28 +287,32 @@
       "issuer": "PT. WINSA IDE SOLUTION",
       "year": "2024",
       "year_start": "2024",
-      "year_end": "2024"
+      "year_end": "2024",
+      "attachment_path": "src/attachments/award-1796773830148-6ed65042.jpg"
     },
     {
       "name": "Sertifikat Pelatihan Audit Internal ISO 27001:2022 - Goodeva Technology",
       "issuer": "PT. WINSA IDE SOLUTION",
       "year": "2024",
       "year_start": "2024",
-      "year_end": "2024"
+      "year_end": "2024",
+      "attachment_path": "src/attachments/award-1796773757317-86c32584.jpg"
     },
     {
       "name": "Data Classification and Summarization Using IBM Granite",
       "issuer": "IBM",
       "year": "2025",
       "year_start": "2025",
-      "year_end": "2025"
+      "year_end": "2025",
+      "attachment_path": "src/attachments/award-1796774176705-fb40d57d.png"
     },
     {
       "name": "Student Developer Initiative - Data Classification and Summarization",
       "issuer": "Hacktiv8 Indonesia",
       "year": "2025",
       "year_start": "2025",
-      "year_end": "2025"
+      "year_end": "2025",
+      "attachment_path": "src/attachments/award-1796773959519-2e021ad7.jpg"
     }
   ],
   "personal_data": [

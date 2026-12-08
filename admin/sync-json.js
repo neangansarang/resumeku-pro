@@ -13,7 +13,7 @@ function syncJson() {
   const skills = db.prepare('SELECT name, percentage FROM skills ORDER BY sort_order').all();
   const abilities = db.prepare('SELECT name FROM abilities ORDER BY id').all().map(a => a.name);
   const projects = db.prepare('SELECT name, description, tech_stack, link FROM projects ORDER BY sort_order').all();
-  const awards = db.prepare('SELECT name, issuer, year, year_start, year_end FROM awards ORDER BY sort_order').all();
+  const awards = db.prepare('SELECT name, issuer, year, year_start, year_end, attachment_path FROM awards ORDER BY sort_order').all();
   const personalData = db.prepare('SELECT label, value, icon, type FROM personal_data ORDER BY sort_order').all();
 
   const educationRows = db.prepare('SELECT * FROM education ORDER BY sort_order').all();

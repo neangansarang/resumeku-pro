@@ -1,4 +1,8 @@
 const express = require('express');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const multer = require('multer');
 const { getDb } = require('../db');
 const { syncJson } = require('../sync-json');
 const { requireAuth } = require('../middleware/auth');
@@ -276,27 +280,95 @@ router.get('/awards', (req, res) => {
 });
 
 router.post('/awards', (req, res) => {
-  const { name, issuer, year, year_start, year_end } = req.body;
+  const { name, issuer, year, year_start, year_end, attachment_path } = req.body;
   const db = getDb();
   const maxOrder = db.prepare('SELECT COALESCE(MAX(sort_order), 0) + 1 AS next FROM awards').get().next;
-  db.prepare('INSERT INTO awards (name, issuer, year, year_start, year_end, sort_order) VALUES (?, ?, ?, ?, ?, ?)')
-    .run(name, issuer || '', year || '', year_start || '', year_end || '', maxOrder);
+  db.prepare('INSERT INTO awards (name, issuer, year, year_start, year_end, attachment_path, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .run(name, issuer || '', year || '', year_start || '', year_end || '', attachment_path || '', maxOrder);
   syncJson();
   res.json({ success: true });
 });
 
 router.put('/awards/:id', (req, res) => {
-  const { name, issuer, year, year_start, year_end } = req.body;
-  getDb().prepare('UPDATE awards SET name = ?, issuer = ?, year = ?, year_start = ?, year_end = ? WHERE id = ?')
-    .run(name, issuer || '', year || '', year_start || '', year_end || '', req.params.id);
+  const { name, issuer, year, year_start, year_end, attachment_path } = req.body;
+  const db = getDb();
+  const current = db.prepare('SELECT attachment_path FROM awards WHERE id = ?').get(req.params.id);
+  const nextPath = attachment_path || '';
+  db.prepare('UPDATE awards SET name = ?, issuer = ?, year = ?, year_start = ?, year_end = ?, attachment_path = ? WHERE id = ?')
+    .run(name, issuer || '', year || '', year_start || '', year_end || '', nextPath, req.params.id);
+  if (current && current.attachment_path && current.attachment_path !== nextPath) {
+    removeAttachmentFile(current.attachment_path);
+  }
   syncJson();
   res.json({ success: true });
 });
 
 router.delete('/awards/:id', (req, res) => {
-  getDb().prepare('DELETE FROM awards WHERE id = ?').run(req.params.id);
+  const db = getDb();
+  const current = db.prepare('SELECT attachment_path FROM awards WHERE id = ?').get(req.params.id);
+  db.prepare('DELETE FROM awards WHERE id = ?').run(req.params.id);
+  if (current) removeAttachmentFile(current.attachment_path);
   syncJson();
   res.json({ success: true });
+});
+
+// Lampiran award: PDF / gambar, maks. 10 MB, disimpan di src/attachments
+const attachmentDir = path.join(__dirname, '..', '..', 'src', 'attachments');
+if (!fs.existsSync(attachmentDir)) fs.mkdirSync(attachmentDir, { recursive: true });
+
+const ALLOWED_ATTACHMENT_TYPES = {
+  'application/pdf': '.pdf',
+  'image/jpeg': '.jpg',
+  'image/pjpeg': '.jpg',
+  'image/png': '.png',
+  'image/gif': '.gif',
+  'image/webp': '.webp',
+  'image/avif': '.avif',
+  'image/bmp': '.bmp'
+};
+const ALLOWED_ATTACHMENT_EXTENSIONS = ['.pdf', '.jpg', '.jpeg', '.jfif', '.png', '.gif', '.webp', '.avif', '.bmp'];
+
+const attachmentUpload = multer({
+  storage: multer.diskStorage({
+    destination: (req, file, cb) => cb(null, attachmentDir),
+    filename: (req, file, cb) => {
+      const ext = ALLOWED_ATTACHMENT_TYPES[file.mimetype] || path.extname(file.originalname).toLowerCase();
+      const unique = `${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;
+      cb(null, `award-${unique}${ext}`);
+    }
+  }),
+  limits: { fileSize: 10 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    const ext = path.extname(file.originalname).toLowerCase();
+    if (ALLOWED_ATTACHMENT_TYPES[file.mimetype] && ALLOWED_ATTACHMENT_EXTENSIONS.includes(ext)) cb(null, true);
+    else cb(new Error('Format tidak didukung. Gunakan PDF atau gambar (JPG, PNG, GIF, WebP, AVIF, BMP).'));
+  }
+});
+
+function removeAttachmentFile(relativePath) {
+  if (!relativePath) return;
+  const root = path.resolve(attachmentDir);
+  const target = path.resolve(__dirname, '..', '..', relativePath);
+  if (target.startsWith(root + path.sep) && fs.existsSync(target)) {
+    try {
+      fs.unlinkSync(target);
+    } catch (e) {
+      console.warn('[awards] gagal menghapus lampiran lama:', e.message);
+    }
+  }
+}
+
+router.post('/awards/upload-attachment', (req, res) => {
+  attachmentUpload.single('attachment')(req, res, err => {
+    if (err) {
+      const message = err.code === 'LIMIT_FILE_SIZE'
+        ? 'Ukuran file maksimal 10 MB.'
+        : (err.message || 'Gagal mengunggah file.');
+      return res.status(400).json({ success: false, error: message });
+    }
+    if (!req.file) return res.status(400).json({ success: false, error: 'File belum dipilih.' });
+    res.json({ success: true, attachment_path: 'src/attachments/' + req.file.filename });
+  });
 });
 
 // ─── Personal Data (Data Saya) ───
@@ -329,8 +401,6 @@ router.delete('/personal-data/:id', (req, res) => {
 });
 
 // ─── Photo Upload ───
-const multer = require('multer');
-const path = require('path');
 const uploadDir = path.join(__dirname, '..', '..', 'src', 'images');
 const storage = multer.diskStorage({
   destination: uploadDir,

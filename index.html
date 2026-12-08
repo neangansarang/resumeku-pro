@@ -85,6 +85,27 @@
   </div>
 </div>
 
+<!-- AWARD ATTACHMENT MODAL -->
+<div id="award-modal" class="award-modal hidden" role="dialog" aria-modal="true" aria-labelledby="award-modal-title">
+  <div class="award-modal-backdrop" onclick="closeAwardModal()"></div>
+  <div class="award-modal-dialog">
+    <div class="award-modal-header">
+      <div class="award-modal-heading">
+        <div class="award-modal-eyebrow">// Penghargaan &amp; Sertifikasi</div>
+        <div class="award-modal-title" id="award-modal-title"></div>
+        <div class="award-modal-meta" id="award-modal-meta"></div>
+      </div>
+      <button type="button" class="award-modal-close" onclick="closeAwardModal()" aria-label="Tutup"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="award-modal-body" id="award-modal-body"></div>
+    <div class="award-modal-footer hidden" id="award-modal-footer">
+      <a id="award-modal-link" href="#" target="_blank" rel="noopener" class="award-modal-link">
+        <i class="fas fa-arrow-up-right-from-square"></i> <span>Buka file di tab baru</span>
+      </a>
+    </div>
+  </div>
+</div>
+
 <script src="js/script.js"></script>
 <script src="js/cv-renderer.js"></script>
 </body>
