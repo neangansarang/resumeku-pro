@@ -1,5 +1,6 @@
 const path = require('path');
 const Database = require('better-sqlite3');
+const blogSeed = require('./blog-seed-data');
 
 const DB_PATH = path.join(__dirname, '..', 'data', 'resume.db');
 
@@ -123,6 +124,18 @@ function initTables() {
       type TEXT NOT NULL DEFAULT 'text',
       sort_order INTEGER NOT NULL DEFAULT 0
     );
+
+    CREATE TABLE IF NOT EXISTS blog_posts (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      title TEXT NOT NULL,
+      category TEXT NOT NULL DEFAULT '',
+      excerpt TEXT NOT NULL DEFAULT '',
+      date TEXT NOT NULL DEFAULT '',
+      read_time TEXT NOT NULL DEFAULT '',
+      image_path TEXT NOT NULL DEFAULT '',
+      content TEXT NOT NULL DEFAULT '',
+      sort_order INTEGER NOT NULL DEFAULT 0
+    );
   `);
 
   // Seed: section "Data Saya" (hanya sekali, jika tabel masih kosong)
@@ -163,6 +176,15 @@ function initTables() {
   const attachmentCols = db.prepare('PRAGMA table_info(awards)').all().map(c => c.name);
   if (!attachmentCols.includes('attachment_path')) {
     db.exec("ALTER TABLE awards ADD COLUMN attachment_path TEXT NOT NULL DEFAULT ''");
+  }
+
+  // Isi awal: artikel blog yang sebelumnya tersimpan di js/script.js
+  const blogCount = db.prepare('SELECT COUNT(*) AS n FROM blog_posts').get().n;
+  if (blogCount === 0 && blogSeed.length) {
+    const insPost = db.prepare('INSERT INTO blog_posts (title, category, excerpt, date, read_time, image_path, content, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+    blogSeed.forEach((p, i) => {
+      insPost.run(p.title, p.category, p.excerpt, p.date, p.read_time, p.image_path, p.content, i + 1);
+    });
   }
 
   // Migrasi: hapus tabel certifications yang sudah tidak dipakai

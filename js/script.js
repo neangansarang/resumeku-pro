@@ -18,7 +18,7 @@ window.addEventListener('scroll', () => {
   else navbarEl.classList.remove('expanded');
 }, { passive: true });
 
-const posts = [
+let posts = [
   { img: 'src/images/blog-react.svg', category: 'Tutorial', title: 'Optimasi Performa React: Tips Mengurangi Re-render Berlebihan', excerpt: 'React memiliki mekanisme re-render yang bisa menjadi bumerang jika tidak dipahami dengan baik. Dalam artikel ini kita akan bahas useMemo, useCallback, dan React.memo secara praktis.', date: '10 Juni 2025', readTime: '8 menit', content: `<p>Salah satu keluhan terbesar developer React adalah aplikasi yang terasa lambat seiring bertambahnya kompleksitas komponen. Masalah utamanya sering kali adalah <strong>re-render yang tidak perlu</strong>.</p><h3>1. Memahami Penyebab Re-render</h3><p>Komponen React akan re-render ketika: (1) state-nya berubah, (2) props yang diterimanya berubah, atau (3) parent component-nya re-render. Poin ketiga sering diabaikan dan menjadi sumber masalah terbesar.</p><h3>2. React.memo – Memoize Komponen</h3><p>Gunakan <code>React.memo</code> untuk membungkus komponen agar hanya re-render ketika props-nya benar-benar berubah.</p><div class="modal-code">const MyComponent = React.memo(({ value }) => {\n  return &lt;div&gt;{value}&lt;/div&gt;;\n});</div><h3>3. useCallback – Stabilkan Referensi Fungsi</h3><p>Setiap render membuat instance fungsi baru. <code>useCallback</code> mempertahankan referensi fungsi selama dependency tidak berubah.</p><div class="modal-code">const handleClick = useCallback(() => {\n  doSomething(id);\n}, [id]);</div><h3>Kesimpulan</h3><p>Profil terlebih dahulu dengan React DevTools, baru optimasi di titik yang tepat. Jangan over-memoize!</p>` },
   { img: 'src/images/blog-docker.svg', category: 'DevOps', title: 'Docker untuk Developer: Dari Nol Sampai Deploy Production', excerpt: 'Docker mengubah cara kita membangun dan mendeploy aplikasi. Pelajari konsep container, image, docker-compose, dan strategi deployment yang solid dari artikel komprehensif ini.', date: '28 Mei 2025', readTime: '12 menit', content: `<p>Docker adalah teknologi containerisasi yang memungkinkan kita mengemas aplikasi beserta seluruh dependensinya ke dalam sebuah container yang ringan dan portabel.</p><h3>Mengapa Docker?</h3><ul><li><strong>Konsistensi lingkungan</strong> – "Works on my machine" tidak lagi jadi masalah</li><li><strong>Isolasi</strong> – Setiap layanan berjalan dalam sandbox-nya sendiri</li><li><strong>Skalabilitas</strong> – Mudah di-scale horizontal dengan orchestration tools</li></ul><h3>Membuat Dockerfile untuk Laravel</h3><div class="modal-code">FROM php:8.2-fpm\nWORKDIR /var/www\nCOPY . .\nRUN composer install --optimize-autoloader --no-dev\nEXPOSE 9000\nCMD ["php-fpm"]</div><h3>Tips Production</h3><ul><li>Gunakan multi-stage build untuk memperkecil ukuran image final</li><li>Simpan secret di environment variable, bukan di Dockerfile</li><li>Tambahkan health check pada setiap service</li></ul>` },
   { img: 'src/images/blog-security.svg', category: 'Security', title: 'Best Practice Keamanan API REST yang Sering Diabaikan', excerpt: 'Membangun API yang cepat itu mudah, tapi membuatnya aman adalah cerita lain. Berikut daftar kerentanan umum dan cara mencegahnya sejak awal development.', date: '15 Mei 2025', readTime: '10 menit', content: `<p>Keamanan API sering jadi afterthought, padahal lubang keamanan bisa berdampak fatal pada data pengguna dan reputasi produk.</p><h3>1. Authentication & Authorization yang Tepat</h3><p>Gunakan JWT dengan expiry yang wajar (15-60 menit) dan implementasikan refresh token secara aman.</p><h3>2. Rate Limiting & Throttling</h3><div class="modal-code">Route::middleware(['throttle:60,1'])\n  ->group(function() {\n    Route::post('/login', [AuthController::class, 'login']);\n  });</div><h3>3. Validasi Input Ketat</h3><ul><li>Whitelist, bukan blacklist — validasi format yang diharapkan</li><li>Sanitasi semua input sebelum disimpan ke database</li><li>Gunakan parameterized query / ORM untuk mencegah SQL Injection</li></ul>` },
@@ -106,5 +106,19 @@ function closePost(key) {
 }
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closePost(); });
-renderSection('blog');
+
+async function initPosts() {
+  try {
+    const res = await fetch(new URL('data/data.json', document.baseURI));
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data.posts)) posts = data.posts;
+    }
+  } catch (e) {
+    console.warn('[blog] data.json tidak tersedia, memakai artikel bawaan');
+  }
+  renderSection('blog');
+}
+
 renderSection('achieve');
+initPosts();

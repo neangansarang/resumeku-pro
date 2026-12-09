@@ -641,6 +641,17 @@
   .post-detail-body h3 { font-size: 14px; font-weight: 600; color: var(--stone-800); margin: 20px 0 7px; }
   .post-detail-body ul { padding-left: 16px; margin-bottom: 13px; }
   .post-detail-body ul li { font-size: 12.5px; color: var(--stone-600); line-height: 1.75; margin-bottom: 3px; }
+  .post-detail-body img { display: block; max-width: 100%; height: auto; border-radius: 6px; margin: 14px 0; }
+  .post-detail-body blockquote {
+    border-left: 3px solid var(--sage);
+    background: var(--stone-50);
+    padding: 10px 14px;
+    margin: 14px 0;
+    font-size: 12.5px;
+    font-style: italic;
+    color: var(--stone-600);
+    line-height: 1.75;
+  }
   .modal-code {
     background: var(--stone-800); color: #c8bfaf;
     padding: 14px 16px; border-radius: 6px;

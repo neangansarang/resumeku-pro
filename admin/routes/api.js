@@ -371,6 +371,99 @@ router.post('/awards/upload-attachment', (req, res) => {
   });
 });
 
+// ─── Blog Posts ───
+router.get('/posts', (req, res) => {
+  res.json(getDb().prepare('SELECT * FROM blog_posts ORDER BY sort_order').all());
+});
+
+router.post('/posts', (req, res) => {
+  const { title, category, excerpt, date, read_time, image_path, content } = req.body;
+  const db = getDb();
+  const minOrder = db.prepare('SELECT COALESCE(MIN(sort_order), 0) - 1 AS next FROM blog_posts').get().next;
+  db.prepare('INSERT INTO blog_posts (title, category, excerpt, date, read_time, image_path, content, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+    .run(title, category || '', excerpt || '', date || '', read_time || '', image_path || '', content || '', minOrder);
+  syncJson();
+  res.json({ success: true });
+});
+
+router.put('/posts/:id', (req, res) => {
+  const { title, category, excerpt, date, read_time, image_path, content } = req.body;
+  const db = getDb();
+  const current = db.prepare('SELECT image_path FROM blog_posts WHERE id = ?').get(req.params.id);
+  const nextPath = image_path || '';
+  db.prepare('UPDATE blog_posts SET title = ?, category = ?, excerpt = ?, date = ?, read_time = ?, image_path = ?, content = ? WHERE id = ?')
+    .run(title, category || '', excerpt || '', date || '', read_time || '', nextPath, content || '', req.params.id);
+  if (current && current.image_path && current.image_path !== nextPath) removeBlogImageFile(current.image_path);
+  syncJson();
+  res.json({ success: true });
+});
+
+router.delete('/posts/:id', (req, res) => {
+  const db = getDb();
+  const current = db.prepare('SELECT image_path FROM blog_posts WHERE id = ?').get(req.params.id);
+  db.prepare('DELETE FROM blog_posts WHERE id = ?').run(req.params.id);
+  if (current) removeBlogImageFile(current.image_path);
+  syncJson();
+  res.json({ success: true });
+});
+
+// Gambar artikel (thumbnail & isi konten), maks. 10 MB
+const blogImageDir = path.join(__dirname, '..', '..', 'src', 'images', 'blog-uploads');
+if (!fs.existsSync(blogImageDir)) fs.mkdirSync(blogImageDir, { recursive: true });
+
+const ALLOWED_BLOG_IMAGE_TYPES = {
+  'image/jpeg': '.jpg',
+  'image/pjpeg': '.jpg',
+  'image/png': '.png',
+  'image/gif': '.gif',
+  'image/webp': '.webp',
+  'image/avif': '.avif',
+  'image/bmp': '.bmp'
+};
+const ALLOWED_BLOG_IMAGE_EXT = ['.jpg', '.jpeg', '.jfif', '.png', '.gif', '.webp', '.avif', '.bmp'];
+
+const blogImageUpload = multer({
+  storage: multer.diskStorage({
+    destination: (req, file, cb) => cb(null, blogImageDir),
+    filename: (req, file, cb) => {
+      const ext = ALLOWED_BLOG_IMAGE_TYPES[file.mimetype] || path.extname(file.originalname).toLowerCase();
+      cb(null, `blog-${Date.now()}-${crypto.randomBytes(4).toString('hex')}${ext}`);
+    }
+  }),
+  limits: { fileSize: 10 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    const ext = path.extname(file.originalname).toLowerCase();
+    if (ALLOWED_BLOG_IMAGE_TYPES[file.mimetype] && ALLOWED_BLOG_IMAGE_EXT.includes(ext)) cb(null, true);
+    else cb(new Error('Format gambar tidak didukung. Gunakan JPG, PNG, GIF, WebP, AVIF, atau BMP.'));
+  }
+});
+
+function removeBlogImageFile(relativePath) {
+  if (!relativePath) return;
+  const root = path.resolve(blogImageDir);
+  const target = path.resolve(__dirname, '..', '..', relativePath);
+  if (target.startsWith(root + path.sep) && fs.existsSync(target)) {
+    try {
+      fs.unlinkSync(target);
+    } catch (e) {
+      console.warn('[posts] gagal menghapus gambar lama:', e.message);
+    }
+  }
+}
+
+router.post('/posts/upload-image', (req, res) => {
+  blogImageUpload.single('image')(req, res, err => {
+    if (err) {
+      const message = err.code === 'LIMIT_FILE_SIZE'
+        ? 'Ukuran gambar maksimal 10 MB.'
+        : (err.message || 'Gagal mengunggah gambar.');
+      return res.status(400).json({ success: false, error: message });
+    }
+    if (!req.file) return res.status(400).json({ success: false, error: 'Gambar belum dipilih.' });
+    res.json({ success: true, image_path: 'src/images/blog-uploads/' + req.file.filename });
+  });
+});
+
 // ─── Personal Data (Data Saya) ───
 router.get('/personal-data', (req, res) => {
   res.json(getDb().prepare('SELECT * FROM personal_data ORDER BY sort_order').all());
