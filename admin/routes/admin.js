@@ -18,7 +18,7 @@ router.get('/dashboard', requireAuth, (req, res) => {
 
 const pageRoutes = [
   'profile', 'contact', 'personal-data', 'social-media', 'skills', 'abilities',
-  'experiences', 'education', 'projects', 'awards', 'blog'
+  'experiences', 'education', 'projects', 'awards', 'blog', 'achieve'
 ];
 
 pageRoutes.forEach(page => {

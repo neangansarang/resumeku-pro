@@ -28,7 +28,7 @@ let posts = [
 ];
 
 /* ── ACHIEVE & CONTRIBUTE (dummy) ── */
-const achievements = [
+let achievements = [
   // Achievement
   { icon: 'fas fa-trophy', category: 'Achievement', title: 'Juara 1 Hackathon Nasional 2024', excerpt: 'Tim kami memenangkan kompetisi hackathon nasional dengan membangun platform smart logistics dalam 24 jam. Juri menyoroti arsitektur sistem yang skalabel dan presentasi yang matang.', date: '18 Agustus 2024', readTime: '5 menit', content: `<p>Hackathon nasional 2024 diikuti oleh <strong>148 tim</strong> dari berbagai universitas dan perusahaan teknologi di Indonesia. Tim kami terdiri dari 4 orang dengan peran berbeda: frontend, backend, data, dan UI/UX.</p><h3>Tantangan Utama</h3><ul><li><strong>Waktu 24 jam</strong> – dari ide mentah sampai demo berjalan</li><li><strong>Data realtime</strong> – memproses ribuan titik per menit</li><li><strong>Demo di depan juri</strong> – harus jelas dalam 5 menit</li></ul><h3>Solusi Kami</h3><div class="modal-code">stack: React + Laravel + Redis\ndeploy: Docker Compose + VPS\n realtime: WebSocket + Queue</div><h3>Hasil</h3><p>Menjuarai 1 dari 148 tim, dengan penilaian tertinggi pada kategori <strong>Technical Implementation</strong> dan <strong>Potential Impact</strong>.</p>` },
   { icon: 'fas fa-microphone-lines', category: 'Achievement', title: 'Speaker Jakarta.js Meetup #42', excerpt: 'Berbagi pengalaman membangun design system yang konsisten di proyek React berskala besar, dihadiri 120+ developer dari berbagai perusahaan teknologi.', date: '12 Maret 2025', readTime: '4 menit', content: `<p>Jakarta.js Meetup adalah salah satu komunitas JavaScript terbesar di Indonesia. Di edisi ke-42, saya mendapat kepercayaan untuk menjadi speaker utama.</p><h3>Topik yang Dibahas</h3><ul><li><strong>Token Desain</strong> – menjaga konsistensi warna, spacing, dan tipografi</li><li><strong>Component API</strong> – menulis komponen yang mudah dipakai tim lain</li><li><strong>Migrasi bertahap</strong> – memindahkan aplikasi lama tanpa rewrite total</li></ul><h3>Dampak</h3><p>Materi dibagikan ke komunitas dan menjadi rujukan beberapa tim engineering untuk memulai inisiatif design system mereka.</p>` },
@@ -107,18 +107,19 @@ function closePost(key) {
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closePost(); });
 
-async function initPosts() {
+async function initSections() {
   try {
     const res = await fetch(new URL('data/data.json', document.baseURI));
     if (res.ok) {
       const data = await res.json();
       if (Array.isArray(data.posts)) posts = data.posts;
+      if (Array.isArray(data.achievements)) achievements = data.achievements;
     }
   } catch (e) {
-    console.warn('[blog] data.json tidak tersedia, memakai artikel bawaan');
+    console.warn('[content] data.json tidak tersedia, memakai data bawaan');
   }
   renderSection('blog');
+  renderSection('achieve');
 }
 
-renderSection('achieve');
-initPosts();
+initSections();

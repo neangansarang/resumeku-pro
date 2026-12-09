@@ -451,7 +451,7 @@ function removeBlogImageFile(relativePath) {
   }
 }
 
-router.post('/posts/upload-image', (req, res) => {
+function uploadContentImage(req, res) {
   blogImageUpload.single('image')(req, res, err => {
     if (err) {
       const message = err.code === 'LIMIT_FILE_SIZE'
@@ -462,6 +462,37 @@ router.post('/posts/upload-image', (req, res) => {
     if (!req.file) return res.status(400).json({ success: false, error: 'Gambar belum dipilih.' });
     res.json({ success: true, image_path: 'src/images/blog-uploads/' + req.file.filename });
   });
+}
+router.post('/posts/upload-image', uploadContentImage);
+router.post('/upload-image', uploadContentImage);
+
+// ─── Achieve & Contribute ───
+router.get('/achievements', (req, res) => {
+  res.json(getDb().prepare('SELECT * FROM achievements ORDER BY sort_order').all());
+});
+
+router.post('/achievements', (req, res) => {
+  const { title, category, icon, excerpt, date, read_time, content } = req.body;
+  const db = getDb();
+  const minOrder = db.prepare('SELECT COALESCE(MIN(sort_order), 0) - 1 AS next FROM achievements').get().next;
+  db.prepare('INSERT INTO achievements (title, category, icon, excerpt, date, read_time, content, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+    .run(title, category || '', icon || '', excerpt || '', date || '', read_time || '', content || '', minOrder);
+  syncJson();
+  res.json({ success: true });
+});
+
+router.put('/achievements/:id', (req, res) => {
+  const { title, category, icon, excerpt, date, read_time, content } = req.body;
+  getDb().prepare('UPDATE achievements SET title = ?, category = ?, icon = ?, excerpt = ?, date = ?, read_time = ?, content = ? WHERE id = ?')
+    .run(title, category || '', icon || '', excerpt || '', date || '', read_time || '', content || '', req.params.id);
+  syncJson();
+  res.json({ success: true });
+});
+
+router.delete('/achievements/:id', (req, res) => {
+  getDb().prepare('DELETE FROM achievements WHERE id = ?').run(req.params.id);
+  syncJson();
+  res.json({ success: true });
 });
 
 // ─── Personal Data (Data Saya) ───

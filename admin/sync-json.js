@@ -24,6 +24,15 @@ function syncJson() {
     readTime: p.read_time,
     content: p.content
   }));
+  const achievements = db.prepare('SELECT title, category, icon, excerpt, date, read_time, content FROM achievements ORDER BY sort_order').all().map(a => ({
+    icon: a.icon,
+    category: a.category,
+    title: a.title,
+    excerpt: a.excerpt,
+    date: a.date,
+    readTime: a.read_time,
+    content: a.content
+  }));
 
   const educationRows = db.prepare('SELECT * FROM education ORDER BY sort_order').all();
   const education = educationRows.map(e => ({
@@ -70,7 +79,8 @@ function syncJson() {
     projects: projects,
     awards: awards,
     personal_data: personalData,
-    posts: posts
+    posts: posts,
+    achievements: achievements
   };
 
   const dir = path.dirname(JSON_PATH);
