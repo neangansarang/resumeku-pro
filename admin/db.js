@@ -200,6 +200,12 @@ function initTables() {
     });
   }
 
+  // Migrasi: tambahkan kolom image_path untuk thumbnail achieve
+  const achieveCols = db.prepare('PRAGMA table_info(achievements)').all().map(c => c.name);
+  if (!achieveCols.includes('image_path')) {
+    db.exec("ALTER TABLE achievements ADD COLUMN image_path TEXT NOT NULL DEFAULT ''");
+  }
+
   // Isi awal: artikel Achieve & Contribute yang sebelumnya ada di js/script.js
   const achieveCount = db.prepare('SELECT COUNT(*) AS n FROM achievements').get().n;
   if (achieveCount === 0 && achievementSeed.length) {

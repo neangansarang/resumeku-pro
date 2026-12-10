@@ -472,27 +472,80 @@ router.get('/achievements', (req, res) => {
 });
 
 router.post('/achievements', (req, res) => {
-  const { title, category, icon, excerpt, date, read_time, content } = req.body;
+  const { title, category, icon, excerpt, date, read_time, content, image_path } = req.body;
   const db = getDb();
   const minOrder = db.prepare('SELECT COALESCE(MIN(sort_order), 0) - 1 AS next FROM achievements').get().next;
-  db.prepare('INSERT INTO achievements (title, category, icon, excerpt, date, read_time, content, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
-    .run(title, category || '', icon || '', excerpt || '', date || '', read_time || '', content || '', minOrder);
+  db.prepare('INSERT INTO achievements (title, category, icon, excerpt, date, read_time, content, image_path, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .run(title, category || '', icon || '', excerpt || '', date || '', read_time || '', content || '', image_path || '', minOrder);
   syncJson();
   res.json({ success: true });
 });
 
 router.put('/achievements/:id', (req, res) => {
-  const { title, category, icon, excerpt, date, read_time, content } = req.body;
-  getDb().prepare('UPDATE achievements SET title = ?, category = ?, icon = ?, excerpt = ?, date = ?, read_time = ?, content = ? WHERE id = ?')
-    .run(title, category || '', icon || '', excerpt || '', date || '', read_time || '', content || '', req.params.id);
+  const { title, category, icon, excerpt, date, read_time, content, image_path } = req.body;
+  const db = getDb();
+  const current = db.prepare('SELECT image_path FROM achievements WHERE id = ?').get(req.params.id);
+  const nextPath = image_path || '';
+  db.prepare('UPDATE achievements SET title = ?, category = ?, icon = ?, excerpt = ?, date = ?, read_time = ?, content = ?, image_path = ? WHERE id = ?')
+    .run(title, category || '', icon || '', excerpt || '', date || '', read_time || '', content || '', nextPath, req.params.id);
+  if (current && current.image_path && current.image_path !== nextPath) removeAchieveImageFile(current.image_path);
   syncJson();
   res.json({ success: true });
 });
 
 router.delete('/achievements/:id', (req, res) => {
-  getDb().prepare('DELETE FROM achievements WHERE id = ?').run(req.params.id);
+  const db = getDb();
+  const current = db.prepare('SELECT image_path FROM achievements WHERE id = ?').get(req.params.id);
+  db.prepare('DELETE FROM achievements WHERE id = ?').run(req.params.id);
+  if (current) removeAchieveImageFile(current.image_path);
   syncJson();
   res.json({ success: true });
+});
+
+// Thumbnail Achieve & Contribute, maks. 10 MB
+const achieveThumbDir = path.join(__dirname, '..', '..', 'src', 'images', 'achievements');
+if (!fs.existsSync(achieveThumbDir)) fs.mkdirSync(achieveThumbDir, { recursive: true });
+
+const achieveThumbUpload = multer({
+  storage: multer.diskStorage({
+    destination: (req, file, cb) => cb(null, achieveThumbDir),
+    filename: (req, file, cb) => {
+      const ext = ALLOWED_BLOG_IMAGE_TYPES[file.mimetype] || path.extname(file.originalname).toLowerCase();
+      cb(null, `achieve-${Date.now()}-${crypto.randomBytes(4).toString('hex')}${ext}`);
+    }
+  }),
+  limits: { fileSize: 10 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    const ext = path.extname(file.originalname).toLowerCase();
+    if (ALLOWED_BLOG_IMAGE_TYPES[file.mimetype] && ALLOWED_BLOG_IMAGE_EXT.includes(ext)) cb(null, true);
+    else cb(new Error('Format gambar tidak didukung. Gunakan JPG, PNG, GIF, WebP, AVIF, atau BMP.'));
+  }
+});
+
+function removeAchieveImageFile(relativePath) {
+  if (!relativePath) return;
+  const root = path.resolve(achieveThumbDir);
+  const target = path.resolve(__dirname, '..', '..', relativePath);
+  if (target.startsWith(root + path.sep) && fs.existsSync(target)) {
+    try {
+      fs.unlinkSync(target);
+    } catch (e) {
+      console.warn('[achievements] gagal menghapus thumbnail lama:', e.message);
+    }
+  }
+}
+
+router.post('/achievements/upload-thumbnail', (req, res) => {
+  achieveThumbUpload.single('image')(req, res, err => {
+    if (err) {
+      const message = err.code === 'LIMIT_FILE_SIZE'
+        ? 'Ukuran gambar maksimal 10 MB.'
+        : (err.message || 'Gagal mengunggah gambar.');
+      return res.status(400).json({ success: false, error: message });
+    }
+    if (!req.file) return res.status(400).json({ success: false, error: 'Gambar belum dipilih.' });
+    res.json({ success: true, image_path: 'src/images/achievements/' + req.file.filename });
+  });
 });
 
 // ─── Personal Data (Data Saya) ───

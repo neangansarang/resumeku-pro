@@ -15,11 +15,10 @@
     #contentEditor blockquote { border-left: 3px solid #7a8c7e; padding-left: 12px; margin: 10px 0; color: #6b6358; font-style: italic; }
     #contentEditor img {
       display: block;
+      width: 600px !important;
+      height: 320px !important;
       max-width: 100%;
-      max-height: 520px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
+      object-fit: cover;
       border-radius: 6px;
       margin: 10px 0;
       background: #f3f1ed;
@@ -368,7 +367,7 @@
       if (!file) return;
       try {
         const path = await uploadImage(file);
-        const tag = `<img src="${path}" alt="Gambar artikel" style="display:block;max-width:100%;height:auto;margin:10px 0;">`;
+        const tag = `<img src="${path}" alt="Gambar artikel" width="600" height="320" style="display:block;width:600px;height:320px;object-fit:cover;margin:10px 0;">`;
         if (sourceMode) {
           const pos = source.selectionStart == null ? source.value.length : source.selectionStart;
           source.value = source.value.slice(0, pos) + tag + source.value.slice(pos);

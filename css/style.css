@@ -505,7 +505,7 @@
   }
 
   /* ── BLOG PAGE ── */
-  .blog-page { margin: 0 0px; }
+  .blog-page { margin: 0; width: 100%; }
   .blog-page.has-detail .blog-grid { flex: 2 1 0%; grid-template-columns: 1fr; }
   .blog-header {
     background: var(--stone-800);
@@ -531,6 +531,26 @@
 
   .blog-layout { display: flex; gap: 24px; align-items: flex-start; }
   .blog-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; flex: 1; min-width: 0; }
+  /* Saat kosong, lepas constraint grid/flex agar empty state selebar area konten
+     (kelas is-empty dipasang pada elemen .page oleh renderSection) */
+  .page.is-empty .blog-layout,
+  .page.is-empty .blog-grid { display: block; }
+  .content-empty-state {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 220px;
+    padding: 28px 32px;
+    text-align: center;
+    background: var(--white);
+    border: 1px dashed var(--stone-300);
+    border-radius: 8px;
+  }
+  .content-empty-state i { font-size: 30px; color: var(--stone-300); }
+  .content-empty-state p { margin: 0; font-size: 13px; color: var(--stone-500); }
   .blog-card {
     background: var(--white);
     border-radius: 8px;

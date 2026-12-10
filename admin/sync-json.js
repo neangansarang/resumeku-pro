@@ -24,7 +24,8 @@ function syncJson() {
     readTime: p.read_time,
     content: p.content
   }));
-  const achievements = db.prepare('SELECT title, category, icon, excerpt, date, read_time, content FROM achievements ORDER BY sort_order').all().map(a => ({
+  const achievements = db.prepare('SELECT title, category, icon, image_path, excerpt, date, read_time, content FROM achievements ORDER BY sort_order').all().map(a => ({
+    img: a.image_path,
     icon: a.icon,
     category: a.category,
     title: a.title,

@@ -45,19 +45,33 @@ let achievements = [
 
 /* ── Section config: blog & achieve memakai struktur/kelas yang sama ── */
 const SECTIONS = {
-  blog:    { items: () => posts,        gridId: 'blog-grid',     rootId: 'page-blog',    pfx: 'post-detail' },
-  achieve: { items: () => achievements, gridId: 'achieve-grid', rootId: 'page-achieve', pfx: 'achieve-detail' }
+  blog:    { items: () => posts,        gridId: 'blog-grid',     rootId: 'page-blog',    pfx: 'post-detail', emptyText: 'Belum ada Blog & Tulisan' },
+  achieve: { items: () => achievements, gridId: 'achieve-grid', rootId: 'page-achieve', pfx: 'achieve-detail', emptyText: 'Belum ada Achieve & Contribute' }
 };
 let openSection = null;
 
 function renderSection(key) {
   const cfg = SECTIONS[key];
+  const list = cfg.items();
+  const root = document.getElementById(cfg.rootId);
+  root.classList.toggle('is-empty', !list.length);
 
-  document.getElementById(cfg.gridId).innerHTML = cfg.items().map((p, i) => `
+  if (!list.length) {
+    document.getElementById(cfg.gridId).innerHTML = `
+      <div class="content-empty-state">
+        <i class="fas fa-inbox"></i>
+        <p>${cfg.emptyText}</p>
+      </div>`;
+    return;
+  }
+
+  document.getElementById(cfg.gridId).innerHTML = list.map((p, i) => `
     <div class="blog-card" onclick="openPost('${key}', ${i})">
-      ${p.icon
-        ? `<div class="blog-thumb blog-thumb-icon"><i class="${p.icon}"></i></div>`
-        : `<div class="blog-thumb"><img src="${p.img}" alt="${p.title}"></div>`}
+      ${p.img
+        ? `<div class="blog-thumb"><img src="${p.img}" alt="${p.title}"></div>`
+        : p.icon
+          ? `<div class="blog-thumb blog-thumb-icon"><i class="${p.icon}"></i></div>`
+          : `<div class="blog-thumb"></div>`}
       <div class="blog-card-body">
         <div class="blog-category">${p.category}</div>
         <div class="blog-card-title">${p.title}</div>
