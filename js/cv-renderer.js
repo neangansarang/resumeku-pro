@@ -2,17 +2,29 @@ let awardsData = [];
 let projectsData = [];
 let projectCarousel = { index: 0, images: [] };
 
-async function renderCV() {
-  try {
-    const res = await fetch(new URL('data/data.json', document.baseURI));
-    if (!res.ok) throw new Error('Failed to fetch');
-    const data = await res.json();
-    renderSidebar(data);
-    renderMain(data);
-    renderRight(data);
-  } catch (e) {
-    console.warn('[cv] data.json not available, rendering empty CV');
+function loadResumeData() {
+  const el = document.getElementById('resume-data');
+  if (!el) {
+    console.warn('[cv] elemen #resume-data tidak ditemukan');
+    return null;
   }
+  try {
+    return JSON.parse(el.textContent);
+  } catch (e) {
+    console.warn('[cv] gagal memparsing data inline', e);
+    return null;
+  }
+}
+
+async function renderCV() {
+  const data = loadResumeData();
+  if (!data) {
+    console.warn('[cv] data.json not available, rendering empty CV');
+    return;
+  }
+  renderSidebar(data);
+  renderMain(data);
+  renderRight(data);
 }
 
 function formatDateID(iso) {

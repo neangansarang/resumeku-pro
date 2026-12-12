@@ -26,11 +26,10 @@ jobs:
 
       - name: Stage public resume
         run: |
-          mkdir -p publish/css publish/js publish/data publish/src
+          mkdir -p publish/css publish/js publish/src
           cp index.html publish/
           cp css/style.css publish/css/
           cp js/script.js js/cv-renderer.js publish/js/
-          cp data/data.json publish/data/
           cp -r src/images src/attachments publish/src/
 
       - uses: actions/upload-pages-artifact@v3

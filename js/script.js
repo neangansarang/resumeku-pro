@@ -121,15 +121,26 @@ function closePost(key) {
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closePost(); });
 
-async function initSections() {
+function loadResumeData() {
+  const el = document.getElementById('resume-data');
+  if (!el) {
+    console.warn('[content] elemen #resume-data tidak ditemukan, memakai data bawaan');
+    return null;
+  }
   try {
-    const res = await fetch(new URL('data/data.json', document.baseURI));
-    if (res.ok) {
-      const data = await res.json();
-      if (Array.isArray(data.posts)) posts = data.posts;
-      if (Array.isArray(data.achievements)) achievements = data.achievements;
-    }
+    return JSON.parse(el.textContent);
   } catch (e) {
+    console.warn('[content] gagal memparsing data inline, memakai data bawaan', e);
+    return null;
+  }
+}
+
+async function initSections() {
+  const data = loadResumeData();
+  if (data) {
+    if (Array.isArray(data.posts)) posts = data.posts;
+    if (Array.isArray(data.achievements)) achievements = data.achievements;
+  } else {
     console.warn('[content] data.json tidak tersedia, memakai data bawaan');
   }
   renderSection('blog');
