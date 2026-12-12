@@ -58,15 +58,7 @@ body.bg-stone-100 aside.w-56 h2 {
   text-transform: uppercase;
 }
 
-body.bg-stone-100 aside.w-56 h2::before {
-  content: '';
-  width: 10px;
-  height: 10px;
-  flex: 0 0 auto;
-  border-radius: 3px;
-  background: var(--admin-sage);
-  box-shadow: 0 0 0 4px rgba(122, 140, 126, .18);
-}
+
 
 body.bg-stone-100 aside.w-56 nav a {
   position: relative;
@@ -184,6 +176,46 @@ body.bg-stone-100 aside.w-56 > div.border-t > a:hover {
   background: rgba(255, 255, 255, .07);
   color: #ffffff;
   text-decoration: none;
+}
+
+.admin-logout-desktop { display: block; }
+
+@media (max-width: 767px) {
+  body.bg-stone-100 > div.flex { flex-direction: column; }
+
+  body.bg-stone-100 > div.flex > aside.w-56 {
+    position: static;
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    padding: 16px;
+    box-shadow: 0 4px 16px rgba(26, 24, 21, .12);
+  }
+
+  body.bg-stone-100 aside.w-56 h2 { margin-bottom: 12px; }
+
+  body.bg-stone-100 aside.w-56 nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+
+  body.bg-stone-100 aside.w-56 nav a {
+    flex: 0 0 auto;
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  body.bg-stone-100 aside.w-56 nav a::before,
+  body.bg-stone-100 aside.w-56 > div.border-t > a::before { width: 15px; height: 15px; }
+  body.bg-stone-100 aside.w-56 nav a:hover { transform: none; }
+
+  body.bg-stone-100 main.flex-1 { padding: 24px 16px 40px; }
+  body.bg-stone-100 main h1 { font-size: 22px; }
+  body.flex.bg-stone-100 > div.max-w-sm { padding: 28px 22px; }
+
+  .admin-logout-desktop { display: none; }
 }
 
 body.bg-stone-100 aside.w-56 nav a:hover::before,
@@ -498,39 +530,4 @@ body.flex.bg-stone-100 h1 {
   background: #fdf0ee;
 }
 
-/* ---------------------------------------------------------- responsive */
-@media (max-width: 767px) {
-  body.bg-stone-100 > div.flex { flex-direction: column; }
 
-  body.bg-stone-100 > div.flex > aside.w-56 {
-    position: static;
-    width: 100%;
-    height: auto;
-    min-height: auto;
-    padding: 16px;
-    box-shadow: 0 4px 16px rgba(26, 24, 21, .12);
-  }
-
-  body.bg-stone-100 aside.w-56 h2 { margin-bottom: 12px; }
-
-  body.bg-stone-100 aside.w-56 nav {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 6px;
-  }
-
-  body.bg-stone-100 aside.w-56 nav a {
-    flex: 0 0 auto;
-    padding: 8px 11px;
-    font-size: 12px;
-  }
-
-  body.bg-stone-100 aside.w-56 nav a::before,
-  body.bg-stone-100 aside.w-56 > div.border-t > a::before { width: 15px; height: 15px; }
-  body.bg-stone-100 aside.w-56 nav a:hover { transform: none; }
-
-  body.bg-stone-100 main.flex-1 { padding: 24px 16px 40px; }
-  body.bg-stone-100 main h1 { font-size: 22px; }
-  body.flex.bg-stone-100 > div.max-w-sm { padding: 28px 22px; }
-}
