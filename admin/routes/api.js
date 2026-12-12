@@ -246,30 +246,109 @@ router.delete('/education/:id', (req, res) => {
 });
 
 // ─── Projects ───
+const projectImageDir = path.join(__dirname, '..', '..', 'src', 'images', 'project-uploads');
+if (!fs.existsSync(projectImageDir)) fs.mkdirSync(projectImageDir, { recursive: true });
+
+const ALLOWED_PROJECT_IMAGE_TYPES = {
+  'image/jpeg': '.jpg',
+  'image/pjpeg': '.jpg',
+  'image/png': '.png',
+  'image/gif': '.gif',
+  'image/webp': '.webp',
+  'image/avif': '.avif',
+  'image/bmp': '.bmp'
+};
+const ALLOWED_PROJECT_IMAGE_EXT = ['.jpg', '.jpeg', '.jfif', '.png', '.gif', '.webp', '.avif', '.bmp'];
+
+const projectImageUpload = multer({
+  storage: multer.diskStorage({
+    destination: (req, file, cb) => cb(null, projectImageDir),
+    filename: (req, file, cb) => {
+      const ext = ALLOWED_PROJECT_IMAGE_TYPES[file.mimetype] || path.extname(file.originalname).toLowerCase();
+      cb(null, `project-${Date.now()}-${crypto.randomBytes(4).toString('hex')}${ext}`);
+    }
+  }),
+  limits: { fileSize: 10 * 1024 * 1024, files: 5 },
+  fileFilter: (req, file, cb) => {
+    const ext = path.extname(file.originalname).toLowerCase();
+    if (ALLOWED_PROJECT_IMAGE_TYPES[file.mimetype] && ALLOWED_PROJECT_IMAGE_EXT.includes(ext)) cb(null, true);
+    else cb(new Error('Format gambar tidak didukung. Gunakan JPG, PNG, GIF, WebP, AVIF, atau BMP.'));
+  }
+});
+
+function splitProjectImages(value) {
+  return String(value || '').split(',').map(p => p.trim()).filter(Boolean);
+}
+
+function removeProjectImageFiles(value) {
+  const root = path.resolve(projectImageDir);
+  splitProjectImages(value).forEach(relativePath => {
+    const target = path.resolve(__dirname, '..', '..', relativePath);
+    if (target.startsWith(root + path.sep) && fs.existsSync(target)) {
+      try {
+        fs.unlinkSync(target);
+      } catch (e) {
+        console.warn('[projects] gagal menghapus gambar lama:', e.message);
+      }
+    }
+  });
+}
+
+function projectImageValue(images) {
+  return Array.isArray(images) ? images.join(',') : (images || '');
+}
+
+// Gambar carousel proyek: maks. 5 file, maks. 10 MB per file
+router.post('/projects/upload-images', (req, res) => {
+  projectImageUpload.array('images', 5)(req, res, err => {
+    if (err) {
+      const message = err.code === 'LIMIT_FILE_SIZE'
+        ? 'Ukuran gambar maksimal 10 MB.'
+        : err.code === 'LIMIT_FILE_COUNT'
+          ? 'Maksimal 5 gambar per proyek.'
+          : (err.message || 'Gagal mengunggah gambar.');
+      return res.status(400).json({ success: false, error: message });
+    }
+    const imagePaths = (req.files || []).map(f => 'src/images/project-uploads/' + f.filename);
+    res.json({ success: true, image_paths: imagePaths });
+  });
+});
+
 router.get('/projects', (req, res) => {
   res.json(getDb().prepare('SELECT * FROM projects ORDER BY sort_order').all());
 });
 
 router.post('/projects', (req, res) => {
-  const { name, description, tech_stack, link } = req.body;
+  const { name, system_info, description, tech_stack, images, problem, solution, link } = req.body;
   const db = getDb();
   const maxOrder = db.prepare('SELECT COALESCE(MAX(sort_order), 0) + 1 AS next FROM projects').get().next;
-  db.prepare('INSERT INTO projects (name, description, tech_stack, link, sort_order) VALUES (?, ?, ?, ?, ?)')
-    .run(name, description || '', tech_stack || '', link || '', maxOrder);
+  db.prepare('INSERT INTO projects (name, system_info, description, tech_stack, images, problem, solution, link, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .run(name, system_info || '', description || '', tech_stack || '', projectImageValue(images), problem || '', solution || '', link || '', maxOrder);
   syncJson();
   res.json({ success: true });
 });
 
 router.put('/projects/:id', (req, res) => {
-  const { name, description, tech_stack, link } = req.body;
-  getDb().prepare('UPDATE projects SET name = ?, description = ?, tech_stack = ?, link = ? WHERE id = ?')
-    .run(name, description || '', tech_stack || '', link || '', req.params.id);
+  const { name, system_info, description, tech_stack, images, problem, solution, link } = req.body;
+  const db = getDb();
+  const current = db.prepare('SELECT images FROM projects WHERE id = ?').get(req.params.id);
+  const imageValue = projectImageValue(images);
+  db.prepare('UPDATE projects SET name = ?, system_info = ?, description = ?, tech_stack = ?, images = ?, problem = ?, solution = ?, link = ? WHERE id = ?')
+    .run(name, system_info || '', description || '', tech_stack || '', imageValue, problem || '', solution || '', link || '', req.params.id);
+  if (current) {
+    const kept = splitProjectImages(imageValue);
+    const removed = splitProjectImages(current.images).filter(p => !kept.includes(p));
+    removeProjectImageFiles(removed.join(','));
+  }
   syncJson();
   res.json({ success: true });
 });
 
 router.delete('/projects/:id', (req, res) => {
-  getDb().prepare('DELETE FROM projects WHERE id = ?').run(req.params.id);
+  const db = getDb();
+  const current = db.prepare('SELECT images FROM projects WHERE id = ?').get(req.params.id);
+  db.prepare('DELETE FROM projects WHERE id = ?').run(req.params.id);
+  if (current) removeProjectImageFiles(current.images);
   syncJson();
   res.json({ success: true });
 });

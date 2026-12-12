@@ -1,4 +1,6 @@
 let awardsData = [];
+let projectsData = [];
+let projectCarousel = { index: 0, images: [] };
 
 async function renderCV() {
   try {
@@ -182,11 +184,15 @@ function renderMain(data) {
   }
 
   // Projects
+  projectsData = projects;
   if (projects.length) {
     html += `<div><div class="main-section-title">// Proyek</div><div class="project-grid">`;
-    projects.forEach(pr => {
+    projects.forEach((pr, i) => {
       const tags = (pr.tech_stack || '').split(',').map(t => t.trim()).filter(Boolean);
-      html += `<div class="project-item">
+      html += `<div class="project-item project-item-button" role="button" tabindex="0"
+        onclick="openProjectModal(${i})"
+        onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openProjectModal(${i}); }"
+        title="Lihat detail proyek" aria-label="Lihat detail proyek: ${pr.name}">
         <div class="project-name">${pr.name}</div>
         ${pr.description ? `<div class="project-desc">${pr.description}</div>` : ''}
         ${tags.length ? `<div class="project-tags">${tags.map(t => `<span class="project-tag">${t}</span>`).join('')}</div>` : ''}
@@ -301,8 +307,168 @@ function closeAwardModal() {
   document.body.classList.remove('modal-open');
 }
 
+/* ── PROJECT DETAIL MODAL ── */
+function projectSection(label) {
+  const wrap = document.createElement('div');
+  wrap.className = 'project-modal-section';
+  const title = document.createElement('div');
+  title.className = 'project-modal-label';
+  title.textContent = label;
+  wrap.appendChild(title);
+  return wrap;
+}
+
+function projectText(text) {
+  const p = document.createElement('p');
+  p.className = 'project-modal-text';
+  p.textContent = text;
+  return p;
+}
+
+function buildProjectCarousel(urls, name) {
+  const wrap = document.createElement('div');
+  wrap.className = 'project-carousel';
+
+  const frame = document.createElement('div');
+  frame.className = 'project-carousel-frame';
+
+  const img = document.createElement('img');
+  img.className = 'project-carousel-image';
+  img.alt = name || 'Gambar proyek';
+  frame.appendChild(img);
+
+  if (urls.length > 1) {
+    const prev = document.createElement('button');
+    prev.type = 'button';
+    prev.className = 'project-carousel-nav project-carousel-prev';
+    prev.setAttribute('aria-label', 'Gambar sebelumnya');
+    prev.innerHTML = '<i class="fas fa-chevron-left"></i>';
+    prev.onclick = () => projectCarouselStep(-1);
+    frame.appendChild(prev);
+
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'project-carousel-nav project-carousel-next';
+    next.setAttribute('aria-label', 'Gambar berikutnya');
+    next.innerHTML = '<i class="fas fa-chevron-right"></i>';
+    next.onclick = () => projectCarouselStep(1);
+    frame.appendChild(next);
+  }
+
+  const counter = document.createElement('div');
+  counter.className = 'project-carousel-counter';
+  frame.appendChild(counter);
+  wrap.appendChild(frame);
+
+  if (urls.length > 1) {
+    const dots = document.createElement('div');
+    dots.className = 'project-carousel-dots';
+    urls.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'project-carousel-dot';
+      dot.setAttribute('aria-label', `Gambar ${i + 1}`);
+      dot.onclick = () => projectCarouselGo(i);
+      dots.appendChild(dot);
+    });
+    wrap.appendChild(dots);
+  }
+  return wrap;
+}
+
+function renderProjectCarousel() {
+  const modal = document.getElementById('project-modal');
+  const img = modal.querySelector('.project-carousel-image');
+  if (!img || !projectCarousel.images.length) return;
+  img.src = projectCarousel.images[projectCarousel.index];
+  const counter = modal.querySelector('.project-carousel-counter');
+  if (counter) counter.textContent = `${projectCarousel.index + 1} / ${projectCarousel.images.length}`;
+  modal.querySelectorAll('.project-carousel-dot').forEach((dot, i) => {
+    dot.classList.toggle('active', i === projectCarousel.index);
+  });
+}
+
+function projectCarouselStep(step) {
+  if (!projectCarousel.images.length) return;
+  const n = projectCarousel.images.length;
+  projectCarousel.index = (projectCarousel.index + step + n) % n;
+  renderProjectCarousel();
+}
+
+function projectCarouselGo(index) {
+  if (!projectCarousel.images.length) return;
+  projectCarousel.index = Math.max(0, Math.min(index, projectCarousel.images.length - 1));
+  renderProjectCarousel();
+}
+
+function openProjectModal(index) {
+  const pr = projectsData[index];
+  if (!pr) return;
+  closeAwardModal();
+
+  const modal = document.getElementById('project-modal');
+  const body = document.getElementById('project-modal-body');
+  const footer = document.getElementById('project-modal-footer');
+  const link = document.getElementById('project-modal-link');
+
+  document.getElementById('project-modal-title').textContent = pr.name || 'Proyek';
+  document.getElementById('project-modal-system').textContent = pr.system_info ? `Sistem / Aplikasi: ${pr.system_info}` : '';
+
+  body.replaceChildren();
+  footer.classList.add('hidden');
+
+  const urls = Array.isArray(pr.images) ? pr.images.filter(Boolean) : [];
+  projectCarousel = { index: 0, images: urls.map(resolveAssetPath) };
+  if (urls.length) {
+    body.appendChild(buildProjectCarousel(projectCarousel.images, pr.name));
+    renderProjectCarousel();
+  } else {
+    body.appendChild(buildEmptyState('Belum ada gambar untuk proyek ini.'));
+  }
+
+  const tags = String(pr.tech_stack || '').split(',').map(t => t.trim()).filter(Boolean);
+  if (tags.length) {
+    const section = projectSection('// Tech Stack');
+    const tagWrap = document.createElement('div');
+    tagWrap.className = 'project-modal-tags';
+    tags.forEach(t => {
+      const tag = document.createElement('span');
+      tag.className = 'project-tag';
+      tag.textContent = t;
+      tagWrap.appendChild(tag);
+    });
+    section.appendChild(tagWrap);
+    body.appendChild(section);
+  }
+
+  [['// Deskripsi Sistem', pr.description], ['// Problem', pr.problem], ['// Solusi', pr.solution]].forEach(([label, text]) => {
+    if (!text) return;
+    const section = projectSection(label);
+    section.appendChild(projectText(text));
+    body.appendChild(section);
+  });
+
+  if (pr.link) {
+    link.href = pr.link;
+    footer.classList.remove('hidden');
+  }
+
+  modal.classList.remove('hidden');
+  document.body.classList.add('modal-open');
+  modal.querySelector('.award-modal-close').focus();
+}
+
+function closeProjectModal() {
+  document.getElementById('project-modal').classList.add('hidden');
+  document.body.classList.remove('modal-open');
+  projectCarousel = { index: 0, images: [] };
+}
+
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeAwardModal();
+  if (e.key === 'Escape') { closeAwardModal(); closeProjectModal(); }
+  const projectOpen = !document.getElementById('project-modal').classList.contains('hidden');
+  if (projectOpen && e.key === 'ArrowLeft') projectCarouselStep(-1);
+  if (projectOpen && e.key === 'ArrowRight') projectCarouselStep(1);
 });
 
 document.addEventListener('DOMContentLoaded', renderCV);

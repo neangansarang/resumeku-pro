@@ -101,8 +101,12 @@ function initTables() {
     CREATE TABLE IF NOT EXISTS projects (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       name TEXT NOT NULL,
+      system_info TEXT NOT NULL DEFAULT '',
       description TEXT NOT NULL DEFAULT '',
       tech_stack TEXT NOT NULL DEFAULT '',
+      images TEXT NOT NULL DEFAULT '',
+      problem TEXT NOT NULL DEFAULT '',
+      solution TEXT NOT NULL DEFAULT '',
       link TEXT NOT NULL DEFAULT '',
       sort_order INTEGER NOT NULL DEFAULT 0
     );
@@ -190,6 +194,14 @@ function initTables() {
   if (!attachmentCols.includes('attachment_path')) {
     db.exec("ALTER TABLE awards ADD COLUMN attachment_path TEXT NOT NULL DEFAULT ''");
   }
+
+  // Migrasi: field detail proyek (info sistem, carousel gambar, problem & solusi)
+  const projectCols = db.prepare('PRAGMA table_info(projects)').all().map(c => c.name);
+  ['system_info', 'images', 'problem', 'solution'].forEach(column => {
+    if (!projectCols.includes(column)) {
+      db.exec(`ALTER TABLE projects ADD COLUMN ${column} TEXT NOT NULL DEFAULT ''`);
+    }
+  });
 
   // Isi awal: artikel blog yang sebelumnya tersimpan di js/script.js
   const blogCount = db.prepare('SELECT COUNT(*) AS n FROM blog_posts').get().n;

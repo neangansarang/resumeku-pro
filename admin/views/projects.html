@@ -38,7 +38,7 @@
       <div class="bg-white rounded-lg shadow overflow-hidden">
         <table class="w-full text-left">
           <thead class="bg-stone-100 text-stone-600 text-sm">
-            <tr><th class="p-3">Nama</th><th class="p-3">Tech Stack</th><th class="p-3">Link</th><th class="p-3">Aksi</th></tr>
+            <tr><th class="p-3">Nama</th><th class="p-3">Tech Stack</th><th class="p-3">Gambar</th><th class="p-3">Link</th><th class="p-3">Aksi</th></tr>
           </thead>
           <tbody id="tableBody" class="text-sm text-stone-700"></tbody>
         </table>
@@ -46,7 +46,7 @@
     </main>
   </div>
   <div id="modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center">
-    <div class="bg-white rounded-lg p-6 w-full max-w-lg">
+    <div class="bg-white rounded-lg p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
       <h2 class="text-lg font-semibold mb-4" id="modalTitle">Tambah Project</h2>
       <form id="itemForm" class="space-y-3">
         <input type="hidden" name="id">
@@ -55,12 +55,31 @@
           <input type="text" name="name" required class="w-full px-3 py-2 border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-stone-500">
         </div>
         <div>
+          <label class="block text-sm font-medium text-stone-700">System / Aplikasi</label>
+          <input type="text" name="system_info" placeholder="Mis. Sistem Manajemen Toko Online" class="w-full px-3 py-2 border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-stone-500">
+        </div>
+        <div>
           <label class="block text-sm font-medium text-stone-700">Description</label>
           <textarea name="description" rows="2" class="w-full px-3 py-2 border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-stone-500"></textarea>
         </div>
         <div>
           <label class="block text-sm font-medium text-stone-700">Tech Stack</label>
           <input type="text" name="tech_stack" placeholder="React, Node.js, PostgreSQL" class="w-full px-3 py-2 border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-stone-500">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-stone-700">Gambar Proyek (maks. 5)</label>
+          <input type="file" name="images" accept="image/*" multiple
+            class="w-full text-sm text-stone-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-stone-100 file:text-stone-700 hover:file:bg-stone-200">
+          <p class="text-xs text-stone-400 mt-1" style="font-style: italic;">*) Maks. 5 gambar, 10 MB per gambar. Format: JPG, PNG, GIF, WebP, AVIF, BMP.</p>
+          <div id="imageList" class="mt-2 space-y-2"></div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-stone-700">Problem</label>
+          <textarea name="problem" rows="2" class="w-full px-3 py-2 border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-stone-500"></textarea>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-stone-700">Solusi</label>
+          <textarea name="solution" rows="2" class="w-full px-3 py-2 border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-stone-500"></textarea>
         </div>
         <div>
           <label class="block text-sm font-medium text-stone-700">Link (opsional)</label>
@@ -75,6 +94,17 @@
   </div>
   <script>
     let items = [];
+    let currentImages = [];
+
+    function esc(str) {
+      return String(str == null ? '' : str).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+    function splitImages(value) {
+      if (Array.isArray(value)) return value.filter(Boolean);
+      return String(value || '').split(',').map(s => s.trim()).filter(Boolean);
+    }
     async function load() {
       const res = await fetch('/api/projects');
       items = await res.json();
@@ -83,9 +113,10 @@
     function render() {
       document.getElementById('tableBody').innerHTML = items.map(item => `
         <tr class="border-t border-stone-200">
-          <td class="p-3 font-medium">${item.name}</td>
-          <td class="p-3 text-sm">${item.tech_stack || '-'}</td>
-          <td class="p-3">${item.link ? `<a href="${item.link}" target="_blank" class="text-blue-600">Link</a>` : '-'}</td>
+          <td class="p-3 font-medium">${esc(item.name)}</td>
+          <td class="p-3 text-sm">${esc(item.tech_stack) || '-'}</td>
+          <td class="p-3 text-sm">${splitImages(item.images).length} gambar</td>
+          <td class="p-3">${item.link ? `<a href="${esc(item.link)}" target="_blank" class="text-blue-600">Link</a>` : '-'}</td>
           <td class="p-3 space-x-2">
             <button onclick='editItem(${JSON.stringify(item).replace(/'/g,"&#39;")})' class="text-blue-600 hover:underline">Edit</button>
             <button onclick="deleteItem(${item.id})" class="text-red-600 hover:underline">Hapus</button>
@@ -93,16 +124,32 @@
         </tr>
       `).join('');
     }
+    function renderImages() {
+      document.getElementById('imageList').innerHTML = currentImages.map((p, i) => `
+        <div class="flex items-center gap-3 border border-stone-200 rounded-md p-2">
+          <img src="/${esc(p)}" alt="Gambar ${i + 1}" class="w-16 h-12 object-cover rounded border border-stone-200">
+          <span class="flex-1 text-xs text-stone-600 truncate">${esc(String(p).split('/').pop())}</span>
+          <label class="flex items-center gap-1 text-xs text-red-600 cursor-pointer whitespace-nowrap">
+            <input type="checkbox" class="remove-image" data-index="${i}"> Hapus
+          </label>
+        </div>
+      `).join('');
+    }
     function openForm(data) {
       document.getElementById('modal').classList.remove('hidden');
       const form = document.getElementById('itemForm');
       form.reset();
       document.getElementById('modalTitle').textContent = data ? 'Edit Project' : 'Tambah Project';
+      currentImages = splitImages(data ? data.images : '');
+      renderImages();
       if (data) {
         form.querySelector('[name="id"]').value = data.id;
-        form.querySelector('[name="name"]').value = data.name;
+        form.querySelector('[name="name"]').value = data.name || '';
+        form.querySelector('[name="system_info"]').value = data.system_info || '';
         form.querySelector('[name="description"]').value = data.description || '';
         form.querySelector('[name="tech_stack"]').value = data.tech_stack || '';
+        form.querySelector('[name="problem"]').value = data.problem || '';
+        form.querySelector('[name="solution"]').value = data.solution || '';
         form.querySelector('[name="link"]').value = data.link || '';
       }
     }
@@ -115,9 +162,38 @@
     }
     document.getElementById('itemForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const form = new FormData(e.target);
-      const payload = { name: form.get('name'), description: form.get('description'), tech_stack: form.get('tech_stack'), link: form.get('link') };
-      const id = form.get('id');
+      const form = e.target;
+      const fd = new FormData(form);
+      const removed = new Set([...document.querySelectorAll('.remove-image:checked')].map(el => Number(el.dataset.index)));
+      const kept = currentImages.filter((_, i) => !removed.has(i));
+      const files = [...form.querySelector('[name="images"]').files];
+      if (kept.length + files.length > 5) {
+        alert('Maksimal 5 gambar per proyek.');
+        return;
+      }
+      let uploaded = [];
+      if (files.length) {
+        const uploadForm = new FormData();
+        files.forEach(file => uploadForm.append('images', file));
+        const uploadRes = await fetch('/api/projects/upload-images', { method: 'POST', body: uploadForm });
+        const uploadData = await uploadRes.json();
+        if (!uploadData.success) {
+          alert(uploadData.error || 'Gagal mengunggah gambar.');
+          return;
+        }
+        uploaded = uploadData.image_paths || [];
+      }
+      const payload = {
+        name: fd.get('name'),
+        system_info: fd.get('system_info'),
+        description: fd.get('description'),
+        tech_stack: fd.get('tech_stack'),
+        images: [...kept, ...uploaded].slice(0, 5),
+        problem: fd.get('problem'),
+        solution: fd.get('solution'),
+        link: fd.get('link')
+      };
+      const id = fd.get('id');
       if (id) {
         await fetch(`/api/projects/${id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       } else {

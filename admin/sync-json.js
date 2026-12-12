@@ -12,7 +12,16 @@ function syncJson() {
   const socialMedia = db.prepare('SELECT platform, url, icon FROM social_media ORDER BY sort_order').all();
   const skills = db.prepare('SELECT name, percentage FROM skills ORDER BY sort_order').all();
   const abilities = db.prepare('SELECT name FROM abilities ORDER BY id').all().map(a => a.name);
-  const projects = db.prepare('SELECT name, description, tech_stack, link FROM projects ORDER BY sort_order').all();
+  const projects = db.prepare('SELECT name, system_info, description, tech_stack, images, problem, solution, link FROM projects ORDER BY sort_order').all().map(p => ({
+    name: p.name,
+    system_info: p.system_info || '',
+    description: p.description || '',
+    tech_stack: p.tech_stack || '',
+    images: String(p.images || '').split(',').map(s => s.trim()).filter(Boolean),
+    problem: p.problem || '',
+    solution: p.solution || '',
+    link: p.link || ''
+  }));
   const awards = db.prepare('SELECT name, issuer, year, year_start, year_end, attachment_path FROM awards ORDER BY sort_order').all();
   const personalData = db.prepare('SELECT label, value, icon, type FROM personal_data ORDER BY sort_order').all();
   const posts = db.prepare('SELECT title, category, excerpt, date, read_time, image_path, content FROM blog_posts ORDER BY sort_order').all().map(p => ({
