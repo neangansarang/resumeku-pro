@@ -477,15 +477,7 @@ router.put('/posts/:id', (req, res) => {
   res.json({ success: true });
 });
 
-router.delete('/posts/:id', (req, res) => {
-  const db = getDb();
-  const current = db.prepare('SELECT image_path FROM blog_posts WHERE id = ?').get(req.params.id);
-  db.prepare('DELETE FROM blog_posts WHERE id = ?').run(req.params.id);
-  if (current) removeBlogImageFile(current.image_path);
-  syncJson();
-  res.json({ success: true });
-});
-
+// Harus didaftarkan SEBELUM '/posts/:id' agar tidak tertangkap sebagai id = "bulk"
 router.delete('/posts/bulk', (req, res) => {
   const { ids } = req.body || {};
   if (!Array.isArray(ids) || ids.length === 0) {
@@ -502,6 +494,15 @@ router.delete('/posts/bulk', (req, res) => {
   tx();
   syncJson();
   res.json({ success: true, deleted: ids.length });
+});
+
+router.delete('/posts/:id', (req, res) => {
+  const db = getDb();
+  const current = db.prepare('SELECT image_path FROM blog_posts WHERE id = ?').get(req.params.id);
+  db.prepare('DELETE FROM blog_posts WHERE id = ?').run(req.params.id);
+  if (current) removeBlogImageFile(current.image_path);
+  syncJson();
+  res.json({ success: true });
 });
 
 // Gambar artikel (thumbnail & isi konten), maks. 10 MB
@@ -590,15 +591,7 @@ router.put('/achievements/:id', (req, res) => {
   res.json({ success: true });
 });
 
-router.delete('/achievements/:id', (req, res) => {
-  const db = getDb();
-  const current = db.prepare('SELECT image_path FROM achievements WHERE id = ?').get(req.params.id);
-  db.prepare('DELETE FROM achievements WHERE id = ?').run(req.params.id);
-  if (current) removeAchieveImageFile(current.image_path);
-  syncJson();
-  res.json({ success: true });
-});
-
+// Harus didaftarkan SEBELUM '/achievements/:id' agar tidak tertangkap sebagai id = "bulk"
 router.delete('/achievements/bulk', (req, res) => {
   const { ids } = req.body || {};
   if (!Array.isArray(ids) || ids.length === 0) {
@@ -615,6 +608,15 @@ router.delete('/achievements/bulk', (req, res) => {
   tx();
   syncJson();
   res.json({ success: true, deleted: ids.length });
+});
+
+router.delete('/achievements/:id', (req, res) => {
+  const db = getDb();
+  const current = db.prepare('SELECT image_path FROM achievements WHERE id = ?').get(req.params.id);
+  db.prepare('DELETE FROM achievements WHERE id = ?').run(req.params.id);
+  if (current) removeAchieveImageFile(current.image_path);
+  syncJson();
+  res.json({ success: true });
 });
 
 // Thumbnail Achieve & Contribute, maks. 10 MB
