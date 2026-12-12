@@ -148,12 +148,17 @@ function renderMain(data) {
   if (exps.length) {
     html += `<div><div class="main-section-title">// Pengalaman Kerja</div>`;
     exps.forEach((e, i) => {
-      html += `<div class="exp-item">
-        <div class="exp-header">
+      const isPresent = e.period_end === 'Present';
+      html += `<div class="exp-item${isPresent ? ' expanded' : ''}">
+        <div class="exp-header" onclick="toggleExp(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleExp(this);}">
           <div class="exp-role">${e.role}</div>
-          <div class="exp-period">${e.period || (e.period_start ? e.period_start + (e.period_end ? ' – ' + e.period_end : '') : '')}</div>
+          <div class="exp-right">
+            <div class="exp-period">${e.period || (e.period_start ? e.period_start + (e.period_end ? ' – ' + e.period_end : '') : '')}</div>
+            <div class="exp-toggle"><i class="fas fa-chevron-${isPresent ? 'up' : 'down'}"></i></div>
+          </div>
         </div>
-        <div class="exp-company">${e.company}</div>`;
+        <div class="exp-company">${e.company}</div>
+        <div class="exp-detail">`;
       if (e.job_desk && e.job_desk.length) {
         html += `<div class="exp-sub-title">Responsibilities</div>
         <ul class="exp-bullets">`;
@@ -170,7 +175,7 @@ function renderMain(data) {
         });
         html += `</ul>`;
       }
-      html += `</div>`;
+      html += `</div></div>`;
       if (i < exps.length - 1) html += `<hr class="exp-divider">`;
     });
     html += `</div>`;
@@ -482,5 +487,15 @@ document.addEventListener('keydown', e => {
   if (projectOpen && e.key === 'ArrowLeft') projectCarouselStep(-1);
   if (projectOpen && e.key === 'ArrowRight') projectCarouselStep(1);
 });
+
+function toggleExp(el) {
+  const item = el.closest('.exp-item');
+  item.classList.toggle('expanded');
+  const icon = el.querySelector('.exp-toggle i');
+  if (icon) {
+    icon.classList.toggle('fa-chevron-down');
+    icon.classList.toggle('fa-chevron-up');
+  }
+}
 
 document.addEventListener('DOMContentLoaded', renderCV);
