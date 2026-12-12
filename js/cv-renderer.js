@@ -153,6 +153,7 @@ function renderMain(data) {
         <div class="exp-header" onclick="toggleExp(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleExp(this);}">
           <div class="exp-role">${e.role}</div>
           <div class="exp-right">
+            ${isPresent ? '<div class="exp-badge">ACTIVE</div>' : ''}
             <div class="exp-period">${e.period || (e.period_start ? e.period_start + (e.period_end ? ' – ' + e.period_end : '') : '')}</div>
             <div class="exp-toggle"><i class="fas fa-chevron-${isPresent ? 'up' : 'down'}"></i></div>
           </div>
