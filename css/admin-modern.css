@@ -1,0 +1,536 @@
+/*
+ * Admin modern styling — visual overrides only.
+ * Loaded in every admin/views/*.html right after the Tailwind Play CDN script.
+ * Functional hooks (hidden, toolbar-btn, image-load-error, ids, names,
+ * onclick handlers and fetch logic) are intentionally left untouched.
+ */
+
+:root {
+  --admin-bg: #f3f1ed;
+  --admin-surface: #ffffff;
+  --admin-ink: #2e2b28;
+  --admin-ink-soft: #4a4440;
+  --admin-muted: #8c8479;
+  --admin-line: #e8e4de;
+  --admin-sage: #7a8c7e;
+  --admin-sage-dark: #637765;
+  --admin-sage-soft: #e8ede9;
+  --admin-sidebar-top: #2e2b28;
+  --admin-sidebar-bottom: #1c1a17;
+  --admin-radius: 16px;
+  --admin-shadow: 0 1px 2px rgba(30, 26, 22, .04), 0 10px 30px rgba(30, 26, 22, .06);
+  --admin-shadow-hover: 0 14px 34px rgba(30, 26, 22, .12);
+}
+
+/* Keep Tailwind's hidden semantics: JS toggles this class on modals/messages. */
+.hidden { display: none !important; }
+
+/* ---------------------------------------------------------------- base */
+body.bg-stone-100 {
+  color: var(--admin-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------------------------------------------- sidebar */
+body.bg-stone-100 > div.flex > aside.w-56 {
+  position: sticky;
+  top: 0;
+  width: 248px;
+  min-height: 100vh;
+  height: 100vh;
+  padding: 26px 16px 20px;
+  background: linear-gradient(180deg, var(--admin-sidebar-top) 0%, var(--admin-sidebar-bottom) 100%);
+  color: #b0a99f;
+  box-shadow: 8px 0 32px rgba(26, 24, 21, .14);
+  z-index: 10;
+}
+
+body.bg-stone-100 aside.w-56 h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 28px;
+  padding: 0 12px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+body.bg-stone-100 aside.w-56 h2::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  border-radius: 3px;
+  background: var(--admin-sage);
+  box-shadow: 0 0 0 4px rgba(122, 140, 126, .18);
+}
+
+body.bg-stone-100 aside.w-56 nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #b0a99f;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+
+body.bg-stone-100 aside.w-56 nav a::before,
+body.bg-stone-100 aside.w-56 > div.border-t > a::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  background-color: currentColor;
+  -webkit-mask-image: var(--admin-icon);
+  mask-image: var(--admin-icon);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  opacity: .8;
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+/* One icon definition per menu; changing an icon only touches one line. */
+body.bg-stone-100 aside.w-56 a[href="/admin/dashboard"] {
+  --admin-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1.5'/%3E%3C/svg%3E");
+}
+body.bg-stone-100 aside.w-56 a[href="/admin/profile"] {
+  --admin-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M20 21a8 8 0 0 0-16 0'/%3E%3C/svg%3E");
+}
+body.bg-stone-100 aside.w-56 a[href="/admin/contact"] {
+  --admin-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E");
+}
+body.bg-stone-100 aside.w-56 a[href="/admin/personal-data"] {
+  --admin-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Ccircle cx='8' cy='10' r='2.5'/%3E%3Cpath d='M4.5 17a4 4 0 0 1 7 0'/%3E%3Cpath d='M14 9h4'/%3E%3Cpath d='M14 13h4'/%3E%3C/svg%3E");
+}
+body.bg-stone-100 aside.w-56 a[href="/admin/social-media"] {
+  --admin-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='5' r='3'/%3E%3Ccircle cx='6' cy='12' r='3'/%3E%3Ccircle cx='18' cy='19' r='3'/%3E%3Cpath d='m8.6 10.5 6.8-4'/%3E%3Cpath d='m8.6 13.5 6.8 4'/%3E%3C/svg%3E");
+}
+body.bg-stone-100 aside.w-56 a[href="/admin/skills"] {
+  --admin-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 8-4 4 4 4'/%3E%3Cpath d='m16 8 4 4-4 4'/%3E%3Cpath d='m14 5-4 14'/%3E%3C/svg%3E");
+}
+body.bg-stone-100 aside.w-56 a[href="/admin/abilities"] {
+  --admin-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z'/%3E%3Cpath d='M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7L19 16Z'/%3E%3C/svg%3E");
+}
+body.bg-stone-100 aside.w-56 a[href="/admin/experiences"] {
+  --admin-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='7' width='20' height='14' rx='2'/%3E%3Cpath d='M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E");
+}
+body.bg-stone-100 aside.w-56 a[href="/admin/education"] {
+  --admin-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 9 10-5 10 5-10 5L2 9Z'/%3E%3Cpath d='M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5'/%3E%3Cpath d='M22 9v6'/%3E%3C/svg%3E");
+}
+body.bg-stone-100 aside.w-56 a[href="/admin/projects"] {
+  --admin-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3 9 5-9 5-9-5 9-5Z'/%3E%3Cpath d='m3 13 9 5 9-5'/%3E%3Cpath d='m3 17 9 5 9-5'/%3E%3C/svg%3E");
+}
+body.bg-stone-100 aside.w-56 a[href="/admin/awards"] {
+  --admin-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h10v5a5 5 0 0 1-10 0V4Z'/%3E%3Cpath d='M7 6H4v1a4 4 0 0 0 4 4'/%3E%3Cpath d='M17 6h3v1a4 4 0 0 1-4 4'/%3E%3Cpath d='M12 14v4'/%3E%3Cpath d='M8 21h8'/%3E%3C/svg%3E");
+}
+body.bg-stone-100 aside.w-56 a[href="/admin/blog"] {
+  --admin-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z'/%3E%3Cpath d='M14 2v6h6'/%3E%3Cpath d='M8 13h8'/%3E%3Cpath d='M8 17h8'/%3E%3C/svg%3E");
+}
+body.bg-stone-100 aside.w-56 a[href="/admin/achieve"] {
+  --admin-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z'/%3E%3C/svg%3E");
+}
+body.bg-stone-100 aside.w-56 a[href="/auth/logout"] {
+  --admin-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpath d='m16 17 5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3C/svg%3E");
+}
+
+body.bg-stone-100 aside.w-56 nav a:hover {
+  background: rgba(255, 255, 255, .07);
+  color: #ffffff;
+  text-decoration: none;
+  transform: translateX(2px);
+}
+
+body.bg-stone-100 aside.w-56 nav a.bg-stone-700 {
+  background: linear-gradient(90deg, rgba(122, 140, 126, .32), rgba(122, 140, 126, .12));
+  color: #ffffff;
+  font-weight: 600;
+}
+
+body.bg-stone-100 aside.w-56 nav a.bg-stone-700::before {
+  background-color: var(--admin-sage);
+  opacity: 1;
+}
+
+body.bg-stone-100 aside.w-56 > div.border-t {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, .10);
+}
+
+body.bg-stone-100 aside.w-56 > div.border-t > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #b0a99f;
+  font-size: 13px;
+  transition: background .18s ease, color .18s ease;
+}
+
+body.bg-stone-100 aside.w-56 > div.border-t > a:hover {
+  background: rgba(255, 255, 255, .07);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+body.bg-stone-100 aside.w-56 nav a:hover::before,
+body.bg-stone-100 aside.w-56 > div.border-t > a:hover::before {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+/* --------------------------------------------------------------- main */
+body.bg-stone-100 main.flex-1 {
+  min-height: 100vh;
+  padding: 38px 42px 56px;
+  background:
+    radial-gradient(900px 320px at 100% 0%, rgba(122, 140, 126, .11), transparent 70%),
+    linear-gradient(180deg, #faf9f7 0%, var(--admin-bg) 100%);
+}
+
+body.bg-stone-100 main h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 28px;
+  color: var(--admin-ink);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+body.bg-stone-100 main h1::before {
+  content: '';
+  width: 4px;
+  height: 26px;
+  flex: 0 0 auto;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--admin-sage), var(--admin-ink-soft));
+}
+
+body.bg-stone-100 main h1 + p {
+  margin: -16px 0 24px;
+  color: var(--admin-muted);
+}
+
+/* -------------------------------------------------------------- cards */
+body.bg-stone-100 main .bg-white {
+  border: 1px solid var(--admin-line);
+  border-radius: var(--admin-radius);
+  background: var(--admin-surface);
+  box-shadow: var(--admin-shadow);
+}
+
+body.bg-stone-100 main #statsGrid > div {
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+body.bg-stone-100 main #statsGrid > div::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--admin-sage);
+}
+
+body.bg-stone-100 main #statsGrid > div:nth-child(4n + 2)::before { background: #6b6358; }
+body.bg-stone-100 main #statsGrid > div:nth-child(4n + 3)::before { background: #a3aa9d; }
+body.bg-stone-100 main #statsGrid > div:nth-child(4n + 4)::before { background: #b0a99f; }
+
+body.bg-stone-100 main #statsGrid > div:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--admin-shadow-hover);
+}
+
+body.bg-stone-100 main #statsGrid p.text-stone-500 {
+  color: var(--admin-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+body.bg-stone-100 main #statsGrid p.text-2xl {
+  margin-top: 8px;
+  color: var(--admin-ink);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+body.bg-stone-100 a.text-stone-600 {
+  color: var(--admin-sage-dark);
+  font-weight: 600;
+}
+
+#syncMsg {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: var(--admin-sage-soft);
+  color: #4f6b56;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------- tables */
+body.bg-stone-100 table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+body.bg-stone-100 thead th {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--admin-line);
+  background: #f8f7f4;
+  color: var(--admin-ink-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+body.bg-stone-100 tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0ede8;
+  color: var(--admin-ink-soft);
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+body.bg-stone-100 tbody tr:last-child td { border-bottom: 0; }
+body.bg-stone-100 tbody tr { transition: background .15s ease; }
+body.bg-stone-100 tbody tr:hover { background: #faf9f7; }
+
+body.bg-stone-100 td button.text-blue-600,
+body.bg-stone-100 td button.text-red-600 {
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+
+body.bg-stone-100 td button.text-blue-600:hover {
+  background: var(--admin-sage-soft);
+  text-decoration: none;
+}
+
+body.bg-stone-100 td button.text-red-600:hover {
+  background: #fdf0ee;
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------ buttons */
+body.bg-stone-100 button.bg-stone-700 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid rgba(0, 0, 0, .08);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #4a4440, #3a3532);
+  box-shadow: 0 4px 12px rgba(42, 38, 34, .18);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+body.bg-stone-100 button.bg-stone-700:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(180deg, #3a3532, #2e2b28);
+  box-shadow: 0 8px 18px rgba(42, 38, 34, .22);
+}
+
+body.bg-stone-100 button.border-stone-300 {
+  border-color: var(--admin-line);
+  border-radius: 9px;
+  background: #ffffff;
+  color: var(--admin-ink-soft);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease;
+}
+
+body.bg-stone-100 button.border-stone-300:hover {
+  border-color: var(--admin-sage);
+  background: #f3f1ed;
+}
+
+/* -------------------------------------------------------------- forms */
+body.bg-stone-100 label.block {
+  color: var(--admin-ink-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+body.bg-stone-100 input:not([type="hidden"]):not([type="file"]):not([type="checkbox"]),
+body.bg-stone-100 textarea:not(#contentSource),
+body.bg-stone-100 select {
+  padding: 10px 12px;
+  border: 1px solid #d4cfc7;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--admin-ink);
+  font-size: 13px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+body.bg-stone-100 input:not([type="hidden"]):not([type="file"]):not([type="checkbox"]):focus,
+body.bg-stone-100 textarea:not(#contentSource):focus,
+body.bg-stone-100 select:focus {
+  outline: none;
+  border-color: var(--admin-sage);
+  box-shadow: 0 0 0 3px rgba(122, 140, 126, .16);
+}
+
+body.bg-stone-100 input[type="file"] {
+  color: var(--admin-muted);
+  font-size: 12.5px;
+}
+
+body.bg-stone-100 input[type="file"]::file-selector-button {
+  padding: 8px 14px;
+  margin-right: 12px;
+  border: 1px solid #d4cfc7;
+  border-radius: 8px;
+  background: #f3f1ed;
+  color: var(--admin-ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+body.bg-stone-100 input[type="file"]::file-selector-button:hover {
+  border-color: var(--admin-sage);
+  background: var(--admin-sage-soft);
+}
+
+/* -------------------------------------------------------------- modal */
+#modal {
+  background: rgba(28, 26, 23, .58);
+  backdrop-filter: blur(4px);
+}
+
+#modal > div.bg-white {
+  padding: 28px;
+  border-radius: 20px;
+  box-shadow: 0 24px 70px rgba(20, 18, 16, .30);
+}
+
+#modal h2 {
+  color: var(--admin-ink);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+@keyframes admin-modal-in {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#modal:not(.hidden) > div.bg-white { animation: admin-modal-in .2s ease-out; }
+
+/* -------------------------------------------------------------- login */
+body.flex.bg-stone-100 {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(122, 140, 126, .16), transparent 45%),
+    radial-gradient(circle at 88% 92%, rgba(212, 207, 199, .40), transparent 45%),
+    var(--admin-bg);
+}
+
+body.flex.bg-stone-100 > div.max-w-sm {
+  position: relative;
+  overflow: hidden;
+  padding: 36px;
+  border: 1px solid var(--admin-line);
+  border-radius: 20px;
+  box-shadow: var(--admin-shadow-hover);
+}
+
+body.flex.bg-stone-100 > div.max-w-sm::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--admin-sage), var(--admin-ink-soft));
+}
+
+body.flex.bg-stone-100 h1 {
+  color: var(--admin-ink);
+  font-size: 24px;
+  letter-spacing: -.02em;
+}
+
+#errorMsg {
+  display: inline-block;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #f3d5d0;
+  border-radius: 9px;
+  background: #fdf0ee;
+}
+
+/* ---------------------------------------------------------- responsive */
+@media (max-width: 767px) {
+  body.bg-stone-100 > div.flex { flex-direction: column; }
+
+  body.bg-stone-100 > div.flex > aside.w-56 {
+    position: static;
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    padding: 16px;
+    box-shadow: 0 4px 16px rgba(26, 24, 21, .12);
+  }
+
+  body.bg-stone-100 aside.w-56 h2 { margin-bottom: 12px; }
+
+  body.bg-stone-100 aside.w-56 nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+
+  body.bg-stone-100 aside.w-56 nav a {
+    flex: 0 0 auto;
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  body.bg-stone-100 aside.w-56 nav a::before,
+  body.bg-stone-100 aside.w-56 > div.border-t > a::before { width: 15px; height: 15px; }
+  body.bg-stone-100 aside.w-56 nav a:hover { transform: none; }
+
+  body.bg-stone-100 main.flex-1 { padding: 24px 16px 40px; }
+  body.bg-stone-100 main h1 { font-size: 22px; }
+  body.flex.bg-stone-100 > div.max-w-sm { padding: 28px 22px; }
+}

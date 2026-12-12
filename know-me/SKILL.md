@@ -12,6 +12,7 @@ Proyek ini adalah **single-page CV + Blog** berbasis HTML murni dengan CSS dan J
 |------|------------|-----------|
 | Curriculum Vitae | `#page-cv` | CV dua-kolom (sidebar + main) + right card achievement |
 | Blog & Tulisan | `#page-blog` | Grid kartu blog dengan detail inline |
+| Achieve & Contribute | `#page-achieve` | Grid 10 kartu dummy (5 Achievement + 5 Contribution), thumbnail ikon Font Awesome, detail inline |
 
 **Navigasi:** Navbar sticky (`position: sticky; top: 20px; z-index: 100`) dengan logo "AS" di kiri, menu di kanan.
 
@@ -97,6 +98,7 @@ Lebar tetap **248px** (dalam grid `.cv-card`), background `--sidebar-bg`. Berisi
 | Nama | `.sidebar-name` | Edit teks langsung |
 | Jabatan | `.sidebar-title` | Edit teks langsung |
 | Kontak | `.contact-item` (icon + teks) | Duplikasi/hapus `.contact-item` |
+| Data Saya | `.contact-item` (icon + `label: nilai`) | Dari `personal_data`; tipe `date` diformat "Rabu, 21 September 1994", tipe `age` dihitung otomatis (tahun sekarang − tahun lahir) |
 | Sosial media | `.social-grid > .social-item` | Grid 2 kolom, duplikasi item |
 | Keahlian teknis | `.skill-item` (bar progress) | Ubah `width:XX%` di style inline |
 | Kemampuan | `.ability-tag` (pill/badge) | Duplikasi/hapus `<span class="ability-tag">` |
@@ -129,7 +131,6 @@ Padding `36px 30px`, flex column dengan `gap: 24px`. Berisi section-section:
 | Profil | `.profile-text` | Paragraf deskripsi diri |
 | Pengalaman kerja | `.exp-item` | Role, perusahaan, bullet poin |
 | Pendidikan | `.edu-item` | Tahun (badge), Sekolah (uppercase, Inter, kiri-kanan), gelar, IPK |
-| Sertifikat | `.cert-grid > .cert-item` | Grid 2 kolom, ikon + nama + issuer |
 | Proyek | `.project-grid > .project-item` | Grid 2 kolom, nama + deskripsi + tags |
 
 #### Template `exp-item` (pengalaman kerja):
@@ -168,18 +169,6 @@ Tahun pendidikan menggunakan style **badge** (sama seperti `.exp-period`). Nama 
 > `.edu-year` otomatis tampil sebagai badge (background, border, padding, radius).
 > `.edu-school` menggunakan Inter, uppercase, dan `display: flex; justify-content: space-between` untuk posisi kiri-kanan.
 > Inner `<div>` konten diberi `flex: 1` agar "KOTA" berada di ujung kanan.
-
-#### Template `cert-item` (sertifikat):
-```html
-<div class="cert-item">
-  <div class="cert-icon"><i class="fab fa-nama-ikon"></i></div>
-  <div>
-    <div class="cert-name">Nama Sertifikat</div>
-    <div class="cert-issuer">Lembaga Penerbit</div>
-    <div class="cert-year">YYYY</div>
-  </div>
-</div>
-```
 
 #### Template `project-item` (proyek):
 ```html
@@ -286,7 +275,7 @@ Tag HTML yang didukung di dalam `content`:
 | `renderBlog()` | Render semua kartu blog ke `#blog-grid` |
 | `openPost(i)` | Tampilkan detail artikel ke-`i`, toggle `.open` di `.post-detail-wrap`, hide card lain |
 | `closePost()` | Sembunyikan panel detail, scroll kembali ke grid |
-| `switchPage(p, e)` | Ganti halaman aktif (CV / Blog), update class `.active` di `.nav-link` |
+| `switchPage(p, e)` | Ganti halaman aktif (CV / Blog / Achieve), update class `.active` di `.nav-link`, tutup panel detail terbuka |
 
 > `renderBlog()` dipanggil otomatis saat halaman dimuat.
 > `openPost()` toggle class `.open` di `.post-detail-wrap` (bukan `.post-detail`).
@@ -328,6 +317,9 @@ Masing-masing SVG berisi gradien warna relevan dengan nama topik di tengah (font
 Untuk menambah halaman baru:
 1. Buat `<div id="page-namabaru" class="page">`
 2. Tambah button di `.nav-links` dengan `onclick="switchPage('namabaru', event)"`
+3. Halaman baru harus punya `id="page-namabaru"` + class `page`
+4. Daftarkan di objek `SECTIONS` di `js/script.js` (`{ items, gridId, rootId, pfx }`) lalu panggil `renderSection('namabaru')`
+5. Tambah selector `#page-namabaru.page.active` di `css/style.css` jika butuh layout khusus (flex seperti blog)
 
 ---
 
@@ -398,7 +390,6 @@ Ketika ingin mengupdate CV, periksa urutan ini:
 - [ ] **Kemampuan:** `.ability-tag` di sidebar
 - [ ] **Pengalaman:** `.exp-item` (terbaru di atas, hapus `<hr>` terakhir)
 - [ ] **Pendidikan:** `.edu-item` (tahun badge, sekolah uppercase kiri-kanan, gelar, IPK)
-- [ ] **Sertifikat:** `.cert-item` di `.cert-grid`
 - [ ] **Proyek:** `.project-item` di `.project-grid`
 - [ ] **Right card:** `.achieve-item`, `.interest-tag`, skill bar bahasa di `.cv-card-right`
 - [ ] **Blog:** tambah/edit objek di array `posts` di `js/script.js`
@@ -429,14 +420,78 @@ resume-asep/
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml  ← GitHub Actions workflow
-├── SKILL.md            ← Dokumentasi teknis & maintenance
 ├── README.md           ← Informasi umum proyek
-└── ARCHITECTURE.md     ← Dokumentasi arsitektur
+└── know-me/
+    ├── SKILL.md            ← Dokumentasi teknis & maintenance
+    ├── ARCHITECTURE.md     ← Dokumentasi arsitektur
+    └── DOCS.md             ← Dokumentasi
 ```
 
 ---
 
-## 12. CI/CD — GitHub Actions
+## 12. Menjalankan Admin Dashboard
+
+Proyek ini memiliki **Admin Dashboard** berbasis Express.js untuk mengelola data CV secara dinamis (bukan hardcoded).
+
+### Prasyarat
+
+- Node.js v18+ dan npm
+
+### Install Dependencies
+
+```bash
+cd admin
+npm install
+```
+
+### Jalankan Server
+
+Cara paling mudah (seed user + start server dalam satu perintah):
+
+```bash
+node admin.js
+```
+
+atau gunakan npm script dari root:
+
+```bash
+npm run admin
+```
+
+### Akses Dashboard
+
+| Halaman | URL |
+|---------|-----|
+| Admin Dashboard Login | `http://localhost:3001/admin/login` |
+| Public CV Site | `http://localhost:3001/` |
+
+### Default Login
+
+| Field | Value |
+|-------|-------|
+| Username | `admin` |
+| Password | `admin123` |
+
+### Ubah Port
+
+```bash
+PORT=8080 node admin.js
+```
+
+### Reset Database
+
+```bash
+rm -f data/resume.db data/resume.db-wal data/resume.db-shm
+node admin/seed.js
+node admin/seed-data.js
+node admin.js
+```
+
+> Dokumentasi lengkap ada di `know-me/DOCS.md` bagian "Cara Menjalankan".
+
+---
+
+## 13. CI/CD — GitHub Actions
 
 Proyek ini menggunakan **GitHub Actions** untuk deploy otomatis ke **GitHub Pages**.
 

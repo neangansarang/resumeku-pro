@@ -43,8 +43,10 @@ resume-asep/
 │   └── workflows/
 │       └── deploy.yml         GitHub Actions deploy workflow
 ├── README.md                  Project overview
-├── SKILL.md                   Maintenance & contribution guide
-└── ARCHITECTURE.md            This document
+└── know-me/
+    ├── SKILL.md                   Maintenance & contribution guide
+    ├── ARCHITECTURE.md            This document
+    └── DOCS.md                    Documentation
 ```
 
 ---
@@ -71,6 +73,8 @@ body
     │       │   │   ├── .sidebar-title
     │       │   │   ├── .contact-section
     │       │   │   │   └── .contact-item × N
+    │       │   │   ├── .contact-section        (Kontak)
+    │       │   │   ├── .personal-data-section  (Data Saya — icon + label: nilai)
     │       │   │   ├── .social-section
     │       │   │   │   └── .social-grid > .social-item × N
     │       │   │   ├── .skills-section
@@ -83,7 +87,6 @@ body
     │       │       ├── .profile-text About me
     │       │       ├── .exp-item × N Work experience
     │       │       ├── .edu-item × N Education
-    │       │       ├── .cert-grid    Certifications (2-col grid)
     │       │       └── .project-grid Projects (2-col grid)
     │       │
     │       └── .cv-card-right       Right card (flex: 1)
@@ -200,7 +203,7 @@ To change the theme, update the variable values in `:root`.
 
 | Technique | Usage |
 |-----------|-------|
-| CSS Grid | `.cv-card` (two columns), `.cert-grid`, `.project-grid`, `.social-grid` |
+| CSS Grid | `.cv-card` (two columns), `.project-grid`, `.social-grid` |
 | Flexbox | `.book-wrapper`, `.cv-main`, `.exp-header`, `.blog-layout`, `.navbar` |
 | Sticky positioning | `.navbar` (`top: 20px`) |
 
@@ -253,6 +256,57 @@ The project is pure static files (HTML/CSS/JS). No bundler, transpiler, or prepr
 - **Host:** GitHub Pages (free static hosting)
 - **Domain:** `https://neangansarang.github.io/resumeku-pro/`
 - **Artifact storage:** GitHub Actions artifact (ephemeral per workflow run)
+
+---
+
+## Admin Dashboard
+
+Proyek ini memiliki **Admin Dashboard** berbasis Express.js untuk mengelola data CV secara dinamis.
+
+### Tech Stack Backend
+
+| Layer | Technology |
+|-------|-----------|
+| Runtime | Node.js |
+| Framework | Express.js |
+| Database | SQLite via `better-sqlite3` |
+| Session | express-session (cookie-based) |
+| Password | bcryptjs |
+| File Upload | multer |
+| Admin UI | Tailwind CSS via CDN |
+
+### Cara Menjalankan
+
+**Install dependencies:**
+```bash
+cd admin
+npm install
+```
+
+**Jalankan server (seed + start):**
+```bash
+node admin.js
+```
+atau gunakan npm script:
+```bash
+npm run admin
+```
+
+**Akses:**
+
+| Halaman | URL |
+|---------|-----|
+| Admin Dashboard Login | `http://localhost:3001/admin/login` |
+| Public CV Site | `http://localhost:3001/` |
+
+**Default Login:**
+- Username: `admin`
+- Password: `admin123`
+
+**Ubah Port:**
+```bash
+PORT=8080 node admin.js
+```
 
 ---
 
