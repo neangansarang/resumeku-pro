@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -23,19 +23,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-
-      - name: Stage public resume
-        run: |
-          mkdir -p publish/css publish/js publish/data publish/src
-          cp index.html publish/
-          cp css/style.css publish/css/
-          cp js/script.js js/cv-renderer.js publish/js/
-          cp data/data.json publish/data/
-          cp -r src/images src/attachments publish/src/
-
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: 'publish'
-
+          path: '.'
       - id: deployment
         uses: actions/deploy-pages@v4

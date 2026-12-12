@@ -8,7 +8,7 @@ Personal CV & Blog website — vanilla HTML, CSS, and JavaScript. Built as a sin
 
 ## Features
 
-- **Curriculum Vitae** — Two-column layout with sidebar (photo, contact, skills) and main content (experience, education, projects)
+- **Curriculum Vitae** — Two-column layout with sidebar (photo, contact, skills) and main content (experience, education, certifications, projects)
 - **Blog** — Card grid with inline article detail panel, powered by a client-side data array
 - **Fade transitions** — Smooth page switching animation
 - **Responsive design** — Works across desktop viewports
@@ -41,10 +41,8 @@ resume-asep/
 ├── js/script.js            JavaScript logic & blog data
 ├── src/images/             Profile photo & blog thumbnails
 ├── .github/workflows/      CI/CD pipeline
-└── know-me/
-    ├── SKILL.md                Maintenance guide
-    ├── ARCHITECTURE.md         Architecture documentation
-    └── DOCS.md                 Documentation
+├── SKILL.md                Maintenance guide
+└── ARCHITECTURE.md         Architecture documentation
 ```
 
 ## Deployment
