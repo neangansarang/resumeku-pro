@@ -43,6 +43,7 @@ body.bg-stone-100 > div.flex > aside.w-56 {
   color: #b0a99f;
   box-shadow: 8px 0 32px rgba(26, 24, 21, .14);
   z-index: 10;
+  transition: width .28s ease, padding .28s ease;
 }
 
 body.bg-stone-100 aside.w-56 h2 {
@@ -180,6 +181,56 @@ body.bg-stone-100 aside.w-56 > div.border-t > a:hover {
 
 .admin-logout-desktop { display: block; }
 
+/* ------------------------------------------------- sidebar collapsed */
+body.bg-stone-100 > div.flex > aside.w-56[data-collapsed="true"] {
+  width: 72px;
+  padding: 26px 10px 20px;
+}
+
+body.bg-stone-100 aside.w-56[data-collapsed="true"] nav a,
+body.bg-stone-100 aside.w-56[data-collapsed="true"] > div.border-t > a {
+  justify-content: center;
+  padding: 10px 10px;
+  gap: 6px;
+  font-size: 0;
+}
+
+body.bg-stone-100 aside.w-56[data-collapsed="true"] nav a::before,
+body.bg-stone-100 aside.w-56[data-collapsed="true"] > div.border-t > a::before {
+  width: 18px;
+  height: 18px;
+}
+
+body.bg-stone-100 aside.w-56[data-collapsed="true"] nav a:hover,
+body.bg-stone-100 aside.w-56[data-collapsed="true"] > div.border-t > a:hover {
+  transform: none;
+}
+
+body.bg-stone-100 aside.w-56[data-collapsed="true"] #adminMark,
+body.bg-stone-100 aside.w-56[data-collapsed="true"] #adminBrandText {
+  display: none;
+}
+
+body.bg-stone-100 aside.w-56[data-collapsed="true"] #adminBrand {
+  margin-left: 0 !important;
+  justify-content: center;
+}
+
+body.bg-stone-100 aside.w-56[data-collapsed="true"] #sidebarToggle {
+  display: inline-flex;
+  margin: 0 auto;
+  margin-left: -2px;
+}
+
+body.bg-stone-100 aside.w-56[data-collapsed="true"] #sidebarToggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+body.bg-stone-100 aside.w-56:not([data-collapsed="true"]) #sidebarToggle {
+  display: none;
+}
+
 @media (max-width: 767px) {
   body.bg-stone-100 > div.flex { flex-direction: column; }
 
@@ -216,6 +267,30 @@ body.bg-stone-100 aside.w-56 > div.border-t > a:hover {
   body.flex.bg-stone-100 > div.max-w-sm { padding: 28px 22px; }
 
   .admin-logout-desktop { display: none; }
+
+  body.bg-stone-100 > div.flex > aside.w-56[data-collapsed="true"] {
+    width: 100%;
+    padding: 16px;
+  }
+  body.bg-stone-100 aside.w-56[data-collapsed="true"] #adminMark,
+  body.bg-stone-100 aside.w-56[data-collapsed="true"] #adminBrandText {
+    display: inline;
+  }
+  body.bg-stone-100 aside.w-56[data-collapsed="true"] #sidebarToggle {
+    display: none;
+  }
+  body.bg-stone-100 aside.w-56[data-collapsed="true"] nav a,
+  body.bg-stone-100 aside.w-56[data-collapsed="true"] > div.border-t > a {
+    justify-content: flex-start;
+    padding: 8px 11px;
+    gap: 10px;
+    font-size: 12px;
+  }
+  body.bg-stone-100 aside.w-56[data-collapsed="true"] nav a::before,
+  body.bg-stone-100 aside.w-56[data-collapsed="true"] > div.border-t > a::before {
+    width: 15px;
+    height: 15px;
+  }
 }
 
 body.bg-stone-100 aside.w-56 nav a:hover::before,

@@ -486,6 +486,24 @@ router.delete('/posts/:id', (req, res) => {
   res.json({ success: true });
 });
 
+router.delete('/posts/bulk', (req, res) => {
+  const { ids } = req.body || {};
+  if (!Array.isArray(ids) || ids.length === 0) {
+    return res.status(400).json({ success: false, error: 'IDS kosong' });
+  }
+  const db = getDb();
+  const tx = db.transaction(() => {
+    ids.forEach((id) => {
+      const current = db.prepare('SELECT image_path FROM blog_posts WHERE id = ?').get(id);
+      db.prepare('DELETE FROM blog_posts WHERE id = ?').run(id);
+      if (current) removeBlogImageFile(current.image_path);
+    });
+  });
+  tx();
+  syncJson();
+  res.json({ success: true, deleted: ids.length });
+});
+
 // Gambar artikel (thumbnail & isi konten), maks. 10 MB
 const blogImageDir = path.join(__dirname, '..', '..', 'src', 'images', 'blog-uploads');
 if (!fs.existsSync(blogImageDir)) fs.mkdirSync(blogImageDir, { recursive: true });
@@ -579,6 +597,24 @@ router.delete('/achievements/:id', (req, res) => {
   if (current) removeAchieveImageFile(current.image_path);
   syncJson();
   res.json({ success: true });
+});
+
+router.delete('/achievements/bulk', (req, res) => {
+  const { ids } = req.body || {};
+  if (!Array.isArray(ids) || ids.length === 0) {
+    return res.status(400).json({ success: false, error: 'IDS kosong' });
+  }
+  const db = getDb();
+  const tx = db.transaction(() => {
+    ids.forEach((id) => {
+      const current = db.prepare('SELECT image_path FROM achievements WHERE id = ?').get(id);
+      db.prepare('DELETE FROM achievements WHERE id = ?').run(id);
+      if (current) removeAchieveImageFile(current.image_path);
+    });
+  });
+  tx();
+  syncJson();
+  res.json({ success: true, deleted: ids.length });
 });
 
 // Thumbnail Achieve & Contribute, maks. 10 MB

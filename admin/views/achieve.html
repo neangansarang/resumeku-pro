@@ -33,8 +33,13 @@
 </head>
 <body class="bg-stone-100 min-h-screen">
   <div class="flex">
-    <aside class="w-56 bg-stone-800 text-stone-200 min-h-screen p-4 flex flex-col">
-      <h2 class="text-lg font-bold mb-6 text-white" style="margin-left: -9px;">+ RESUMEKU</h2>
+    <aside id="adminSidebar" class="w-56 bg-stone-800 text-stone-200 min-h-screen p-4 flex flex-col">
+      <h2 class="text-lg font-bold text-white flex items-center gap-2 cursor-pointer select-none" id="adminBrand" style="margin-left: -9px;" title="Klik untuk tutup/buka menu">
+        <span id="adminMark">+</span><span id="adminBrandText">RESUMEKU</span>
+        <button id="sidebarToggle" class="text-stone-400 hover:text-white p-1 rounded-md hover:bg-stone-700 transition" title="Buka menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </h2>
       <nav class="flex-1 space-y-1">
         <a href="/admin/dashboard" class="block px-3 py-2 rounded hover:bg-stone-700">Dashboard</a>
         <a href="/admin/profile" class="block px-3 py-2 rounded hover:bg-stone-700">Profile</a>
@@ -54,6 +59,30 @@
         <a href="/auth/logout" class="admin-logout-desktop block px-3 py-2 text-stone-400 hover:text-white">Logout</a>
       </div>
     </aside>
+    <script>
+      (function(){
+        var sidebar = document.getElementById('adminSidebar');
+        var brandEl = document.getElementById('adminBrand');
+        var brandMark = document.getElementById('adminMark');
+        var brandText = document.getElementById('adminBrandText');
+        var toggleBtn = document.getElementById('sidebarToggle');
+        function setCollapsed(collapsed){
+          sidebar.dataset.collapsed = collapsed ? 'true' : 'false';
+          brandMark.hidden = collapsed;
+          brandText.hidden = collapsed;
+          toggleBtn.hidden = !collapsed;
+          brandEl.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+          brandEl.title = collapsed ? 'Buka menu' : 'Tutup menu';
+          toggleBtn.title = collapsed ? 'Buka menu' : 'Tutup menu';
+          try{ localStorage.setItem('adminSidebarCollapsed', collapsed ? '1' : '0'); }catch(e){}
+        }
+        var saved = localStorage.getItem('adminSidebarCollapsed');
+        setCollapsed(saved === null ? true : saved === '1');
+        brandEl.addEventListener('click', function(){
+          setCollapsed(sidebar.dataset.collapsed !== 'true');
+        });
+      })();
+    </script>
     <main class="flex-1 p-8">
       <div class="flex justify-between items-center mb-6">
         <div>
@@ -61,11 +90,15 @@
           <p class="text-sm text-stone-500 mt-1">Kelola pencapaian dan kontribusi pada halaman ACHIEVE &amp; CONTRIBUTE.</p>
         </div>
         <button onclick="openForm()" class="bg-stone-700 text-white px-4 py-2 rounded hover:bg-stone-800 transition">+ Tambah Item</button>
+        <button id="btnBulkDeleteAchieve" onclick="bulkDeleteAchieve()" class="hidden bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition ml-2">Hapus Terpilih</button>
       </div>
       <div class="bg-white rounded-lg shadow overflow-hidden">
         <table class="w-full text-left">
           <thead class="bg-stone-100 text-stone-600 text-sm">
-            <tr><th class="p-3">Judul</th><th class="p-3">Kategori</th><th class="p-3">Ikon</th><th class="p-3">Tanggal</th><th class="p-3">Aksi</th></tr>
+            <tr>
+              <th class="p-3"><input type="checkbox" id="selectAllAchieve" class="rounded" title="Pilih semua"></th>
+              <th class="p-3">Judul</th><th class="p-3">Kategori</th><th class="p-3">Ikon</th><th class="p-3">Tanggal</th><th class="p-3">Aksi</th>
+            </tr>
           </thead>
           <tbody id="tableBody" class="text-sm text-stone-700"></tbody>
         </table>
@@ -156,6 +189,7 @@
 
   <script>
     let items = [];
+    let selectedAchieveIds = new Set();
     let sourceMode = false;
     let savedRange = null;
     const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
@@ -204,6 +238,7 @@
     function render() {
       document.getElementById('tableBody').innerHTML = items.map(item => `
         <tr class="border-t border-stone-200">
+          <td class="p-3"><input type="checkbox" class="rowSelectAchieve rounded" value="${item.id}"></td>
           <td class="p-3 font-medium">${esc(item.title)}</td>
           <td class="p-3">${esc(item.category) || '-'}</td>
           <td class="p-3"><i class="${esc(item.icon)}"></i> <span class="text-xs text-stone-500">${esc(item.icon) || '-'}</span></td>
@@ -213,13 +248,64 @@
             <button onclick="deleteItem(${item.id})" class="text-red-600 hover:underline">Hapus</button>
           </td>
         </tr>
-      `).join('') || '<tr><td colspan="5" class="p-4 text-stone-400">Belum ada item.</td></tr>';
+      `).join('') || '<tr><td colspan="6" class="p-4 text-stone-400">Belum ada item.</td></tr>';
     }
     function buildDatalists() {
       const cats = [...new Set([...PRESET_CATEGORIES, ...items.map(i => i.category).filter(Boolean)])];
       document.getElementById('categoryOptions').innerHTML = cats.map(c => `<option value="${esc(c)}"></option>`).join('');
       const icons = [...new Set([...PRESET_ICONS, ...items.map(i => i.icon).filter(Boolean)])];
       document.getElementById('iconOptions').innerHTML = icons.map(c => `<option value="${esc(c)}"></option>`).join('');
+    }
+
+    function updateBulkButtonAchieve() {
+      const btn = document.getElementById('btnBulkDeleteAchieve');
+      if (selectedAchieveIds.size > 0) {
+        btn.classList.remove('hidden');
+        btn.textContent = `Hapus Terpilih (${selectedAchieveIds.size})`;
+      } else {
+        btn.classList.add('hidden');
+      }
+    }
+
+    function toggleSelectAllAchieve() {
+      const cb = document.getElementById('selectAllAchieve');
+      const checked = cb.checked;
+      document.querySelectorAll('.rowSelectAchieve').forEach(el => { el.checked = checked; });
+      if (checked) {
+        items.forEach(i => selectedAchieveIds.add(i.id));
+      } else {
+        items.forEach(i => selectedAchieveIds.delete(i.id));
+      }
+      updateBulkButtonAchieve();
+    }
+
+    function onRowSelectAchieve(id, checked) {
+      if (checked) selectedAchieveIds.add(id);
+      else selectedAchieveIds.delete(id);
+      const all = document.querySelectorAll('.rowSelectAchieve').length;
+      const checkedCount = document.querySelectorAll('.rowSelectAchieve:checked').length;
+      document.getElementById('selectAllAchieve').checked = all > 0 && all === checkedCount;
+      updateBulkButtonAchieve();
+    }
+
+    async function bulkDeleteAchieve() {
+      if (selectedAchieveIds.size === 0) return;
+      if (!confirm(`Yakin ingin menghapus ${selectedAchieveIds.size} item yang dipilih?`)) return;
+      try {
+        const res = await fetch('/api/achievements/bulk', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ids: Array.from(selectedAchieveIds) })
+        });
+        const data = await readJsonResponse(res, 'Hapus item terpilih');
+        selectedAchieveIds.clear();
+        document.getElementById('selectAllAchieve').checked = false;
+        updateBulkButtonAchieve();
+        await load();
+      } catch (err) {
+        console.error('[achieve] gagal hapus terpilih:', err);
+        alert(err.message || 'Gagal menghapus item terpilih.');
+      }
     }
 
     function openForm(data) {
@@ -443,6 +529,13 @@
     load().catch(err => {
       console.error('[achieve] gagal memuat daftar:', err);
       showFormError(err.message || 'Gagal memuat daftar item.');
+    });
+
+    document.getElementById('selectAllAchieve').addEventListener('change', toggleSelectAllAchieve);
+    document.getElementById('tableBody').addEventListener('change', (e) => {
+      if (e.target.matches('.rowSelectAchieve')) {
+        onRowSelectAchieve(Number(e.target.value), e.target.checked);
+      }
     });
   </script>
 </body>

@@ -9,8 +9,13 @@
 </head>
 <body class="bg-stone-100 min-h-screen">
   <div class="flex">
-    <aside class="w-56 bg-stone-800 text-stone-200 min-h-screen p-4 flex flex-col">
-      <h2 class="text-lg font-bold mb-6 text-white" style="margin-left: -9px;">+ RESUMEKU</h2>
+    <aside id="adminSidebar" class="w-56 bg-stone-800 text-stone-200 min-h-screen p-4 flex flex-col">
+      <h2 class="text-lg font-bold text-white flex items-center gap-2 cursor-pointer select-none" id="adminBrand" style="margin-left: -9px;" title="Klik untuk tutup/buka menu">
+        <span id="adminMark">+</span><span id="adminBrandText">RESUMEKU</span>
+        <button id="sidebarToggle" class="text-stone-400 hover:text-white p-1 rounded-md hover:bg-stone-700 transition" title="Buka menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </h2>
       <nav class="flex-1 space-y-1">
         <a href="/admin/dashboard" class="block px-3 py-2 rounded hover:bg-stone-700">Dashboard</a>
         <a href="/admin/profile" class="block px-3 py-2 rounded hover:bg-stone-700">Profile</a>
@@ -30,6 +35,30 @@
         <a href="/auth/logout" class="admin-logout-desktop block px-3 py-2 text-stone-400 hover:text-white">Logout</a>
       </div>
     </aside>
+    <script>
+      (function(){
+        var sidebar = document.getElementById('adminSidebar');
+        var brandEl = document.getElementById('adminBrand');
+        var brandMark = document.getElementById('adminMark');
+        var brandText = document.getElementById('adminBrandText');
+        var toggleBtn = document.getElementById('sidebarToggle');
+        function setCollapsed(collapsed){
+          sidebar.dataset.collapsed = collapsed ? 'true' : 'false';
+          brandMark.hidden = collapsed;
+          brandText.hidden = collapsed;
+          toggleBtn.hidden = !collapsed;
+          brandEl.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+          brandEl.title = collapsed ? 'Buka menu' : 'Tutup menu';
+          toggleBtn.title = collapsed ? 'Buka menu' : 'Tutup menu';
+          try{ localStorage.setItem('adminSidebarCollapsed', collapsed ? '1' : '0'); }catch(e){}
+        }
+        var saved = localStorage.getItem('adminSidebarCollapsed');
+        setCollapsed(saved === null ? true : saved === '1');
+        brandEl.addEventListener('click', function(){
+          setCollapsed(sidebar.dataset.collapsed !== 'true');
+        });
+      })();
+    </script>
     <main class="flex-1 p-8">
       <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold text-stone-800">Projects</h1>
