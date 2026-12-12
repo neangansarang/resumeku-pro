@@ -1,6 +1,7 @@
 const path = require('path');
 const fs = require('fs');
 const { getDb } = require('./db');
+const { build } = require('../build');
 
 const JSON_PATH = path.join(__dirname, '..', 'data', 'data.json');
 
@@ -100,6 +101,10 @@ function syncJson() {
 
   fs.writeFileSync(JSON_PATH, JSON.stringify(data, null, 2), 'utf-8');
   console.log(`[sync] data.json generated at ${JSON_PATH}`);
+
+  // Inline data.json ke index.html & publish/index.html supaya halaman
+  // resume langsung ikut terupdate tanpa langkah build manual.
+  build({ copyAssets: false, log: false });
 
   return data;
 }
