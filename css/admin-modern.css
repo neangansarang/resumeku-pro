@@ -266,7 +266,11 @@ body.bg-stone-100 aside.w-56:not([data-collapsed="true"]) #sidebarToggle {
   body.bg-stone-100 main h1 { font-size: 22px; }
   body.flex.bg-stone-100 > div.max-w-sm { padding: 28px 22px; }
 
-  .admin-logout-desktop { display: none; }
+  /* Logout hanya tampil di mode desktop (>=768px).
+     Selector dibuat se-spesifik aturan base `aside.w-56 > div.border-t > a`
+     agar benar-benar menang, dan wrapper ikut disembunyikan supaya
+     garis border serta padding tidak menyisakan ruang kosong. */
+  body.bg-stone-100 aside.w-56 > div.border-t { display: none; }
 
   body.bg-stone-100 > div.flex > aside.w-56[data-collapsed="true"] {
     width: 100%;
@@ -541,6 +545,8 @@ body.bg-stone-100 input[type="file"]::file-selector-button:hover {
 #modal {
   background: rgba(28, 26, 23, .58);
   backdrop-filter: blur(4px);
+  /* Di atas sidebar (z-index: 10) agar modal tidak tertutup di layar kecil */
+  z-index: 50;
 }
 
 #modal > div.bg-white {
