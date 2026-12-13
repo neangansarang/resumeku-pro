@@ -102,9 +102,11 @@ function syncJson() {
   fs.writeFileSync(JSON_PATH, JSON.stringify(data, null, 2), 'utf-8');
   console.log(`[sync] data.json generated at ${JSON_PATH}`);
 
-  // Inline data.json ke index.html & publish/index.html supaya halaman
-  // resume langsung ikut terupdate tanpa langkah build manual.
-  build({ copyAssets: false, log: false });
+  // Inline data.json ke index.html supaya halaman resume langsung ikut
+  // terupdate. publish/index.html sengaja tidak ditulis di sini agar
+  // live-server tidak me-reload berkali-kali; publish diperbarui lewat
+  // `npm run build`.
+  build({ copyAssets: false, writePublish: false, log: false });
 
   return data;
 }

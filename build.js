@@ -29,13 +29,14 @@ function copyRecursive(srcDir, destDir) {
 }
 
 /**
- * Inline data/data.json ke index.html & publish/index.html.
+ * Inline data/data.json ke index.html (dan publish/index.html bila diminta).
  * @param {object} [options]
  * @param {boolean} [options.copyAssets=true] Salin juga folder css/js/src ke publish.
+ * @param {boolean} [options.writePublish=true] Tulis juga publish/index.html.
  * @param {boolean} [options.log=true] Tampilkan ringkasan ke console.
  */
 function build(options = {}) {
-  const { copyAssets = true, log = true } = options;
+  const { copyAssets = true, writePublish = true, log = true } = options;
 
   /* ---------------------------------------------------------------- */
   /* 1. Baca data.json sebagai sumber data tunggal                     */
@@ -78,17 +79,19 @@ function build(options = {}) {
   const newHtml = before + '\n' + dataJson + '\n' + after;
 
   /* ---------------------------------------------------------------- */
-  /* 4. Pastikan folder publish ada                                    */
+  /* 4. Pastikan folder publish ada (hanya jika akan dipakai)          */
   /* ---------------------------------------------------------------- */
-  if (!fs.existsSync(publishDir)) {
+  if ((writePublish || copyAssets) && !fs.existsSync(publishDir)) {
     fs.mkdirSync(publishDir, { recursive: true });
   }
 
   /* ---------------------------------------------------------------- */
-  /* 5. Tulis ke index.html dan publish/index.html                    */
+  /* 5. Tulis ke index.html dan (opsional) publish/index.html         */
   /* ---------------------------------------------------------------- */
   fs.writeFileSync(indexHtmlPath, newHtml, 'utf8');
-  fs.writeFileSync(path.join(publishDir, 'index.html'), newHtml, 'utf8');
+  if (writePublish) {
+    fs.writeFileSync(path.join(publishDir, 'index.html'), newHtml, 'utf8');
+  }
 
   /* ---------------------------------------------------------------- */
   /* 6. Salin aset tampilan (CSS, JS, src) ke publish/                 */
@@ -112,7 +115,9 @@ function build(options = {}) {
   if (log) {
     console.log('Sinkronisasi selesai:');
     console.log('  - index.html        -> diperbarui dengan data dari data/data.json');
-    console.log('  - publish/index.html -> disalin dari index.html');
+    if (writePublish) {
+      console.log('  - publish/index.html -> disalin dari index.html');
+    }
     if (copyAssets) {
       assetFolders.forEach(folder => {
         console.log(`  - ${folder}/*     -> disalin ke publish/${folder}/`);
