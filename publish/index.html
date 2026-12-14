@@ -53,6 +53,7 @@
             <div class="post-detail-header">
               <button class="post-detail-close" onclick="closePost()"><i class="fas fa-times"></i></button>
               <div class="post-detail-category" id="post-detail-category"></div>
+              <div class="post-detail-breadcrumb hidden" id="post-detail-breadcrumb"></div>
               <div class="post-detail-title" id="post-detail-title"></div>
               <div class="post-detail-meta" id="post-detail-meta"></div>
             </div>
@@ -466,6 +467,8 @@
   ],
   "posts": [
     {
+      "id": 40,
+      "parent_id": null,
       "img": "src/images/blog-uploads/blog-1797167625136-d2d3ac1c.webp",
       "category": "Research & Development",
       "title": "Menjalankan n8n pada MacOS",
@@ -475,6 +478,19 @@
       "content": "<p>Untuk menjalankan <b>n8n</b> pastikan pada laptop atau komputer kita sudah terinstall node js versi paling terbaru</p><div class=\"modal-code\">~$ node -v                                                                                                                            \n<span style=\"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ;\">v24.24.0</span></div><p>Kemudian cek versi yang sudah terinstall pada laptop kita dengan command dibawah ini</p><div class=\"modal-code\"><span style=\"white-space: normal\">~$ </span>nvm list\n       v18.20.8\n       v20.5.1\n<b>       </b>v20.10.0\n       v20.19.0\n       v22.12.0\n       v22.18.0\n       v22.22.3\n<b>-&gt;     v24.24.0</b>\n         system\ndefault -&gt; <span style=\"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; font-weight: bolder;\">24.24.0</span> (-&gt; <span style=\"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; font-weight: bolder;\">24.24.0</span>)</div><p>Lalu gunakan versi nvm 22 dengan command dibawah ini</p><div class=\"modal-code\">~$ nvm use 24                                                                                                                         \nNow using node v24.24.0 (npm v11.21.3)</div><p>Lalu untuk menjalankan n8n cukup dengan command dibawah ini, pastikan ke-3 versi sudah mancakup, disini versi per tanggal 13 Desember 2026</p><div class=\"modal-code\"><span style=\"white-space: normal\">~$ </span>node -v\nv24.24.0</div><div class=\"modal-code\">~$ npm -v\n10.9.8</div><div class=\"modal-code\">nvm current\nv24.24.0</div><div class=\"modal-code\">n8n --version                                                                                                                      \n2.50.9</div><div class=\"modal-code\">~$ npx n8n\nnpm warn Unknown env config \"python\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nNeed to install the following packages:\nn8n@2.50.9\nOk to proceed? (y) y</div><p>Tunggu beberapa saat agar proses menjalankan n8n berjalan</p><p><img src=\"src/images/blog-uploads/blog-1797170250828-ac50a679.png\" alt=\"Gambar artikel\" width=\"700\" height=\"320\"></p><p><img src=\"src/images/blog-uploads/blog-1797170258261-0818481f.png\" alt=\"Gambar artikel\" width=\"700\" height=\"320\"></p><p><img src=\"src/images/blog-uploads/blog-1797170265183-edb97674.png\" alt=\"Gambar artikel\" width=\"700\" height=\"320\"></p><p><img src=\"src/images/blog-uploads/blog-1797170396026-e26b36ad.png\" alt=\"Gambar artikel\" width=\"700\" height=\"320\"></p><p>Jika sudah muncul halaman tersebut artinya kalian sudah dapat bekerja dengan n8n</p>"
     },
     {
+      "id": 39,
+      "parent_id": 40,
+      "img": "src/images/blog-uploads/blog-1797177105781-99e4ea4d.png",
+      "category": "Tutorial",
+      "title": "Test",
+      "excerpt": "tadfad",
+      "date": "13 Desember 2026",
+      "readTime": "8 menit",
+      "content": "astasdfas"
+    },
+    {
+      "id": 36,
+      "parent_id": null,
       "img": "src/images/blog-uploads/blog-1797102047946-2b67d81e.png",
       "category": "Research & Development",
       "title": "Installasi Playwright pada MacOS",

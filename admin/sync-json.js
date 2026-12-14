@@ -25,7 +25,9 @@ function syncJson() {
   }));
   const awards = db.prepare('SELECT name, issuer, year, year_start, year_end, attachment_path FROM awards ORDER BY sort_order').all();
   const personalData = db.prepare('SELECT label, value, icon, type FROM personal_data ORDER BY sort_order').all();
-  const posts = db.prepare('SELECT title, category, excerpt, date, read_time, image_path, content FROM blog_posts ORDER BY sort_order').all().map(p => ({
+  const posts = db.prepare('SELECT id, parent_id, title, category, excerpt, date, read_time, image_path, content FROM blog_posts ORDER BY sort_order').all().map(p => ({
+    id: p.id,
+    parent_id: p.parent_id || null,
     img: p.image_path,
     category: p.category,
     title: p.title,

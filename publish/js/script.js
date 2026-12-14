@@ -45,18 +45,71 @@ let achievements = [
 
 /* ── Section config: blog & achieve memakai struktur/kelas yang sama ── */
 const SECTIONS = {
-  blog:    { items: () => posts,        gridId: 'blog-grid',     rootId: 'page-blog',    pfx: 'post-detail', emptyText: 'Belum ada Blog & Tulisan' },
+  blog:    { items: () => posts,        gridId: 'blog-grid',     rootId: 'page-blog',    pfx: 'post-detail', emptyText: 'Belum ada Blog & Tulisan', rootsOnly: true },
   achieve: { items: () => achievements, gridId: 'achieve-grid', rootId: 'page-achieve', pfx: 'achieve-detail', emptyText: 'Belum ada Achieve & Contribute' }
 };
 let openSection = null;
 
+/* ── Relasi tulisan induk / sub tulisan ── */
+function escHtml(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+function isSubPost(p) { return !!(p && p.parent_id != null && p.parent_id !== ''); }
+function findPostIndexById(list, id) { return list.findIndex(p => String(p.id) === String(id)); }
+function topAncestorPost(list, p) {
+  let cur = p;
+  const seen = new Set();
+  while (isSubPost(cur) && !seen.has(cur.id)) {
+    seen.add(cur.id);
+    const parent = list[findPostIndexById(list, cur.parent_id)];
+    if (!parent) break;
+    cur = parent;
+  }
+  return cur;
+}
+function postTrail(list, p) {
+  const trail = [];
+  const seen = new Set();
+  let cur = p;
+  while (cur && !seen.has(cur.id)) {
+    seen.add(cur.id);
+    trail.unshift(cur);
+    cur = isSubPost(cur) ? list[findPostIndexById(list, cur.parent_id)] : null;
+  }
+  return trail;
+}
+function renderSubTree(list, parentId, activeId, key, level) {
+  if (parentId == null) return '';
+  const children = list.map((p, i) => ({ p, i })).filter(({ p }) => p.parent_id != null && String(p.parent_id) === String(parentId));
+  if (!children.length) return '';
+  return `<div class="sub-posts level-${level}">` + children.map(({ p, i }) => `
+    <div class="sub-post-card${String(p.id) === String(activeId) ? ' active' : ''}"
+      onclick="openPost('${key}', ${i})"
+      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPost('${key}', ${i});}"
+      role="button" tabindex="0">
+      <div class="sub-post-thumb">
+        ${p.img ? `<img src="${escHtml(p.img)}" alt="${escHtml(p.title)}">` : '<i class="far fa-file-lines"></i>'}
+      </div>
+      <div class="sub-post-body">
+        <div class="sub-post-title">${escHtml(p.title)}</div>
+        ${p.category ? `<div class="sub-post-category">${escHtml(p.category)}</div>` : ''}
+      </div>
+      <i class="fas fa-chevron-right sub-post-arrow"></i>
+    </div>
+    ${renderSubTree(list, p.id, activeId, key, level + 1)}`).join('') + '</div>';
+}
+
 function renderSection(key) {
   const cfg = SECTIONS[key];
-  const list = cfg.items();
+  const all = cfg.items();
+  // Blog hanya menampilkan tulisan utama di grid; sub tulisan muncul saat induknya dibuka.
+  const entries = all.map((p, i) => ({ p, i })).filter(({ p }) => !cfg.rootsOnly || !isSubPost(p));
   const root = document.getElementById(cfg.rootId);
-  root.classList.toggle('is-empty', !list.length);
+  root.classList.toggle('is-empty', !entries.length);
 
-  if (!list.length) {
+  if (!entries.length) {
     document.getElementById(cfg.gridId).innerHTML = `
       <div class="content-empty-state">
         <i class="fas fa-inbox"></i>
@@ -65,10 +118,10 @@ function renderSection(key) {
     return;
   }
 
-  document.getElementById(cfg.gridId).innerHTML = list.map((p, i) => `
-    <div class="blog-card" onclick="openPost('${key}', ${i})">
+  document.getElementById(cfg.gridId).innerHTML = entries.map(({ p, i }) => `
+    <div class="blog-card" data-index="${i}" onclick="openPost('${key}', ${i})">
       ${p.img
-        ? `<div class="blog-thumb"><img src="${p.img}" alt="${p.title}"></div>`
+        ? `<div class="blog-thumb"><img src="${p.img}" alt="${escHtml(p.title)}"></div>`
         : p.icon
           ? `<div class="blog-thumb blog-thumb-icon"><i class="${p.icon}"></i></div>`
           : `<div class="blog-thumb"></div>`}
@@ -84,7 +137,9 @@ function renderSection(key) {
 function openPost(key, i) {
   const cfg = SECTIONS[key];
   const root = document.getElementById(cfg.rootId);
-  const p = cfg.items()[i];
+  const all = cfg.items();
+  const p = all[i];
+  if (!p) return;
 
   // Fill detail panel (scoped to this page)
   root.querySelector('#' + cfg.pfx + '-category').textContent = p.category;
@@ -92,11 +147,33 @@ function openPost(key, i) {
   root.querySelector('#' + cfg.pfx + '-meta').innerHTML = `<span><i class="far fa-calendar-alt"></i> ${p.date}</span><span><i class="far fa-clock"></i> ${p.readTime} baca</span>`;
   root.querySelector('#' + cfg.pfx + '-body').innerHTML = p.content;
 
-  // Highlight active card, hide others (scoped to this page's grid)
-  root.querySelectorAll('.blog-card').forEach((c, idx) => {
-    c.classList.toggle('active', idx === i);
-    c.classList.toggle('hide-card', idx !== i);
+  // Breadcrumb jalur tulisan (hanya untuk sub tulisan)
+  const breadcrumb = root.querySelector('#' + cfg.pfx + '-breadcrumb');
+  if (breadcrumb) {
+    const trail = postTrail(all, p);
+    const show = trail.length > 1;
+    breadcrumb.classList.toggle('hidden', !show);
+    breadcrumb.innerHTML = show
+      ? trail.map((t, idx) => `${idx ? '<i class="fas fa-chevron-right"></i>' : ''}<span${idx === trail.length - 1 ? ' class="current"' : ''}>${escHtml(t.title)}</span>`).join('')
+      : '';
+  }
+
+  // Kartu induk tetap tampil; sub tulisan dirender di bawahnya.
+  const activeRoot = cfg.rootsOnly ? topAncestorPost(all, p) : p;
+  const activeRootIndex = all.indexOf(activeRoot);
+
+  root.querySelectorAll('.sub-posts').forEach(el => el.remove());
+
+  root.querySelectorAll('.blog-card').forEach(c => {
+    const idx = Number(c.dataset.index);
+    c.classList.toggle('active', idx === activeRootIndex);
+    c.classList.toggle('hide-card', cfg.rootsOnly ? idx !== activeRootIndex : idx !== i);
   });
+
+  if (cfg.rootsOnly) {
+    const card = root.querySelector(`.blog-card[data-index="${activeRootIndex}"]`);
+    if (card) card.insertAdjacentHTML('afterend', renderSubTree(all, activeRoot.id, p.id, key, 0));
+  }
 
   // Show panel
   root.querySelector('.post-detail-wrap').classList.add('open');
@@ -112,9 +189,15 @@ function closePost(key) {
 
   root.querySelector('.post-detail-wrap').classList.remove('open');
   root.querySelector('.blog-page').classList.remove('has-detail');
+  root.querySelectorAll('.sub-posts').forEach(el => el.remove());
   root.querySelectorAll('.blog-card').forEach(c => {
     c.classList.remove('active', 'hide-card');
   });
+  const breadcrumb = root.querySelector('#' + cfg.pfx + '-breadcrumb');
+  if (breadcrumb) {
+    breadcrumb.innerHTML = '';
+    breadcrumb.classList.add('hidden');
+  }
   document.getElementById(cfg.gridId).scrollIntoView({ behavior: 'smooth', block: 'start' });
   if (openSection === k) openSection = null;
 }
