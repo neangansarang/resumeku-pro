@@ -1,11 +1,36 @@
+/* ── Simpan & pulihkan state navigasi ── */
+const SECTION_ORDER = ['cv', 'blog', 'achieve'];
+const STORAGE_PAGE = 'resume.activeSection';
+const STORAGE_DETAIL = 'resume.openDetail';
+
+function storageGet(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+function storageSet(key, value) {
+  try {
+    if (value == null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+  } catch (e) { /* localStorage bisa diblokir */ }
+}
+
+function activatePage(p) {
+  const page = document.getElementById('page-' + p);
+  if (!page) return false;
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(el => {
+    el.classList.toggle('active', el.dataset.page === p);
+  });
+  page.classList.add('active');
+  return true;
+}
+
 function switchPage(p, e) {
   // Tutup panel detail yang sedang terbuka sebelum pindah halaman
   if (openSection) closePost(openSection);
-
-  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
-  document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
-  document.getElementById('page-' + p).classList.add('active');
-  e.currentTarget.classList.add('active');
+  if (!activatePage(p)) return;
+  storageSet(STORAGE_PAGE, p);
+  storageSet(STORAGE_DETAIL, null);
+  if (e && e.currentTarget && !e.currentTarget.dataset.page) e.currentTarget.classList.add('active');
 }
 
 /* ── NAVBAR: melebar selama konten tidak di paling atas, mengecil saat kembali ke atas ── */
@@ -101,6 +126,29 @@ function renderSubTree(list, parentId, activeId, key, level) {
     ${renderSubTree(list, p.id, activeId, key, level + 1)}`).join('') + '</div>';
 }
 
+function saveDetailState(key, p) {
+  if (p && p.id != null) storageSet(STORAGE_DETAIL, JSON.stringify({ section: key, postId: p.id }));
+  else storageSet(STORAGE_DETAIL, null);
+}
+
+function restoreSessionState() {
+  const savedPage = storageGet(STORAGE_PAGE);
+  const page = SECTION_ORDER.includes(savedPage) ? savedPage : 'cv';
+  activatePage(page);
+
+  const rawDetail = storageGet(STORAGE_DETAIL);
+  if (!rawDetail) return;
+  try {
+    const detail = JSON.parse(rawDetail);
+    if (!detail || detail.section !== page || !SECTIONS[detail.section]) return;
+    const list = SECTIONS[detail.section].items();
+    const index = list.findIndex(p => p.id != null && String(p.id) === String(detail.postId));
+    if (index >= 0) openPost(detail.section, index);
+  } catch (e) {
+    storageSet(STORAGE_DETAIL, null);
+  }
+}
+
 function renderSection(key) {
   const cfg = SECTIONS[key];
   const all = cfg.items();
@@ -179,6 +227,7 @@ function openPost(key, i) {
   root.querySelector('.post-detail-wrap').classList.add('open');
   root.querySelector('.blog-page').classList.add('has-detail');
   openSection = key;
+  saveDetailState(key, p);
 }
 
 function closePost(key) {
@@ -199,6 +248,7 @@ function closePost(key) {
     breadcrumb.classList.add('hidden');
   }
   document.getElementById(cfg.gridId).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  storageSet(STORAGE_DETAIL, null);
   if (openSection === k) openSection = null;
 }
 
@@ -228,6 +278,7 @@ async function initSections() {
   }
   renderSection('blog');
   renderSection('achieve');
+  restoreSessionState();
 }
 
 initSections();

@@ -16,9 +16,9 @@
     <span>RESUMEKU</span>
   </div>
   <div class="nav-links">
-    <button class="nav-link active" onclick="switchPage('cv', event)">CURRICULUM VITAE</button>
-    <button class="nav-link" onclick="switchPage('blog', event)">JOURNALING</button>
-    <button class="nav-link" onclick="switchPage('achieve', event)">ACHIEVEMENTS</button>
+    <button class="nav-link active" data-page="cv" onclick="switchPage('cv', event)">CURRICULUM VITAE</button>
+    <button class="nav-link" data-page="blog" onclick="switchPage('blog', event)">JOURNALING</button>
+    <button class="nav-link" data-page="achieve" onclick="switchPage('achieve', event)">ACHIEVEMENTS</button>
   </div>
 </nav>
 
@@ -478,17 +478,6 @@
       "content": "<p>Untuk menjalankan <b>n8n</b> pastikan pada laptop atau komputer kita sudah terinstall node js versi paling terbaru</p><div class=\"modal-code\">~$ node -v                                                                                                                            \n<span style=\"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ;\">v24.24.0</span></div><p>Kemudian cek versi yang sudah terinstall pada laptop kita dengan command dibawah ini</p><div class=\"modal-code\"><span style=\"white-space: normal\">~$ </span>nvm list\n       v18.20.8\n       v20.5.1\n<b>       </b>v20.10.0\n       v20.19.0\n       v22.12.0\n       v22.18.0\n       v22.22.3\n<b>-&gt;     v24.24.0</b>\n         system\ndefault -&gt; <span style=\"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; font-weight: bolder;\">24.24.0</span> (-&gt; <span style=\"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; font-weight: bolder;\">24.24.0</span>)</div><p>Lalu gunakan versi nvm 22 dengan command dibawah ini</p><div class=\"modal-code\">~$ nvm use 24                                                                                                                         \nNow using node v24.24.0 (npm v11.21.3)</div><p>Lalu untuk menjalankan n8n cukup dengan command dibawah ini, pastikan ke-3 versi sudah mancakup, disini versi per tanggal 13 Desember 2026</p><div class=\"modal-code\"><span style=\"white-space: normal\">~$ </span>node -v\nv24.24.0</div><div class=\"modal-code\">~$ npm -v\n10.9.8</div><div class=\"modal-code\">nvm current\nv24.24.0</div><div class=\"modal-code\">n8n --version                                                                                                                      \n2.50.9</div><div class=\"modal-code\">~$ npx n8n\nnpm warn Unknown env config \"python\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nNeed to install the following packages:\nn8n@2.50.9\nOk to proceed? (y) y</div><p>Tunggu beberapa saat agar proses menjalankan n8n berjalan</p><p><img src=\"src/images/blog-uploads/blog-1797170250828-ac50a679.png\" alt=\"Gambar artikel\" width=\"700\" height=\"320\"></p><p><img src=\"src/images/blog-uploads/blog-1797170258261-0818481f.png\" alt=\"Gambar artikel\" width=\"700\" height=\"320\"></p><p><img src=\"src/images/blog-uploads/blog-1797170265183-edb97674.png\" alt=\"Gambar artikel\" width=\"700\" height=\"320\"></p><p><img src=\"src/images/blog-uploads/blog-1797170396026-e26b36ad.png\" alt=\"Gambar artikel\" width=\"700\" height=\"320\"></p><p>Jika sudah muncul halaman tersebut artinya kalian sudah dapat bekerja dengan n8n</p>"
     },
     {
-      "id": 39,
-      "parent_id": 40,
-      "img": "src/images/blog-uploads/blog-1797177105781-99e4ea4d.png",
-      "category": "Tutorial",
-      "title": "Test",
-      "excerpt": "tadfad",
-      "date": "13 Desember 2026",
-      "readTime": "8 menit",
-      "content": "astasdfas"
-    },
-    {
       "id": 36,
       "parent_id": null,
       "img": "src/images/blog-uploads/blog-1797102047946-2b67d81e.png",
@@ -502,6 +491,7 @@
   ],
   "achievements": [
     {
+      "id": 82,
       "img": "",
       "icon": "fas fa-trophy",
       "category": "Achievement",
@@ -512,6 +502,7 @@
       "content": "<p>Hackathon nasional 2024 diikuti oleh <strong>148 tim</strong> dari berbagai universitas dan perusahaan teknologi di Indonesia. Tim kami terdiri dari 4 orang dengan peran berbeda: frontend, backend, data, dan UI/UX.</p><h3>Tantangan Utama</h3><ul><li><strong>Waktu 24 jam</strong> – dari ide mentah sampai demo berjalan</li><li><strong>Data realtime</strong> – memproses ribuan titik per menit</li><li><strong>Demo di depan juri</strong> – harus jelas dalam 5 menit</li></ul><h3>Solusi Kami</h3><div class=\"modal-code\">stack: React + Laravel + Redis\ndeploy: Docker Compose + VPS\n realtime: WebSocket + Queue</div><h3>Hasil</h3><p>Menjuarai 1 dari 148 tim, dengan penilaian tertinggi pada kategori <strong>Technical Implementation</strong> dan <strong>Potential Impact</strong>.</p>"
     },
     {
+      "id": 83,
       "img": "",
       "icon": "fas fa-microphone-lines",
       "category": "Achievement",
@@ -522,6 +513,7 @@
       "content": "<p>Jakarta.js Meetup adalah salah satu komunitas JavaScript terbesar di Indonesia. Di edisi ke-42, saya mendapat kepercayaan untuk menjadi speaker utama.</p><h3>Topik yang Dibahas</h3><ul><li><strong>Token Desain</strong> – menjaga konsistensi warna, spacing, dan tipografi</li><li><strong>Component API</strong> – menulis komponen yang mudah dipakai tim lain</li><li><strong>Migrasi bertahap</strong> – memindahkan aplikasi lama tanpa rewrite total</li></ul><h3>Dampak</h3><p>Materi dibagikan ke komunitas dan menjadi rujukan beberapa tim engineering untuk memulai inisiatif design system mereka.</p>"
     },
     {
+      "id": 84,
       "img": "",
       "icon": "fas fa-cloud",
       "category": "Achievement",
@@ -532,6 +524,7 @@
       "content": "<p>Sertifikasi ini menutup kebutuhan dasar pemahaman cloud untuk peran system analyst dan full stack developer di tim saya.</p><h3>Area yang Dikuasai</h3><ul><li><strong>Core Services</strong> – EC2, S3, RDS, Lambda</li><li><strong>Security</strong> – IAM, security group, enkripsi</li><li><strong>Well-Architected</strong> – reliabilitas, efisiensi biaya, performa</li></ul><h3>Penerapan di Kerja</h3><p>Langsung dipakai saat mengevaluasi biaya infrastruktur proyek, dan menghasilkan rekomendasi penghematan <strong>±30%</strong> lewat penggunaan auto-scaling dan reserved instances.</p>"
     },
     {
+      "id": 85,
       "img": "",
       "icon": "fas fa-code-branch",
       "category": "Achievement",
@@ -542,6 +535,7 @@
       "content": "<p>Kontribusi dilakukan secara konsisten sepanjang 2025 melalui forum resmi dan grup komunitas.</p><h3>Bentuk Kontribusi</h3><ul><li><strong>Menjawab pertanyaan</strong> – 380+ thread terjawab</li><li><strong>Dokumentasi</strong> – menyusun panduan onboarding contributor baru</li><li><strong>Review materi</strong> – memeriksa materi workshop komunitas</li></ul><h3>Kenapa Penting</h3><p>Komunitas yang sehat menurunkan biaya belajar developer baru. Kontribusi kecil yang konsisten berdampak lebih besar daripada sekali besar.</p>"
     },
     {
+      "id": 86,
       "img": "",
       "icon": "fas fa-star",
       "category": "Achievement",
@@ -552,6 +546,7 @@
       "content": "<p>Penghargaan ini diberikan setelah evaluasi kinerja triwulanan oleh manajemen dan rekan lintas tim.</p><h3>Kontribusi Utama</h3><ul><li><strong>Migrasi platform</strong> – selesai 2 minggu lebih awal</li><li><strong>Zero downtime</strong> – tidak ada gangguan saat cutover</li><li><strong>Dokumentasi proses</strong> – membuat playbook untuk tim berikutnya</li></ul><h3>Resepnya</h3><p>Perencanaan yang detail, komunikasi risiko lebih awal, dan rollback plan yang selalu disiapkan sebelum eksekusi.</p>"
     },
     {
+      "id": 87,
       "img": "",
       "icon": "fas fa-git-alt",
       "category": "Contribution",
@@ -562,6 +557,7 @@
       "content": "<p>Masuk ke repository besar seperti Laravel terasa menakutkan di awal. Ternyata jalur kontribusi dokumentasi adalah pintu masuk yang paling ramah.</p><h3>Alur Kerja</h3><ul><li><strong>Fork & branch</strong> – satu topik per pull request</li><li><strong>Reproduksi</strong> – buktikan masalah sebelum memperbaiki</li><li><strong>Review</strong> – siap menerima koreksi dari maintainer</li></ul><h3>Hasil</h3><div class=\"modal-code\">docs: 6 pull request merged\nimprovement: 2 pesan error diperjelas\nreview: 3 PR orang lain saya bantu</div>"
     },
     {
+      "id": 88,
       "img": "",
       "icon": "fas fa-react",
       "category": "Contribution",
@@ -572,6 +568,7 @@
       "content": "<p>Library ini lahir dari kebutuhan pribadi: terlalu banyak proyek yang memakai library besar hanya untuk satu efek scroll.</p><h3>Fitur</h3><ul><li><strong>Ringan</strong> – kurang dari 2KB, tanpa dependensi</li><li><strong>Hook-based</strong> – <code>useScrollReveal()</code> langsung siap pakai</li><li><strong>Aksesibel</strong> – hormati prefers-reduced-motion</li></ul><h3>Perawatan</h3><p>Dirilis rutin, issue dijawab maksimal 48 jam, dan setiap perubahan besar didiskusikan publik lewat discussion sebelum dieksekusi.</p>"
     },
     {
+      "id": 89,
       "img": "",
       "icon": "fas fa-people-group",
       "category": "Contribution",
@@ -582,6 +579,7 @@
       "content": "<p>Mentoring dimulai dari kebutuhan tim sendiri, lalu berkembang menjadi program terbuka untuk komunitas.</p><h3>Format</h3><ul><li><strong>1-on-1</strong> – sesi mingguan selama 8 minggu</li><li><strong>Code review</strong> – review PR latihan dengan catatan terstruktur</li><li><strong>Mock interview</strong> – simulasi teknis sebelum interview asli</li></ul><h3>Hasil</h3><p>Dari 20+ mentee, sebagian besar kini menempati posisi mid-level, dan beberapa menjadi mentor di program berikutnya.</p>"
     },
     {
+      "id": 90,
       "img": "",
       "icon": "fas fa-pen-nib",
       "category": "Contribution",
@@ -592,6 +590,7 @@
       "content": "<p>Menulis dipakai sebagai cara belajar: kalau tidak bisa dijelaskan dengan sederhana, berarti belum benar-benar paham.</p><h3>Topik Favorit</h3><ul><li><strong>Performa</strong> – profiling dan optimasi React</li><li><strong>Basis data</strong> – indexing dan query yang sehat</li><li><strong>DevOps</strong> – pipeline CI/CD untuk tim kecil</li></ul><h3>Prinsip</h3><p>Artikel harus bisa langsung dipraktikkan pembaca. Setiap tulisan minimal satu contoh kode yang berjalan.</p>"
     },
     {
+      "id": 91,
       "img": "",
       "icon": "fas fa-hand-holding-heart",
       "category": "Contribution",

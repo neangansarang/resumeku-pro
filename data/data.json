@@ -360,6 +360,7 @@
   ],
   "achievements": [
     {
+      "id": 82,
       "img": "",
       "icon": "fas fa-trophy",
       "category": "Achievement",
@@ -370,6 +371,7 @@
       "content": "<p>Hackathon nasional 2024 diikuti oleh <strong>148 tim</strong> dari berbagai universitas dan perusahaan teknologi di Indonesia. Tim kami terdiri dari 4 orang dengan peran berbeda: frontend, backend, data, dan UI/UX.</p><h3>Tantangan Utama</h3><ul><li><strong>Waktu 24 jam</strong> – dari ide mentah sampai demo berjalan</li><li><strong>Data realtime</strong> – memproses ribuan titik per menit</li><li><strong>Demo di depan juri</strong> – harus jelas dalam 5 menit</li></ul><h3>Solusi Kami</h3><div class=\"modal-code\">stack: React + Laravel + Redis\ndeploy: Docker Compose + VPS\n realtime: WebSocket + Queue</div><h3>Hasil</h3><p>Menjuarai 1 dari 148 tim, dengan penilaian tertinggi pada kategori <strong>Technical Implementation</strong> dan <strong>Potential Impact</strong>.</p>"
     },
     {
+      "id": 83,
       "img": "",
       "icon": "fas fa-microphone-lines",
       "category": "Achievement",
@@ -380,6 +382,7 @@
       "content": "<p>Jakarta.js Meetup adalah salah satu komunitas JavaScript terbesar di Indonesia. Di edisi ke-42, saya mendapat kepercayaan untuk menjadi speaker utama.</p><h3>Topik yang Dibahas</h3><ul><li><strong>Token Desain</strong> – menjaga konsistensi warna, spacing, dan tipografi</li><li><strong>Component API</strong> – menulis komponen yang mudah dipakai tim lain</li><li><strong>Migrasi bertahap</strong> – memindahkan aplikasi lama tanpa rewrite total</li></ul><h3>Dampak</h3><p>Materi dibagikan ke komunitas dan menjadi rujukan beberapa tim engineering untuk memulai inisiatif design system mereka.</p>"
     },
     {
+      "id": 84,
       "img": "",
       "icon": "fas fa-cloud",
       "category": "Achievement",
@@ -390,6 +393,7 @@
       "content": "<p>Sertifikasi ini menutup kebutuhan dasar pemahaman cloud untuk peran system analyst dan full stack developer di tim saya.</p><h3>Area yang Dikuasai</h3><ul><li><strong>Core Services</strong> – EC2, S3, RDS, Lambda</li><li><strong>Security</strong> – IAM, security group, enkripsi</li><li><strong>Well-Architected</strong> – reliabilitas, efisiensi biaya, performa</li></ul><h3>Penerapan di Kerja</h3><p>Langsung dipakai saat mengevaluasi biaya infrastruktur proyek, dan menghasilkan rekomendasi penghematan <strong>±30%</strong> lewat penggunaan auto-scaling dan reserved instances.</p>"
     },
     {
+      "id": 85,
       "img": "",
       "icon": "fas fa-code-branch",
       "category": "Achievement",
@@ -400,6 +404,7 @@
       "content": "<p>Kontribusi dilakukan secara konsisten sepanjang 2025 melalui forum resmi dan grup komunitas.</p><h3>Bentuk Kontribusi</h3><ul><li><strong>Menjawab pertanyaan</strong> – 380+ thread terjawab</li><li><strong>Dokumentasi</strong> – menyusun panduan onboarding contributor baru</li><li><strong>Review materi</strong> – memeriksa materi workshop komunitas</li></ul><h3>Kenapa Penting</h3><p>Komunitas yang sehat menurunkan biaya belajar developer baru. Kontribusi kecil yang konsisten berdampak lebih besar daripada sekali besar.</p>"
     },
     {
+      "id": 86,
       "img": "",
       "icon": "fas fa-star",
       "category": "Achievement",
@@ -410,6 +415,7 @@
       "content": "<p>Penghargaan ini diberikan setelah evaluasi kinerja triwulanan oleh manajemen dan rekan lintas tim.</p><h3>Kontribusi Utama</h3><ul><li><strong>Migrasi platform</strong> – selesai 2 minggu lebih awal</li><li><strong>Zero downtime</strong> – tidak ada gangguan saat cutover</li><li><strong>Dokumentasi proses</strong> – membuat playbook untuk tim berikutnya</li></ul><h3>Resepnya</h3><p>Perencanaan yang detail, komunikasi risiko lebih awal, dan rollback plan yang selalu disiapkan sebelum eksekusi.</p>"
     },
     {
+      "id": 87,
       "img": "",
       "icon": "fas fa-git-alt",
       "category": "Contribution",
@@ -420,6 +426,7 @@
       "content": "<p>Masuk ke repository besar seperti Laravel terasa menakutkan di awal. Ternyata jalur kontribusi dokumentasi adalah pintu masuk yang paling ramah.</p><h3>Alur Kerja</h3><ul><li><strong>Fork & branch</strong> – satu topik per pull request</li><li><strong>Reproduksi</strong> – buktikan masalah sebelum memperbaiki</li><li><strong>Review</strong> – siap menerima koreksi dari maintainer</li></ul><h3>Hasil</h3><div class=\"modal-code\">docs: 6 pull request merged\nimprovement: 2 pesan error diperjelas\nreview: 3 PR orang lain saya bantu</div>"
     },
     {
+      "id": 88,
       "img": "",
       "icon": "fas fa-react",
       "category": "Contribution",
@@ -430,6 +437,7 @@
       "content": "<p>Library ini lahir dari kebutuhan pribadi: terlalu banyak proyek yang memakai library besar hanya untuk satu efek scroll.</p><h3>Fitur</h3><ul><li><strong>Ringan</strong> – kurang dari 2KB, tanpa dependensi</li><li><strong>Hook-based</strong> – <code>useScrollReveal()</code> langsung siap pakai</li><li><strong>Aksesibel</strong> – hormati prefers-reduced-motion</li></ul><h3>Perawatan</h3><p>Dirilis rutin, issue dijawab maksimal 48 jam, dan setiap perubahan besar didiskusikan publik lewat discussion sebelum dieksekusi.</p>"
     },
     {
+      "id": 89,
       "img": "",
       "icon": "fas fa-people-group",
       "category": "Contribution",
@@ -440,6 +448,7 @@
       "content": "<p>Mentoring dimulai dari kebutuhan tim sendiri, lalu berkembang menjadi program terbuka untuk komunitas.</p><h3>Format</h3><ul><li><strong>1-on-1</strong> – sesi mingguan selama 8 minggu</li><li><strong>Code review</strong> – review PR latihan dengan catatan terstruktur</li><li><strong>Mock interview</strong> – simulasi teknis sebelum interview asli</li></ul><h3>Hasil</h3><p>Dari 20+ mentee, sebagian besar kini menempati posisi mid-level, dan beberapa menjadi mentor di program berikutnya.</p>"
     },
     {
+      "id": 90,
       "img": "",
       "icon": "fas fa-pen-nib",
       "category": "Contribution",
@@ -450,6 +459,7 @@
       "content": "<p>Menulis dipakai sebagai cara belajar: kalau tidak bisa dijelaskan dengan sederhana, berarti belum benar-benar paham.</p><h3>Topik Favorit</h3><ul><li><strong>Performa</strong> – profiling dan optimasi React</li><li><strong>Basis data</strong> – indexing dan query yang sehat</li><li><strong>DevOps</strong> – pipeline CI/CD untuk tim kecil</li></ul><h3>Prinsip</h3><p>Artikel harus bisa langsung dipraktikkan pembaca. Setiap tulisan minimal satu contoh kode yang berjalan.</p>"
     },
     {
+      "id": 91,
       "img": "",
       "icon": "fas fa-hand-holding-heart",
       "category": "Contribution",
