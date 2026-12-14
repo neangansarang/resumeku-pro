@@ -181,8 +181,10 @@
         </div>
 
         <div id="formError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded p-2"></div>
+        <div id="formSuccess" class="hidden text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded p-2"></div>
         <div class="flex gap-2 justify-end pt-2">
           <button type="button" onclick="closeForm()" class="px-4 py-2 border border-stone-300 rounded text-stone-600 hover:bg-stone-50">Batal</button>
+          <button type="button" id="btnUpdate" onclick="updateItem()" class="hidden px-4 py-2 border border-stone-400 rounded text-stone-700 hover:bg-stone-50">Update</button>
           <button type="submit" class="px-4 py-2 bg-stone-700 text-white rounded hover:bg-stone-800">Simpan</button>
         </div>
       </form>
@@ -218,6 +220,28 @@
       const el = document.getElementById('formError');
       el.textContent = '';
       el.classList.add('hidden');
+    }
+    function showFormSuccess(message) {
+      const el = document.getElementById('formSuccess');
+      el.textContent = message;
+      el.classList.remove('hidden');
+    }
+    function clearFormSuccess() {
+      const el = document.getElementById('formSuccess');
+      el.textContent = '';
+      el.classList.add('hidden');
+    }
+    function setImageCurrent(path) {
+      const form = document.getElementById('itemForm');
+      form.querySelector('[name="image_path"]').value = path || '';
+      const current = document.getElementById('imageCurrent');
+      current.classList.toggle('hidden', !path);
+      if (path) {
+        document.getElementById('imagePreview').src = '/' + path;
+        document.getElementById('imageName').textContent = path.split('/').pop();
+        document.getElementById('imageLink').href = '/' + path;
+      }
+      form.querySelector('[name="remove_image"]').checked = false;
     }
     async function readJsonResponse(res, label) {
       const type = res.headers.get('content-type') || '';
@@ -353,11 +377,13 @@
 
     function openForm(data, presetParentId) {
       clearFormError();
+      clearFormSuccess();
       document.getElementById('modal').classList.remove('hidden');
       const form = document.getElementById('itemForm');
       form.reset();
       buildParentOptions(data ? data.id : null);
       document.getElementById('modalTitle').textContent = data ? 'Edit Artikel' : (presetParentId ? 'Tambah Sub Tulisan' : 'Tambah Artikel');
+      document.getElementById('btnUpdate').classList.toggle('hidden', !data);
       if (data) {
         form.querySelector('[name="id"]').value = data.id;
         form.querySelector('[name="parent_id"]').value = data.parent_id ? String(data.parent_id) : '';
@@ -378,16 +404,7 @@
       sourceBtn.textContent = 'Edit HTML';
       setEditorStatus('');
 
-      const path = data ? (data.image_path || '') : '';
-      form.querySelector('[name="image_path"]').value = path;
-      const current = document.getElementById('imageCurrent');
-      current.classList.toggle('hidden', !path);
-      if (path) {
-        document.getElementById('imagePreview').src = '/' + path;
-        document.getElementById('imageName').textContent = path.split('/').pop();
-        document.getElementById('imageLink').href = '/' + path;
-      }
-      form.querySelector('[name="remove_image"]').checked = false;
+      setImageCurrent(data ? (data.image_path || '') : '');
     }
     function closeForm() { document.getElementById('modal').classList.add('hidden'); }
     function editItem(id) {
@@ -530,48 +547,80 @@
       }
     });
 
-    document.getElementById('itemForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
+    function buildPayload(form) {
+      return {
+        title: form.get('title'),
+        category: form.get('category') || '',
+        date: form.get('date') || '',
+        read_time: form.get('read_time') || '',
+        excerpt: form.get('excerpt') || '',
+        content: sourceMode ? source.value : editor.innerHTML,
+        image_path: form.get('image_path') || '',
+        parent_id: form.get('parent_id') ? Number(form.get('parent_id')) : null
+      };
+    }
+
+    async function saveItem(options) {
+      const closeAfterSave = !options || options.closeAfterSave !== false;
       clearFormError();
+      clearFormSuccess();
+      const formEl = document.getElementById('itemForm');
+      if (!formEl.reportValidity()) return;
+
       const saveBtn = document.querySelector('#itemForm button[type="submit"]');
-      const originalLabel = saveBtn.textContent;
+      const updateBtn = document.getElementById('btnUpdate');
+      const originalSaveLabel = saveBtn.textContent;
+      const originalUpdateLabel = updateBtn.textContent;
       saveBtn.disabled = true;
-      saveBtn.textContent = 'Menyimpan...';
+      updateBtn.disabled = true;
+      (closeAfterSave ? saveBtn : updateBtn).textContent = closeAfterSave ? 'Menyimpan...' : 'Memperbarui...';
 
       try {
-        const form = new FormData(e.target);
-        const payload = {
-          title: form.get('title'),
-          category: form.get('category') || '',
-          date: form.get('date') || '',
-          read_time: form.get('read_time') || '',
-          excerpt: form.get('excerpt') || '',
-          content: sourceMode ? source.value : editor.innerHTML,
-          image_path: form.get('image_path') || '',
-          parent_id: form.get('parent_id') ? Number(form.get('parent_id')) : null
-        };
+        const form = new FormData(formEl);
+        const payload = buildPayload(form);
         const image = form.get('image');
         if (image && image.size > 0) {
           payload.image_path = await uploadImage(image);
+          formEl.querySelector('[name="image"]').value = '';
+          setImageCurrent(payload.image_path);
         } else if (form.get('remove_image') === 'on') {
           payload.image_path = '';
+          setImageCurrent('');
         }
         const id = form.get('id');
+        if (!id && !closeAfterSave) return;
         const res = await fetch(id ? `/api/posts/${id}` : '/api/posts', {
           method: id ? 'PUT' : 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
         await readJsonResponse(res, 'Simpan artikel');
-        closeForm();
+        if (closeAfterSave) closeForm();
         await load();
+        if (!closeAfterSave) {
+          const parentId = form.get('parent_id');
+          buildParentOptions(Number(id));
+          document.getElementById('parentOptions').value = parentId || '';
+          showFormSuccess('Perubahan disimpan.');
+        }
       } catch (err) {
         console.error('[blog] gagal menyimpan:', err);
         showFormError(err.message || 'Gagal menyimpan artikel. Silakan coba lagi.');
       } finally {
         saveBtn.disabled = false;
-        saveBtn.textContent = originalLabel;
+        updateBtn.disabled = false;
+        saveBtn.textContent = originalSaveLabel;
+        updateBtn.textContent = originalUpdateLabel;
       }
+    }
+
+    function updateItem() {
+      saveItem({ closeAfterSave: false });
+    }
+
+    document.getElementById('itemForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      saveItem({ closeAfterSave: true });
     });
 
     load().catch(err => {

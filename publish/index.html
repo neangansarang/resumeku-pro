@@ -467,15 +467,37 @@
   ],
   "posts": [
     {
+      "id": 45,
+      "parent_id": 40,
+      "img": "src/images/blog-uploads/blog-1797290275609-dd296abd.png",
+      "category": "Development",
+      "title": "Program Agent Lanjutan Automation Notion #2",
+      "excerpt": "Agent di Tahap ini dapat Memberikan Opsi Pilihan 1-3 untuk membuat, melihat, hingga menghapus data ticket pada notion, lalu kemudian user memberikan command dengan ketentuan yang diberikan oleh Agent",
+      "date": "15 Desember 2026",
+      "readTime": "10 Menit",
+      "content": "<p>Halo readers, kali ini saya membuat sebuah agent baru untuk mengotomatisasi kembali notion untuk Work Order (WO) guna memaintain perpindahan status yang lebih terstruktur dan terintegrasi dengan baik melalui n8n</p><p><img src=\"src/images/blog-uploads/blog-1797290311510-9d3b4d90.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"></p><p>Jika kita memberikan command pilihan 1-3, agent akan memberikan instruksi kepada user, dengan opsi pilihan yang sudah di pilih, yang memungkinkan user melakukan aksi tersebut tidak keluar dari koridor proses yang ada didalam program</p><p><img src=\"src/images/blog-uploads/blog-1797290602530-b0507d01.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"></p><h3>A. Membuat Ticket Request</h3><p>Contoh salah satu command misalkan Create, User cukup mengcopy pada bagian area&nbsp; tersebut, lalu di pastekan ke area text message<br><img src=\"src/images/blog-uploads/blog-1797291084773-0117702f.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"></p><p>Setelah itu tekan Enter dan Agent akan buatkan ticketnya langsung tanpa kita masuk dlu ke Notion</p><p><img src=\"src/images/blog-uploads/blog-1797291129853-946dfe02.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"></p><p>Pastikan messagenya berhasil seperti diatas, dan kita akan lihat hasil nya sudah masuk ke dalam notion</p><p><img src=\"src/images/blog-uploads/blog-1797291163160-a22a7640.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"></p><h3>B. Mengupdate Ticket</h3><p>Selanjutnya jika kita ingin mengubah statusnya, saat ini status yang tersedia di notion adalah sebagai berikut, dan pastikan statusnya sama.</p><div><img src=\"src/images/blog-uploads/blog-1797291787208-cf795142.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"></div><p>Berikut prosesnya, cukup copy pastekan jg text pesan request nya</p><p><img src=\"src/images/blog-uploads/blog-1797291906229-d0bb6512.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"></p><p>Tunggu prosesnya, dan pastikan pesannya berhasil juga</p><img src=\"src/images/blog-uploads/blog-1797291999080-5b8e4007.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"><div>Dan kita lihat hasilnya pada notion, ticketnya pun sudah berubah statusnya ke Waiting List</div><div><img src=\"src/images/blog-uploads/blog-1797292026060-b85b224f.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"></div>"
+    },
+    {
+      "id": 44,
+      "parent_id": 40,
+      "img": "src/images/blog-uploads/blog-1797224457342-9711ba09.png",
+      "category": "Development",
+      "title": "Proyek Automation Notion Ticket Request #1",
+      "excerpt": "Workflow n8n \"Riset CRUD Notions\" memungkinkan pengguna mengelola tiket di Notion hanya lewat chat. Pesan yang masuk diproses oleh AI Agent (Google Gemini), dirapikan, lalu diarahkan oleh \"Delegate Rules\" ke salah satu dari tiga cabang:\n1. Create: data tiket (judul, due date, requester, divisi, prioritas) dipetakan, parameternya disusun, lalu dikirim ke API Notion untuk membuat tiket baru.\n2. Update: tiket dicari berdasarkan judul di Notion, body parameter disusun ulang, lalu perubahan dikirim ke tiket yang sudah ada.\n3. Delete: tiket dicari berdasarkan judul, lalu dihapus melalui proses hapus di Notion.\nSetiap cabang ditutup dengan pesan konfirmasi keberhasilan, sehingga pengguna tidak perlu membuka Notion secara manual.",
+      "date": "14 Desember 2026",
+      "readTime": "25 Menit",
+      "content": "<img src=\"src/images/blog-uploads/blog-1797224423738-e9ad0f59.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"><p>Workflow n8n \"Riset CRUD Notions\" memungkinkan pengguna mengelola tiket di Notion hanya lewat chat. Pesan yang masuk diproses oleh AI Agent (Google Gemini), dirapikan, lalu diarahkan oleh \"Delegate Rules\" ke salah satu dari tiga cabang:</p><div><ul dir=\"ltr\"><li><strong>Create:</strong> data tiket (judul, due date, requester, divisi, prioritas) dipetakan, parameternya disusun, lalu dikirim ke API Notion untuk membuat tiket baru.</li>\n<li><strong>Update:</strong> tiket dicari berdasarkan judul di Notion, body parameter disusun ulang, lalu perubahan dikirim ke tiket yang sudah ada.</li>\n<li><strong>Delete:</strong> tiket dicari berdasarkan judul, lalu dihapus melalui proses hapus di Notion.</li></ul><p>Setiap cabang ditutup dengan pesan konfirmasi keberhasilan, sehingga pengguna tidak perlu membuka Notion secara manual.</p><p><img src=\"src/images/blog-uploads/blog-1797224492468-544dc786.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"></p><p>Pada versi ini, agent masih kaku dan belum bisa menampilkan data-data pada WO / daftar list</p></div>"
+    },
+    {
       "id": 40,
       "parent_id": null,
       "img": "src/images/blog-uploads/blog-1797167625136-d2d3ac1c.webp",
       "category": "Research & Development",
-      "title": "Menjalankan n8n pada MacOS",
+      "title": "Memanfaatkan n8n untuk Automation Tools pada MacOS",
       "excerpt": "n8n Merupakan tools Automation praktis yang cukup hipe di tahun 2026 ini, pada tulisan kali ini Saya menyajikan tulisan dari hasil riset & development terkait n8n",
       "date": "13 Desember 2026",
       "readTime": "10 Menit",
-      "content": "<p>Untuk menjalankan <b>n8n</b> pastikan pada laptop atau komputer kita sudah terinstall node js versi paling terbaru</p><div class=\"modal-code\">~$ node -v                                                                                                                            \n<span style=\"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ;\">v24.24.0</span></div><p>Kemudian cek versi yang sudah terinstall pada laptop kita dengan command dibawah ini</p><div class=\"modal-code\"><span style=\"white-space: normal\">~$ </span>nvm list\n       v18.20.8\n       v20.5.1\n<b>       </b>v20.10.0\n       v20.19.0\n       v22.12.0\n       v22.18.0\n       v22.22.3\n<b>-&gt;     v24.24.0</b>\n         system\ndefault -&gt; <span style=\"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; font-weight: bolder;\">24.24.0</span> (-&gt; <span style=\"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; font-weight: bolder;\">24.24.0</span>)</div><p>Lalu gunakan versi nvm 22 dengan command dibawah ini</p><div class=\"modal-code\">~$ nvm use 24                                                                                                                         \nNow using node v24.24.0 (npm v11.21.3)</div><p>Lalu untuk menjalankan n8n cukup dengan command dibawah ini, pastikan ke-3 versi sudah mancakup, disini versi per tanggal 13 Desember 2026</p><div class=\"modal-code\"><span style=\"white-space: normal\">~$ </span>node -v\nv24.24.0</div><div class=\"modal-code\">~$ npm -v\n10.9.8</div><div class=\"modal-code\">nvm current\nv24.24.0</div><div class=\"modal-code\">n8n --version                                                                                                                      \n2.50.9</div><div class=\"modal-code\">~$ npx n8n\nnpm warn Unknown env config \"python\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nNeed to install the following packages:\nn8n@2.50.9\nOk to proceed? (y) y</div><p>Tunggu beberapa saat agar proses menjalankan n8n berjalan</p><p><img src=\"src/images/blog-uploads/blog-1797170250828-ac50a679.png\" alt=\"Gambar artikel\" width=\"700\" height=\"320\"></p><p><img src=\"src/images/blog-uploads/blog-1797170258261-0818481f.png\" alt=\"Gambar artikel\" width=\"700\" height=\"320\"></p><p><img src=\"src/images/blog-uploads/blog-1797170265183-edb97674.png\" alt=\"Gambar artikel\" width=\"700\" height=\"320\"></p><p><img src=\"src/images/blog-uploads/blog-1797170396026-e26b36ad.png\" alt=\"Gambar artikel\" width=\"700\" height=\"320\"></p><p>Jika sudah muncul halaman tersebut artinya kalian sudah dapat bekerja dengan n8n</p>"
+      "content": "<p>Untuk menjalankan <b>n8n</b> pastikan pada laptop atau komputer kita sudah terinstall node js versi paling terbaru</p><div class=\"modal-code\">~$ node -v\n<span style=\"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ;\">v24.24.0</span></div><p>Kemudian cek versi yang sudah terinstall pada laptop kita dengan command dibawah ini</p><div class=\"modal-code\"><span style=\"white-space: normal\">~$ </span>nvm list\n       v18.20.8\n       v20.5.1\n<b>       </b>v20.10.0\n       v20.19.0\n       v22.12.0\n       v22.18.0\n       v22.22.3\n<b>-&gt;     v24.24.0</b>\n         system\ndefault -&gt; <span style=\"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; font-weight: bolder;\">24.24.0</span> (-&gt; <span style=\"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; font-weight: bolder;\">24.24.0</span>)</div><p>Lalu gunakan versi nvm 22 dengan command dibawah ini</p><div class=\"modal-code\">~$ nvm use 24\nNow using node v24.24.0 (npm v11.21.3)</div><p>Lalu untuk menjalankan n8n cukup dengan command dibawah ini, pastikan ke-3 versi sudah mancakup, disini versi per tanggal 13 Desember 2026</p><div class=\"modal-code\"><span style=\"white-space: normal\">~$ </span>node -v\nv24.24.0</div><div class=\"modal-code\">~$ npm -v\n10.9.8</div><div class=\"modal-code\">nvm current\nv24.24.0</div><div class=\"modal-code\">n8n --version\n2.50.9</div><div class=\"modal-code\">~$ npx n8n\nnpm warn Unknown env config \"python\". This will stop working in the next major version of npm. \nSee `npm help npmrc` for supported config options.\nNeed to install the following packages:\nn8n@2.50.9\nOk to proceed? (y) y</div><p>Tunggu beberapa saat agar proses menjalankan n8n berjalan</p><p><img src=\"src/images/blog-uploads/blog-1797170250828-ac50a679.png\" alt=\"Gambar artikel\" width=\"700\" height=\"320\"></p><p><img src=\"src/images/blog-uploads/blog-1797170258261-0818481f.png\" alt=\"Gambar artikel\" width=\"700\" height=\"320\"></p><p><img src=\"src/images/blog-uploads/blog-1797170265183-edb97674.png\" alt=\"Gambar artikel\" width=\"700\" height=\"320\"></p><p><img src=\"src/images/blog-uploads/blog-1797170396026-e26b36ad.png\" alt=\"Gambar artikel\" width=\"700\" height=\"320\"></p><p>Jika sudah muncul halaman tersebut artinya kalian sudah dapat bekerja dengan n8n, See you terusan dari pembahasan n8n ini.</p>"
     },
     {
       "id": 36,
@@ -489,118 +511,7 @@
       "content": "<p>Sesuai dengan slogan pada web resmi Playwright,&nbsp;Playwright <b>memungkinkan otomatisasi web yang andal untuk pengujian, pembuatan skrip, ditambahkan lagi dengan Agentic AI</b> untuk mempermudah proses pembuatan code.</p><p>Selain itu juga&nbsp;Playwright Test adalah kerangka kerja pengujian <b>end-to-end</b> untuk aplikasi web modern. Kerangka kerja ini mencakup <b>test runner</b>, <b>asertasi</b>, <b>isolasi</b>, <b>paralelisasi</b>, serta perangkat pendukung yang lengkap.</p>"
     }
   ],
-  "achievements": [
-    {
-      "id": 82,
-      "img": "",
-      "icon": "fas fa-trophy",
-      "category": "Achievement",
-      "title": "Juara 1 Hackathon Nasional 2024",
-      "excerpt": "Tim kami memenangkan kompetisi hackathon nasional dengan membangun platform smart logistics dalam 24 jam. Juri menyoroti arsitektur sistem yang skalabel dan presentasi yang matang.",
-      "date": "18 Agustus 2024",
-      "readTime": "5 menit",
-      "content": "<p>Hackathon nasional 2024 diikuti oleh <strong>148 tim</strong> dari berbagai universitas dan perusahaan teknologi di Indonesia. Tim kami terdiri dari 4 orang dengan peran berbeda: frontend, backend, data, dan UI/UX.</p><h3>Tantangan Utama</h3><ul><li><strong>Waktu 24 jam</strong> – dari ide mentah sampai demo berjalan</li><li><strong>Data realtime</strong> – memproses ribuan titik per menit</li><li><strong>Demo di depan juri</strong> – harus jelas dalam 5 menit</li></ul><h3>Solusi Kami</h3><div class=\"modal-code\">stack: React + Laravel + Redis\ndeploy: Docker Compose + VPS\n realtime: WebSocket + Queue</div><h3>Hasil</h3><p>Menjuarai 1 dari 148 tim, dengan penilaian tertinggi pada kategori <strong>Technical Implementation</strong> dan <strong>Potential Impact</strong>.</p>"
-    },
-    {
-      "id": 83,
-      "img": "",
-      "icon": "fas fa-microphone-lines",
-      "category": "Achievement",
-      "title": "Speaker Jakarta.js Meetup #42",
-      "excerpt": "Berbagi pengalaman membangun design system yang konsisten di proyek React berskala besar, dihadiri 120+ developer dari berbagai perusahaan teknologi.",
-      "date": "12 Maret 2025",
-      "readTime": "4 menit",
-      "content": "<p>Jakarta.js Meetup adalah salah satu komunitas JavaScript terbesar di Indonesia. Di edisi ke-42, saya mendapat kepercayaan untuk menjadi speaker utama.</p><h3>Topik yang Dibahas</h3><ul><li><strong>Token Desain</strong> – menjaga konsistensi warna, spacing, dan tipografi</li><li><strong>Component API</strong> – menulis komponen yang mudah dipakai tim lain</li><li><strong>Migrasi bertahap</strong> – memindahkan aplikasi lama tanpa rewrite total</li></ul><h3>Dampak</h3><p>Materi dibagikan ke komunitas dan menjadi rujukan beberapa tim engineering untuk memulai inisiatif design system mereka.</p>"
-    },
-    {
-      "id": 84,
-      "img": "",
-      "icon": "fas fa-cloud",
-      "category": "Achievement",
-      "title": "Sertifikasi AWS Cloud Practitioner",
-      "excerpt": "Lulus sertifikasi AWS Certified Cloud Practitioner dengan skor 892/1000. Memperkuat fondasi dalam merancang arsitektur cloud yang aman dan hemat biaya.",
-      "date": "7 Januari 2025",
-      "readTime": "3 menit",
-      "content": "<p>Sertifikasi ini menutup kebutuhan dasar pemahaman cloud untuk peran system analyst dan full stack developer di tim saya.</p><h3>Area yang Dikuasai</h3><ul><li><strong>Core Services</strong> – EC2, S3, RDS, Lambda</li><li><strong>Security</strong> – IAM, security group, enkripsi</li><li><strong>Well-Architected</strong> – reliabilitas, efisiensi biaya, performa</li></ul><h3>Penerapan di Kerja</h3><p>Langsung dipakai saat mengevaluasi biaya infrastruktur proyek, dan menghasilkan rekomendasi penghematan <strong>±30%</strong> lewat penggunaan auto-scaling dan reserved instances.</p>"
-    },
-    {
-      "id": 85,
-      "img": "",
-      "icon": "fas fa-code-branch",
-      "category": "Achievement",
-      "title": "Top Contributor Laravel Indonesia",
-      "excerpt": "Masuk dalam 10 kontributor teraktif di komunitas Laravel Indonesia selama 2025, membantu menjawab ratusan pertanyaan dan menyusun dokumentasi onboarding.",
-      "date": "30 Desember 2025",
-      "readTime": "4 menit",
-      "content": "<p>Kontribusi dilakukan secara konsisten sepanjang 2025 melalui forum resmi dan grup komunitas.</p><h3>Bentuk Kontribusi</h3><ul><li><strong>Menjawab pertanyaan</strong> – 380+ thread terjawab</li><li><strong>Dokumentasi</strong> – menyusun panduan onboarding contributor baru</li><li><strong>Review materi</strong> – memeriksa materi workshop komunitas</li></ul><h3>Kenapa Penting</h3><p>Komunitas yang sehat menurunkan biaya belajar developer baru. Kontribusi kecil yang konsisten berdampak lebih besar daripada sekali besar.</p>"
-    },
-    {
-      "id": 86,
-      "img": "",
-      "icon": "fas fa-star",
-      "category": "Achievement",
-      "title": "Employee of the Quarter",
-      "excerpt": "Diakui sebagai karyawan terbaik kuartal berkat kepemimpinan migrasi platform utama yang selesai lebih cepat dari jadwal tanpa downtime.",
-      "date": "15 Oktober 2025",
-      "readTime": "3 menit",
-      "content": "<p>Penghargaan ini diberikan setelah evaluasi kinerja triwulanan oleh manajemen dan rekan lintas tim.</p><h3>Kontribusi Utama</h3><ul><li><strong>Migrasi platform</strong> – selesai 2 minggu lebih awal</li><li><strong>Zero downtime</strong> – tidak ada gangguan saat cutover</li><li><strong>Dokumentasi proses</strong> – membuat playbook untuk tim berikutnya</li></ul><h3>Resepnya</h3><p>Perencanaan yang detail, komunikasi risiko lebih awal, dan rollback plan yang selalu disiapkan sebelum eksekusi.</p>"
-    },
-    {
-      "id": 87,
-      "img": "",
-      "icon": "fas fa-git-alt",
-      "category": "Contribution",
-      "title": "Kontribusi ke Laravel Framework",
-      "excerpt": "Mengirim beberapa perbaikan dokumentasi dan peningkatan pesan error ke repository Laravel, memudahkan developer pemula memahami masalahnya.",
-      "date": "20 Februari 2025",
-      "readTime": "5 menit",
-      "content": "<p>Masuk ke repository besar seperti Laravel terasa menakutkan di awal. Ternyata jalur kontribusi dokumentasi adalah pintu masuk yang paling ramah.</p><h3>Alur Kerja</h3><ul><li><strong>Fork & branch</strong> – satu topik per pull request</li><li><strong>Reproduksi</strong> – buktikan masalah sebelum memperbaiki</li><li><strong>Review</strong> – siap menerima koreksi dari maintainer</li></ul><h3>Hasil</h3><div class=\"modal-code\">docs: 6 pull request merged\nimprovement: 2 pesan error diperjelas\nreview: 3 PR orang lain saya bantu</div>"
-    },
-    {
-      "id": 88,
-      "img": "",
-      "icon": "fas fa-react",
-      "category": "Contribution",
-      "title": "Open Source: React Scroll Toolkit",
-      "excerpt": "Membuat dan memelihara library kecil untuk animasi scroll berbasis IntersectionObserver, kini digunakan 400+ proyek di npm.",
-      "date": "9 Juli 2025",
-      "readTime": "6 menit",
-      "content": "<p>Library ini lahir dari kebutuhan pribadi: terlalu banyak proyek yang memakai library besar hanya untuk satu efek scroll.</p><h3>Fitur</h3><ul><li><strong>Ringan</strong> – kurang dari 2KB, tanpa dependensi</li><li><strong>Hook-based</strong> – <code>useScrollReveal()</code> langsung siap pakai</li><li><strong>Aksesibel</strong> – hormati prefers-reduced-motion</li></ul><h3>Perawatan</h3><p>Dirilis rutin, issue dijawab maksimal 48 jam, dan setiap perubahan besar didiskusikan publik lewat discussion sebelum dieksekusi.</p>"
-    },
-    {
-      "id": 89,
-      "img": "",
-      "icon": "fas fa-people-group",
-      "category": "Contribution",
-      "title": "Mentoring 20+ Junior Developer",
-      "excerpt": "Secara rutin membimbing junior developer lewat program mentoring internal dan komunitas: dari dasar JavaScript sampai persiapan interview.",
-      "date": "Berjalan sejak 2023",
-      "readTime": "5 menit",
-      "content": "<p>Mentoring dimulai dari kebutuhan tim sendiri, lalu berkembang menjadi program terbuka untuk komunitas.</p><h3>Format</h3><ul><li><strong>1-on-1</strong> – sesi mingguan selama 8 minggu</li><li><strong>Code review</strong> – review PR latihan dengan catatan terstruktur</li><li><strong>Mock interview</strong> – simulasi teknis sebelum interview asli</li></ul><h3>Hasil</h3><p>Dari 20+ mentee, sebagian besar kini menempati posisi mid-level, dan beberapa menjadi mentor di program berikutnya.</p>"
-    },
-    {
-      "id": 90,
-      "img": "",
-      "icon": "fas fa-pen-nib",
-      "category": "Contribution",
-      "title": "30+ Artikel Teknis Terpublikasi",
-      "excerpt": "Menulis panduan praktis seputar React, Laravel, dan arsitektur sistem di blog pribadi serta media teknologi lokal sepanjang 2024–2025.",
-      "date": "Berjalan sejak 2024",
-      "readTime": "4 menit",
-      "content": "<p>Menulis dipakai sebagai cara belajar: kalau tidak bisa dijelaskan dengan sederhana, berarti belum benar-benar paham.</p><h3>Topik Favorit</h3><ul><li><strong>Performa</strong> – profiling dan optimasi React</li><li><strong>Basis data</strong> – indexing dan query yang sehat</li><li><strong>DevOps</strong> – pipeline CI/CD untuk tim kecil</li></ul><h3>Prinsip</h3><p>Artikel harus bisa langsung dipraktikkan pembaca. Setiap tulisan minimal satu contoh kode yang berjalan.</p>"
-    },
-    {
-      "id": 91,
-      "img": "",
-      "icon": "fas fa-hand-holding-heart",
-      "category": "Contribution",
-      "title": "Relawan Teknologi untuk UKM",
-      "excerpt": "Membangun sistem pemesanan dan kasir digital gratis untuk puluhan UMKM binaan yayasan sosial, lengkap dengan pelatihan pemakaiannya.",
-      "date": "Berjalan sejak 2023",
-      "readTime": "6 menit",
-      "content": "<p>Banyak UMKM masih mencatat transaksi di buku fisik. Sistem yang tepat bisa menghemat waktu dan mengurangi selisih hitung.</p><h3>Yang Dikerjakan</h3><ul><li><strong>Aplikasi kasir offline-first</strong> – tetap jalan saat sinyal mati</li><li><strong>Pelatihan</strong> – 3 sesi untuk pemilik dan pegawai</li><li><strong>Dukungan</strong> – pendampingan 3 bulan pertama</li></ul><h3>Dampak</h3><p>Rekapan harian yang dulu butuh 1 jam kini selesai dalam 5 menit, dan laporan bulanan otomatis tersedia.</p>"
-    }
-  ]
+  "achievements": []
 }
 </script>
 <script src="js/script.js"></script>
