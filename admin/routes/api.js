@@ -451,6 +451,46 @@ router.post('/awards/upload-attachment', (req, res) => {
 });
 
 // ─── Blog Posts ───
+
+// Validasi relasi induk: tolak diri sendiri, induk yang tidak ada, dan siklus.
+function resolveParentId(db, rawParentId, selfId) {
+  if (rawParentId === undefined) return undefined;
+  if (rawParentId === null || rawParentId === '') return null;
+
+  const parentId = Number(rawParentId);
+  if (!Number.isInteger(parentId) || parentId <= 0) {
+    const err = new Error('Tulisan induk tidak valid.');
+    err.status = 400;
+    throw err;
+  }
+  if (selfId && parentId === Number(selfId)) {
+    const err = new Error('Tulisan tidak bisa menjadi induk dirinya sendiri.');
+    err.status = 400;
+    throw err;
+  }
+
+  const getPost = db.prepare('SELECT id, parent_id FROM blog_posts WHERE id = ?');
+  let cursor = getPost.get(parentId);
+  if (!cursor) {
+    const err = new Error('Tulisan induk tidak ditemukan.');
+    err.status = 400;
+    throw err;
+  }
+
+  const seen = new Set();
+  while (cursor) {
+    if (selfId && Number(cursor.id) === Number(selfId)) {
+      const err = new Error('Relasi induk membentuk siklus.');
+      err.status = 400;
+      throw err;
+    }
+    if (seen.has(cursor.id)) break;
+    seen.add(cursor.id);
+    cursor = cursor.parent_id ? getPost.get(cursor.parent_id) : null;
+  }
+  return parentId;
+}
+
 router.get('/posts', (req, res) => {
   res.json(getDb().prepare('SELECT * FROM blog_posts ORDER BY sort_order').all());
 });
@@ -458,28 +498,62 @@ router.get('/posts', (req, res) => {
 router.post('/posts', (req, res) => {
   const { title, category, excerpt, date, read_time, image_path, content } = req.body;
   const db = getDb();
-  const minOrder = db.prepare('SELECT COALESCE(MIN(sort_order), 0) - 1 AS next FROM blog_posts').get().next;
-  db.prepare('INSERT INTO blog_posts (title, category, excerpt, date, read_time, image_path, content, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
-    .run(title, category || '', excerpt || '', date || '', read_time || '', image_path || '', content || '', minOrder);
-  syncJson();
-  res.json({ success: true });
+  try {
+    const parentId = resolveParentId(db, req.body.parent_id, null) ?? null;
+    const minOrder = db.prepare('SELECT COALESCE(MIN(sort_order), 0) - 1 AS next FROM blog_posts').get().next;
+    db.prepare('INSERT INTO blog_posts (title, category, excerpt, date, read_time, image_path, content, sort_order, parent_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .run(title, category || '', excerpt || '', date || '', read_time || '', image_path || '', content || '', minOrder, parentId);
+    syncJson();
+    res.json({ success: true });
+  } catch (err) {
+    res.status(err.status || 500).json({ success: false, error: err.message });
+  }
 });
 
 router.put('/posts/:id', (req, res) => {
   const { title, category, excerpt, date, read_time, image_path, content } = req.body;
   const db = getDb();
-  const current = db.prepare('SELECT image_path FROM blog_posts WHERE id = ?').get(req.params.id);
-  const nextPath = image_path || '';
-  db.prepare('UPDATE blog_posts SET title = ?, category = ?, excerpt = ?, date = ?, read_time = ?, image_path = ?, content = ? WHERE id = ?')
-    .run(title, category || '', excerpt || '', date || '', read_time || '', nextPath, content || '', req.params.id);
-  if (current && current.image_path && current.image_path !== nextPath) removeBlogImageFile(current.image_path);
+  try {
+    const current = db.prepare('SELECT image_path, parent_id FROM blog_posts WHERE id = ?').get(req.params.id);
+    if (!current) return res.status(404).json({ success: false, error: 'Artikel tidak ditemukan.' });
+    const resolvedParent = resolveParentId(db, req.body.parent_id, req.params.id);
+    const nextParent = resolvedParent === undefined ? current.parent_id : resolvedParent;
+    const nextPath = image_path || '';
+    db.prepare('UPDATE blog_posts SET title = ?, category = ?, excerpt = ?, date = ?, read_time = ?, image_path = ?, content = ?, parent_id = ? WHERE id = ?')
+      .run(title, category || '', excerpt || '', date || '', read_time || '', nextPath, content || '', nextParent, req.params.id);
+    if (current.image_path && current.image_path !== nextPath) removeBlogImageFile(current.image_path);
+    syncJson();
+    res.json({ success: true });
+  } catch (err) {
+    res.status(err.status || 500).json({ success: false, error: err.message });
+  }
+});
+
+// Harus didaftarkan SEBELUM '/posts/:id' agar tidak tertangkap sebagai id = "bulk"
+router.delete('/posts/bulk', (req, res) => {
+  const { ids } = req.body || {};
+  if (!Array.isArray(ids) || ids.length === 0) {
+    return res.status(400).json({ success: false, error: 'IDS kosong' });
+  }
+  const db = getDb();
+  const tx = db.transaction(() => {
+    ids.forEach((id) => {
+      const current = db.prepare('SELECT image_path FROM blog_posts WHERE id = ?').get(id);
+      // Lepaskan sub-tulisan agar tidak ikut terhapus dan tidak menjadi yatim.
+      db.prepare('UPDATE blog_posts SET parent_id = NULL WHERE parent_id = ?').run(id);
+      db.prepare('DELETE FROM blog_posts WHERE id = ?').run(id);
+      if (current) removeBlogImageFile(current.image_path);
+    });
+  });
+  tx();
   syncJson();
-  res.json({ success: true });
+  res.json({ success: true, deleted: ids.length });
 });
 
 router.delete('/posts/:id', (req, res) => {
   const db = getDb();
   const current = db.prepare('SELECT image_path FROM blog_posts WHERE id = ?').get(req.params.id);
+  db.prepare('UPDATE blog_posts SET parent_id = NULL WHERE parent_id = ?').run(req.params.id);
   db.prepare('DELETE FROM blog_posts WHERE id = ?').run(req.params.id);
   if (current) removeBlogImageFile(current.image_path);
   syncJson();
@@ -570,6 +644,25 @@ router.put('/achievements/:id', (req, res) => {
   if (current && current.image_path && current.image_path !== nextPath) removeAchieveImageFile(current.image_path);
   syncJson();
   res.json({ success: true });
+});
+
+// Harus didaftarkan SEBELUM '/achievements/:id' agar tidak tertangkap sebagai id = "bulk"
+router.delete('/achievements/bulk', (req, res) => {
+  const { ids } = req.body || {};
+  if (!Array.isArray(ids) || ids.length === 0) {
+    return res.status(400).json({ success: false, error: 'IDS kosong' });
+  }
+  const db = getDb();
+  const tx = db.transaction(() => {
+    ids.forEach((id) => {
+      const current = db.prepare('SELECT image_path FROM achievements WHERE id = ?').get(id);
+      db.prepare('DELETE FROM achievements WHERE id = ?').run(id);
+      if (current) removeAchieveImageFile(current.image_path);
+    });
+  });
+  tx();
+  syncJson();
+  res.json({ success: true, deleted: ids.length });
 });
 
 router.delete('/achievements/:id', (req, res) => {

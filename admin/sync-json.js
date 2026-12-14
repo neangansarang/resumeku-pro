@@ -1,6 +1,7 @@
 const path = require('path');
 const fs = require('fs');
 const { getDb } = require('./db');
+const { build } = require('../build');
 
 const JSON_PATH = path.join(__dirname, '..', 'data', 'data.json');
 
@@ -24,7 +25,9 @@ function syncJson() {
   }));
   const awards = db.prepare('SELECT name, issuer, year, year_start, year_end, attachment_path FROM awards ORDER BY sort_order').all();
   const personalData = db.prepare('SELECT label, value, icon, type FROM personal_data ORDER BY sort_order').all();
-  const posts = db.prepare('SELECT title, category, excerpt, date, read_time, image_path, content FROM blog_posts ORDER BY sort_order').all().map(p => ({
+  const posts = db.prepare('SELECT id, parent_id, title, category, excerpt, date, read_time, image_path, content FROM blog_posts ORDER BY sort_order').all().map(p => ({
+    id: p.id,
+    parent_id: p.parent_id || null,
     img: p.image_path,
     category: p.category,
     title: p.title,
@@ -33,7 +36,8 @@ function syncJson() {
     readTime: p.read_time,
     content: p.content
   }));
-  const achievements = db.prepare('SELECT title, category, icon, image_path, excerpt, date, read_time, content FROM achievements ORDER BY sort_order').all().map(a => ({
+  const achievements = db.prepare('SELECT id, title, category, icon, image_path, excerpt, date, read_time, content FROM achievements ORDER BY sort_order').all().map(a => ({
+    id: a.id,
     img: a.image_path,
     icon: a.icon,
     category: a.category,
@@ -100,6 +104,12 @@ function syncJson() {
 
   fs.writeFileSync(JSON_PATH, JSON.stringify(data, null, 2), 'utf-8');
   console.log(`[sync] data.json generated at ${JSON_PATH}`);
+
+  // Inline data.json ke index.html supaya halaman resume langsung ikut
+  // terupdate. publish/index.html sengaja tidak ditulis di sini agar
+  // live-server tidak me-reload berkali-kali; publish diperbarui lewat
+  // `npm run build`.
+  build({ copyAssets: false, writePublish: false, log: false });
 
   return data;
 }

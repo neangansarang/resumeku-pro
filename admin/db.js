@@ -139,7 +139,8 @@ function initTables() {
       read_time TEXT NOT NULL DEFAULT '',
       image_path TEXT NOT NULL DEFAULT '',
       content TEXT NOT NULL DEFAULT '',
-      sort_order INTEGER NOT NULL DEFAULT 0
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      parent_id INTEGER DEFAULT NULL REFERENCES blog_posts(id) ON DELETE SET NULL
     );
 
     CREATE TABLE IF NOT EXISTS achievements (
@@ -210,6 +211,12 @@ function initTables() {
     blogSeed.forEach((p, i) => {
       insPost.run(p.title, p.category, p.excerpt, p.date, p.read_time, p.image_path, p.content, i + 1);
     });
+  }
+
+  // Migrasi: relasi sub-tulisan (parent) pada blog
+  const blogCols = db.prepare('PRAGMA table_info(blog_posts)').all().map(c => c.name);
+  if (!blogCols.includes('parent_id')) {
+    db.exec('ALTER TABLE blog_posts ADD COLUMN parent_id INTEGER REFERENCES blog_posts(id) ON DELETE SET NULL');
   }
 
   // Migrasi: tambahkan kolom image_path untuk thumbnail achieve

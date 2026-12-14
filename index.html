@@ -16,9 +16,9 @@
     <span>RESUMEKU</span>
   </div>
   <div class="nav-links">
-    <button class="nav-link active" onclick="switchPage('cv', event)">CURRICULUM VITAE</button>
-    <button class="nav-link" onclick="switchPage('blog', event)">BLOG & TULISAN</button>
-    <button class="nav-link" onclick="switchPage('achieve', event)">ACHIEVE & CONTRIBUTE</button>
+    <button class="nav-link active" data-page="cv" onclick="switchPage('cv', event)">CURRICULUM VITAE</button>
+    <button class="nav-link" data-page="blog" onclick="switchPage('blog', event)">JOURNALING</button>
+    <button class="nav-link" data-page="achieve" onclick="switchPage('achieve', event)">ACHIEVEMENTS</button>
   </div>
 </nav>
 
@@ -53,6 +53,7 @@
             <div class="post-detail-header">
               <button class="post-detail-close" onclick="closePost()"><i class="fas fa-times"></i></button>
               <div class="post-detail-category" id="post-detail-category"></div>
+              <div class="post-detail-breadcrumb hidden" id="post-detail-breadcrumb"></div>
               <div class="post-detail-title" id="post-detail-title"></div>
               <div class="post-detail-meta" id="post-detail-meta"></div>
             </div>
@@ -464,7 +465,52 @@
       "type": "text"
     }
   ],
-  "posts": [],
+  "posts": [
+    {
+      "id": 45,
+      "parent_id": 40,
+      "img": "src/images/blog-uploads/blog-1797290275609-dd296abd.png",
+      "category": "Development",
+      "title": "Program Agent Lanjutan Automation Notion #2",
+      "excerpt": "Agent di Tahap ini dapat Memberikan Opsi Pilihan 1-3 untuk membuat, melihat, hingga menghapus data ticket pada notion, lalu kemudian user memberikan command dengan ketentuan yang diberikan oleh Agent",
+      "date": "15 Desember 2026",
+      "readTime": "10 Menit",
+      "content": "<p>Halo readers, kali ini saya membuat sebuah agent baru untuk mengotomatisasi kembali notion untuk Work Order (WO) guna memaintain perpindahan status yang lebih terstruktur dan terintegrasi dengan baik melalui n8n</p><p><img src=\"src/images/blog-uploads/blog-1797290311510-9d3b4d90.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"></p><p>Jika kita memberikan command pilihan 1-3, agent akan memberikan instruksi kepada user, dengan opsi pilihan yang sudah di pilih, yang memungkinkan user melakukan aksi tersebut tidak keluar dari koridor proses yang ada didalam program</p><p><img src=\"src/images/blog-uploads/blog-1797290602530-b0507d01.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"></p><h3>A. Membuat Ticket Request</h3><p>Contoh salah satu command misalkan Create, User cukup mengcopy pada bagian area&nbsp; tersebut, lalu di pastekan ke area text message<br><img src=\"src/images/blog-uploads/blog-1797291084773-0117702f.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"></p><p>Setelah itu tekan Enter dan Agent akan buatkan ticketnya langsung tanpa kita masuk dlu ke Notion</p><p><img src=\"src/images/blog-uploads/blog-1797291129853-946dfe02.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"></p><p>Pastikan messagenya berhasil seperti diatas, dan kita akan lihat hasil nya sudah masuk ke dalam notion</p><p><img src=\"src/images/blog-uploads/blog-1797291163160-a22a7640.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"></p><h3>B. Mengupdate Ticket</h3><p>Selanjutnya jika kita ingin mengubah statusnya, saat ini status yang tersedia di notion adalah sebagai berikut, dan pastikan statusnya sama.</p><div><img src=\"src/images/blog-uploads/blog-1797291787208-cf795142.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"></div><p>Berikut prosesnya, cukup copy pastekan jg text pesan request nya</p><p><img src=\"src/images/blog-uploads/blog-1797291906229-d0bb6512.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"></p><p>Tunggu prosesnya, dan pastikan pesannya berhasil juga</p><img src=\"src/images/blog-uploads/blog-1797291999080-5b8e4007.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"><div>Dan kita lihat hasilnya pada notion, ticketnya pun sudah berubah statusnya ke Waiting List</div><div><img src=\"src/images/blog-uploads/blog-1797292026060-b85b224f.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"></div>"
+    },
+    {
+      "id": 44,
+      "parent_id": 40,
+      "img": "src/images/blog-uploads/blog-1797224457342-9711ba09.png",
+      "category": "Development",
+      "title": "Proyek Automation Notion Ticket Request #1",
+      "excerpt": "Workflow n8n \"Riset CRUD Notions\" memungkinkan pengguna mengelola tiket di Notion hanya lewat chat. Pesan yang masuk diproses oleh AI Agent (Google Gemini), dirapikan, lalu diarahkan oleh \"Delegate Rules\" ke salah satu dari tiga cabang:\n1. Create: data tiket (judul, due date, requester, divisi, prioritas) dipetakan, parameternya disusun, lalu dikirim ke API Notion untuk membuat tiket baru.\n2. Update: tiket dicari berdasarkan judul di Notion, body parameter disusun ulang, lalu perubahan dikirim ke tiket yang sudah ada.\n3. Delete: tiket dicari berdasarkan judul, lalu dihapus melalui proses hapus di Notion.\nSetiap cabang ditutup dengan pesan konfirmasi keberhasilan, sehingga pengguna tidak perlu membuka Notion secara manual.",
+      "date": "14 Desember 2026",
+      "readTime": "25 Menit",
+      "content": "<img src=\"src/images/blog-uploads/blog-1797224423738-e9ad0f59.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"><p>Workflow n8n \"Riset CRUD Notions\" memungkinkan pengguna mengelola tiket di Notion hanya lewat chat. Pesan yang masuk diproses oleh AI Agent (Google Gemini), dirapikan, lalu diarahkan oleh \"Delegate Rules\" ke salah satu dari tiga cabang:</p><div><ul dir=\"ltr\"><li><strong>Create:</strong> data tiket (judul, due date, requester, divisi, prioritas) dipetakan, parameternya disusun, lalu dikirim ke API Notion untuk membuat tiket baru.</li>\n<li><strong>Update:</strong> tiket dicari berdasarkan judul di Notion, body parameter disusun ulang, lalu perubahan dikirim ke tiket yang sudah ada.</li>\n<li><strong>Delete:</strong> tiket dicari berdasarkan judul, lalu dihapus melalui proses hapus di Notion.</li></ul><p>Setiap cabang ditutup dengan pesan konfirmasi keberhasilan, sehingga pengguna tidak perlu membuka Notion secara manual.</p><p><img src=\"src/images/blog-uploads/blog-1797224492468-544dc786.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"></p><p>Pada versi ini, agent masih kaku dan belum bisa menampilkan data-data pada WO / daftar list</p></div>"
+    },
+    {
+      "id": 40,
+      "parent_id": null,
+      "img": "src/images/blog-uploads/blog-1797167625136-d2d3ac1c.webp",
+      "category": "Research & Development",
+      "title": "Memanfaatkan n8n untuk Automation Tools pada MacOS",
+      "excerpt": "n8n Merupakan tools Automation praktis yang cukup hipe di tahun 2026 ini, pada tulisan kali ini Saya menyajikan tulisan dari hasil riset & development terkait n8n",
+      "date": "13 Desember 2026",
+      "readTime": "10 Menit",
+      "content": "<p>Untuk menjalankan <b>n8n</b> pastikan pada laptop atau komputer kita sudah terinstall node js versi paling terbaru</p><div class=\"modal-code\">~$ node -v\n<span style=\"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ;\">v24.24.0</span></div><p>Kemudian cek versi yang sudah terinstall pada laptop kita dengan command dibawah ini</p><div class=\"modal-code\"><span style=\"white-space: normal\">~$ </span>nvm list\n       v18.20.8\n       v20.5.1\n<b>       </b>v20.10.0\n       v20.19.0\n       v22.12.0\n       v22.18.0\n       v22.22.3\n<b>-&gt;     v24.24.0</b>\n         system\ndefault -&gt; <span style=\"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; font-weight: bolder;\">24.24.0</span> (-&gt; <span style=\"--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; font-weight: bolder;\">24.24.0</span>)</div><p>Lalu gunakan versi nvm 22 dengan command dibawah ini</p><div class=\"modal-code\">~$ nvm use 24\nNow using node v24.24.0 (npm v11.21.3)</div><p>Lalu untuk menjalankan n8n cukup dengan command dibawah ini, pastikan ke-3 versi sudah mancakup, disini versi per tanggal 13 Desember 2026</p><div class=\"modal-code\"><span style=\"white-space: normal\">~$ </span>node -v\nv24.24.0</div><div class=\"modal-code\">~$ npm -v\n10.9.8</div><div class=\"modal-code\">nvm current\nv24.24.0</div><div class=\"modal-code\">n8n --version\n2.50.9</div><div class=\"modal-code\">~$ npx n8n\nnpm warn Unknown env config \"python\". This will stop working in the next major version of npm. \nSee `npm help npmrc` for supported config options.\nNeed to install the following packages:\nn8n@2.50.9\nOk to proceed? (y) y</div><p>Tunggu beberapa saat agar proses menjalankan n8n berjalan</p><p><img src=\"src/images/blog-uploads/blog-1797170250828-ac50a679.png\" alt=\"Gambar artikel\" width=\"700\" height=\"320\"></p><p><img src=\"src/images/blog-uploads/blog-1797170258261-0818481f.png\" alt=\"Gambar artikel\" width=\"700\" height=\"320\"></p><p><img src=\"src/images/blog-uploads/blog-1797170265183-edb97674.png\" alt=\"Gambar artikel\" width=\"700\" height=\"320\"></p><p><img src=\"src/images/blog-uploads/blog-1797170396026-e26b36ad.png\" alt=\"Gambar artikel\" width=\"700\" height=\"320\"></p><p>Jika sudah muncul halaman tersebut artinya kalian sudah dapat bekerja dengan n8n, See you terusan dari pembahasan n8n ini.</p>"
+    },
+    {
+      "id": 36,
+      "parent_id": null,
+      "img": "src/images/blog-uploads/blog-1797102047946-2b67d81e.png",
+      "category": "Research & Development",
+      "title": "Installasi Playwright pada MacOS",
+      "excerpt": "Tulisan ini saya buat, dalam rangka dalam pengoptimalisasian pekerjaan, karena saat ini serba otomatis, dalam hal UAT/QA pada sebuah software pun perlu di optimasi, ",
+      "date": "13 Desember 2026",
+      "readTime": "35 Menit",
+      "content": "<p>Sesuai dengan slogan pada web resmi Playwright,&nbsp;Playwright <b>memungkinkan otomatisasi web yang andal untuk pengujian, pembuatan skrip, ditambahkan lagi dengan Agentic AI</b> untuk mempermudah proses pembuatan code.</p><p>Selain itu juga&nbsp;Playwright Test adalah kerangka kerja pengujian <b>end-to-end</b> untuk aplikasi web modern. Kerangka kerja ini mencakup <b>test runner</b>, <b>asertasi</b>, <b>isolasi</b>, <b>paralelisasi</b>, serta perangkat pendukung yang lengkap.</p>"
+    }
+  ],
   "achievements": []
 }
 </script>

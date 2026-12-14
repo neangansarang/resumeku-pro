@@ -43,6 +43,7 @@ body.bg-stone-100 > div.flex > aside.w-56 {
   color: #b0a99f;
   box-shadow: 8px 0 32px rgba(26, 24, 21, .14);
   z-index: 10;
+  transition: width .28s ease, padding .28s ease;
 }
 
 body.bg-stone-100 aside.w-56 h2 {
@@ -58,15 +59,7 @@ body.bg-stone-100 aside.w-56 h2 {
   text-transform: uppercase;
 }
 
-body.bg-stone-100 aside.w-56 h2::before {
-  content: '';
-  width: 10px;
-  height: 10px;
-  flex: 0 0 auto;
-  border-radius: 3px;
-  background: var(--admin-sage);
-  box-shadow: 0 0 0 4px rgba(122, 140, 126, .18);
-}
+
 
 body.bg-stone-100 aside.w-56 nav a {
   position: relative;
@@ -184,6 +177,124 @@ body.bg-stone-100 aside.w-56 > div.border-t > a:hover {
   background: rgba(255, 255, 255, .07);
   color: #ffffff;
   text-decoration: none;
+}
+
+.admin-logout-desktop { display: block; }
+
+/* ------------------------------------------------- sidebar collapsed */
+body.bg-stone-100 > div.flex > aside.w-56[data-collapsed="true"] {
+  width: 72px;
+  padding: 26px 10px 20px;
+}
+
+body.bg-stone-100 aside.w-56[data-collapsed="true"] nav a,
+body.bg-stone-100 aside.w-56[data-collapsed="true"] > div.border-t > a {
+  justify-content: center;
+  padding: 10px 10px;
+  gap: 6px;
+  font-size: 0;
+}
+
+body.bg-stone-100 aside.w-56[data-collapsed="true"] nav a::before,
+body.bg-stone-100 aside.w-56[data-collapsed="true"] > div.border-t > a::before {
+  width: 18px;
+  height: 18px;
+}
+
+body.bg-stone-100 aside.w-56[data-collapsed="true"] nav a:hover,
+body.bg-stone-100 aside.w-56[data-collapsed="true"] > div.border-t > a:hover {
+  transform: none;
+}
+
+body.bg-stone-100 aside.w-56[data-collapsed="true"] #adminMark,
+body.bg-stone-100 aside.w-56[data-collapsed="true"] #adminBrandText {
+  display: none;
+}
+
+body.bg-stone-100 aside.w-56[data-collapsed="true"] #adminBrand {
+  margin-left: 0 !important;
+  justify-content: center;
+}
+
+body.bg-stone-100 aside.w-56[data-collapsed="true"] #sidebarToggle {
+  display: inline-flex;
+  margin: 0 auto;
+  margin-left: -2px;
+}
+
+body.bg-stone-100 aside.w-56[data-collapsed="true"] #sidebarToggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+body.bg-stone-100 aside.w-56:not([data-collapsed="true"]) #sidebarToggle {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  body.bg-stone-100 > div.flex { flex-direction: column; }
+
+  body.bg-stone-100 > div.flex > aside.w-56 {
+    position: static;
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    padding: 16px;
+    box-shadow: 0 4px 16px rgba(26, 24, 21, .12);
+  }
+
+  body.bg-stone-100 aside.w-56 h2 { margin-bottom: 12px; }
+
+  body.bg-stone-100 aside.w-56 nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+
+  body.bg-stone-100 aside.w-56 nav a {
+    flex: 0 0 auto;
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  body.bg-stone-100 aside.w-56 nav a::before,
+  body.bg-stone-100 aside.w-56 > div.border-t > a::before { width: 15px; height: 15px; }
+  body.bg-stone-100 aside.w-56 nav a:hover { transform: none; }
+
+  body.bg-stone-100 main.flex-1 { padding: 24px 16px 40px; }
+  body.bg-stone-100 main h1 { font-size: 22px; }
+  body.flex.bg-stone-100 > div.max-w-sm { padding: 28px 22px; }
+
+  /* Logout hanya tampil di mode desktop (>=768px).
+     Selector dibuat se-spesifik aturan base `aside.w-56 > div.border-t > a`
+     agar benar-benar menang, dan wrapper ikut disembunyikan supaya
+     garis border serta padding tidak menyisakan ruang kosong. */
+  body.bg-stone-100 aside.w-56 > div.border-t { display: none; }
+
+  body.bg-stone-100 > div.flex > aside.w-56[data-collapsed="true"] {
+    width: 100%;
+    padding: 16px;
+  }
+  body.bg-stone-100 aside.w-56[data-collapsed="true"] #adminMark,
+  body.bg-stone-100 aside.w-56[data-collapsed="true"] #adminBrandText {
+    display: inline;
+  }
+  body.bg-stone-100 aside.w-56[data-collapsed="true"] #sidebarToggle {
+    display: none;
+  }
+  body.bg-stone-100 aside.w-56[data-collapsed="true"] nav a,
+  body.bg-stone-100 aside.w-56[data-collapsed="true"] > div.border-t > a {
+    justify-content: flex-start;
+    padding: 8px 11px;
+    gap: 10px;
+    font-size: 12px;
+  }
+  body.bg-stone-100 aside.w-56[data-collapsed="true"] nav a::before,
+  body.bg-stone-100 aside.w-56[data-collapsed="true"] > div.border-t > a::before {
+    width: 15px;
+    height: 15px;
+  }
 }
 
 body.bg-stone-100 aside.w-56 nav a:hover::before,
@@ -319,6 +430,15 @@ body.bg-stone-100 tbody tr:last-child td { border-bottom: 0; }
 body.bg-stone-100 tbody tr { transition: background .15s ease; }
 body.bg-stone-100 tbody tr:hover { background: #faf9f7; }
 
+/* Kolom Aksi: ikon Edit & Hapus selalu sejajar, tidak turun baris */
+body.bg-stone-100 table th:last-child,
+body.bg-stone-100 table td:last-child {
+  white-space: nowrap;
+  min-width: 92px;
+}
+
+body.bg-stone-100 td:last-child button + button { margin-left: 6px; }
+
 body.bg-stone-100 td button.text-blue-600,
 body.bg-stone-100 td button.text-red-600 {
   padding: 5px 9px;
@@ -340,6 +460,26 @@ body.bg-stone-100 td button.text-red-600:hover {
   background: #fdf0ee;
   text-decoration: none;
 }
+
+/* Tombol aksi berbentuk ikon saja */
+body.bg-stone-100 button.action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+
+body.bg-stone-100 td button.action-icon { padding: 0; }
+body.bg-stone-100 button.action-icon svg { display: block; }
+body.bg-stone-100 button.action-icon.text-blue-600:hover { background: var(--admin-sage-soft); }
+body.bg-stone-100 button.action-icon.text-red-600:hover { background: #fdf0ee; }
 
 /* ------------------------------------------------------------ buttons */
 body.bg-stone-100 button.bg-stone-700 {
@@ -434,6 +574,8 @@ body.bg-stone-100 input[type="file"]::file-selector-button:hover {
 #modal {
   background: rgba(28, 26, 23, .58);
   backdrop-filter: blur(4px);
+  /* Di atas sidebar (z-index: 10) agar modal tidak tertutup di layar kecil */
+  z-index: 50;
 }
 
 #modal > div.bg-white {
@@ -498,39 +640,4 @@ body.flex.bg-stone-100 h1 {
   background: #fdf0ee;
 }
 
-/* ---------------------------------------------------------- responsive */
-@media (max-width: 767px) {
-  body.bg-stone-100 > div.flex { flex-direction: column; }
 
-  body.bg-stone-100 > div.flex > aside.w-56 {
-    position: static;
-    width: 100%;
-    height: auto;
-    min-height: auto;
-    padding: 16px;
-    box-shadow: 0 4px 16px rgba(26, 24, 21, .12);
-  }
-
-  body.bg-stone-100 aside.w-56 h2 { margin-bottom: 12px; }
-
-  body.bg-stone-100 aside.w-56 nav {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 6px;
-  }
-
-  body.bg-stone-100 aside.w-56 nav a {
-    flex: 0 0 auto;
-    padding: 8px 11px;
-    font-size: 12px;
-  }
-
-  body.bg-stone-100 aside.w-56 nav a::before,
-  body.bg-stone-100 aside.w-56 > div.border-t > a::before { width: 15px; height: 15px; }
-  body.bg-stone-100 aside.w-56 nav a:hover { transform: none; }
-
-  body.bg-stone-100 main.flex-1 { padding: 24px 16px 40px; }
-  body.bg-stone-100 main h1 { font-size: 22px; }
-  body.flex.bg-stone-100 > div.max-w-sm { padding: 28px 22px; }
-}
