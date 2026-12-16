@@ -254,7 +254,55 @@ function closePost(key) {
   if (openSection === k) openSection = null;
 }
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closePost(); });
+/* ── Lightbox gambar artikel (klik gambar untuk zoom) ── */
+const imageLightbox = document.getElementById('image-lightbox');
+const imageLightboxImg = document.getElementById('image-lightbox-img');
+const imageLightboxCaption = document.getElementById('image-lightbox-caption');
+let imageLightboxOpener = null;
+
+function openImageLightbox(src, alt) {
+  if (!imageLightbox || !imageLightboxImg || !src) return;
+  imageLightboxOpener = document.activeElement;
+  imageLightboxImg.src = src;
+  imageLightboxImg.alt = alt || '';
+  imageLightboxCaption.textContent = alt || '';
+  imageLightbox.classList.remove('hidden');
+  document.body.classList.add('lightbox-open');
+  const closeBtn = imageLightbox.querySelector('.image-lightbox-close');
+  if (closeBtn) closeBtn.focus();
+}
+
+function closeImageLightbox() {
+  if (!imageLightbox || imageLightbox.classList.contains('hidden')) return;
+  imageLightbox.classList.add('hidden');
+  imageLightboxImg.removeAttribute('src');
+  imageLightboxImg.alt = '';
+  imageLightboxCaption.textContent = '';
+  document.body.classList.remove('lightbox-open');
+  if (imageLightboxOpener && typeof imageLightboxOpener.focus === 'function') imageLightboxOpener.focus();
+  imageLightboxOpener = null;
+}
+
+// Delegasi klik: berlaku untuk semua gambar di body artikel (blog & achieve),
+// termasuk konten yang di-render belakangan lewat innerHTML.
+document.addEventListener('click', e => {
+  const img = e.target.closest('.post-detail-body img');
+  if (!img) return;
+  e.preventDefault();
+  openImageLightbox(img.currentSrc || img.src, img.alt);
+});
+
+// Klik gambar besar (atau backdrop) menutup lightbox.
+if (imageLightboxImg) imageLightboxImg.addEventListener('click', closeImageLightbox);
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (imageLightbox && !imageLightbox.classList.contains('hidden')) {
+    closeImageLightbox();
+    return;
+  }
+  closePost();
+});
 
 function loadResumeData() {
   const el = document.getElementById('resume-data');
