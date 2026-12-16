@@ -109,6 +109,8 @@ function renderSubTree(list, parentId, activeId, key, level) {
   if (parentId == null) return '';
   const children = list.map((p, i) => ({ p, i })).filter(({ p }) => p.parent_id != null && String(p.parent_id) === String(parentId));
   if (!children.length) return '';
+  // Terbaru (sort_order terkecil) tampil paling bawah.
+  children.reverse();
   return `<div class="sub-posts level-${level}">` + children.map(({ p, i }) => `
     <div class="sub-post-card${String(p.id) === String(activeId) ? ' active' : ''}"
       onclick="openPost('${key}', ${i})"

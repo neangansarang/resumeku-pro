@@ -336,6 +336,17 @@
   ],
   "posts": [
     {
+      "id": 46,
+      "parent_id": 40,
+      "img": "",
+      "category": "Development",
+      "title": "Menghubungkan Telegram dengan n8n",
+      "excerpt": "Ditulisan kali ini saya mencoba menghubungkan Telegram chat bot dengan n8n, sebatas hanya agar dapat bisa berkomunikasi dahulu.",
+      "date": "16 Desember 2026",
+      "readTime": "8 menit",
+      "content": ""
+    },
+    {
       "id": 45,
       "parent_id": 40,
       "img": "src/images/blog-uploads/blog-1797290275609-dd296abd.png",
