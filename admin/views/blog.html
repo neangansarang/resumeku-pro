@@ -16,14 +16,27 @@
     #contentEditor blockquote { border-left: 3px solid #7a8c7e; padding-left: 12px; margin: 10px 0; color: #6b6358; font-style: italic; }
     #contentEditor img {
       display: block;
-      width: 600px !important;
-      height: 320px !important;
       max-width: 100%;
-      object-fit: cover;
+      height: auto;
       border-radius: 6px;
       margin: 10px 0;
       background: #f3f1ed;
     }
+    #contentEditor img.img-selected { outline: 2px solid #7a8c7e; outline-offset: 1px; }
+    #editorWrap { position: relative; }
+    .img-resize-handle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #7a8c7e;
+      border: 2px solid #fff;
+      border-radius: 2px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.35);
+      cursor: nwse-resize;
+      touch-action: none;
+      z-index: 20;
+    }
+    .img-resize-handle.hidden { display: none; }
     #contentEditor img.image-load-error {
       min-height: 80px;
       border: 1px dashed #b0a99f;
@@ -175,7 +188,9 @@
             <span id="editorStatus" class="text-xs text-stone-500 ml-1"></span>
           </div>
           <input type="file" id="inlineImageInput" accept="image/jpeg,image/pjpeg,image/png,image/gif,image/webp,image/avif,image/bmp,.jfif" class="hidden">
-          <div id="contentEditor" contenteditable="true" class="min-h-[260px] border border-stone-300 rounded-md p-4 text-sm bg-white focus:ring-2 focus:ring-stone-500"></div>
+          <div id="editorWrap" class="relative">
+            <div id="contentEditor" contenteditable="true" class="min-h-[260px] border border-stone-300 rounded-md p-4 text-sm bg-white focus:ring-2 focus:ring-stone-500"></div>
+          </div>
           <textarea id="contentSource" rows="14" class="hidden w-full px-3 py-2 border border-stone-300 rounded-md font-mono text-xs focus:outline-none focus:ring-2 focus:ring-stone-500"></textarea>
           <p class="text-xs text-stone-400 mt-1" style="font-style: italic;">*) Gunakan tombol Code untuk blok kode, Quote untuk kutipan, dan Gambar untuk menyisipkan gambar di dalam artikel.</p>
         </div>
@@ -202,6 +217,7 @@
     const ALLOWED_EXT = ['.jpg', '.jpeg', '.jfif', '.png', '.gif', '.webp', '.avif', '.bmp'];
 
     const editor = document.getElementById('contentEditor');
+    const editorWrap = document.getElementById('editorWrap');
     const source = document.getElementById('contentSource');
     const sourceBtn = document.getElementById('sourceBtn');
     const inlineImageInput = document.getElementById('inlineImageInput');
@@ -405,6 +421,7 @@
       setEditorStatus('');
 
       setImageCurrent(data ? (data.image_path || '') : '');
+      selectImage(null);
     }
     function closeForm() { document.getElementById('modal').classList.add('hidden'); }
     function editItem(id) {
@@ -474,6 +491,7 @@
     });
     sourceBtn.addEventListener('click', () => {
       if (!sourceMode) {
+        selectImage(null);
         source.value = editor.innerHTML;
         source.classList.remove('hidden');
         editor.classList.add('hidden');
@@ -488,6 +506,105 @@
     });
     editor.addEventListener('keyup', saveRange);
     editor.addEventListener('mouseup', saveRange);
+
+    // ── Resize gambar: klik gambar, lalu tarik handle di ujung kanan-bawah ──
+    let selectedImg = null;
+    let resizeHandle = null;
+    let resizeState = null;
+
+    function ensureResizeHandle() {
+      if (resizeHandle) return resizeHandle;
+      resizeHandle = document.createElement('div');
+      resizeHandle.className = 'img-resize-handle hidden';
+      resizeHandle.title = 'Tarik untuk mengubah lebar gambar';
+      editorWrap.appendChild(resizeHandle);
+      resizeHandle.addEventListener('pointerdown', startResize);
+      return resizeHandle;
+    }
+
+    function hideResizeHandle() {
+      if (resizeHandle) resizeHandle.classList.add('hidden');
+    }
+
+    function positionResizeHandle() {
+      if (!selectedImg || !resizeHandle || resizeHandle.classList.contains('hidden')) return;
+      if (sourceMode || !editor.contains(selectedImg)) { hideResizeHandle(); return; }
+      const imgRect = selectedImg.getBoundingClientRect();
+      const wrapRect = editorWrap.getBoundingClientRect();
+      resizeHandle.style.left = (imgRect.right - wrapRect.left - 5) + 'px';
+      resizeHandle.style.top = (imgRect.bottom - wrapRect.top - 5) + 'px';
+    }
+
+    function selectImage(img) {
+      if (selectedImg && selectedImg !== img) selectedImg.classList.remove('img-selected');
+      selectedImg = img || null;
+      if (!selectedImg) { hideResizeHandle(); return; }
+      selectedImg.classList.add('img-selected');
+      const handle = ensureResizeHandle();
+      handle.classList.remove('hidden');
+      positionResizeHandle();
+    }
+
+    function startResize(e) {
+      if (!selectedImg || e.button > 0) return;
+      e.preventDefault();
+      const cs = getComputedStyle(editor);
+      const contentWidth = editor.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+      resizeState = {
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startWidth: selectedImg.getBoundingClientRect().width,
+        maxWidth: Math.max(80, contentWidth)
+      };
+      resizeHandle.setPointerCapture(e.pointerId);
+      resizeHandle.addEventListener('pointermove', onResizeMove);
+      resizeHandle.addEventListener('pointerup', endResize);
+      resizeHandle.addEventListener('pointercancel', endResize);
+    }
+
+    function onResizeMove(e) {
+      if (!resizeState || !selectedImg) return;
+      const width = Math.round(Math.min(
+        Math.max(resizeState.startWidth + (e.clientX - resizeState.startX), 80),
+        resizeState.maxWidth
+      ));
+      selectedImg.style.width = width + 'px';
+      selectedImg.style.maxWidth = '100%';
+      selectedImg.style.height = 'auto';
+      selectedImg.removeAttribute('height');
+      selectedImg.setAttribute('width', String(width));
+      positionResizeHandle();
+    }
+
+    function endResize() {
+      if (!resizeState) return;
+      const pointerId = resizeState.pointerId;
+      resizeState = null;
+      resizeHandle.removeEventListener('pointermove', onResizeMove);
+      resizeHandle.removeEventListener('pointerup', endResize);
+      resizeHandle.removeEventListener('pointercancel', endResize);
+      if (resizeHandle.hasPointerCapture && resizeHandle.hasPointerCapture(pointerId)) {
+        resizeHandle.releasePointerCapture(pointerId);
+      }
+      if (!sourceMode) source.value = editor.innerHTML;
+      if (selectedImg) setEditorStatus('Lebar gambar: ' + Math.round(selectedImg.getBoundingClientRect().width) + 'px');
+    }
+
+    editor.addEventListener('click', e => {
+      const target = e.target;
+      const img = target && target.closest ? target.closest('img') : null;
+      if (img && editor.contains(img)) selectImage(img);
+      else selectImage(null);
+    });
+    editor.addEventListener('dragstart', e => {
+      if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+    });
+    document.addEventListener('pointerdown', e => {
+      if (e.target === resizeHandle || editor.contains(e.target)) return;
+      selectImage(null);
+    });
+    document.getElementById('modal').addEventListener('scroll', positionResizeHandle, true);
+    window.addEventListener('resize', positionResizeHandle);
 
     function setEditorStatus(message) {
       const status = document.getElementById('editorStatus');
@@ -526,7 +643,7 @@
       if (!file) return;
       try {
         const path = await uploadImage(file);
-        const tag = `<img src="${path}" alt="Gambar artikel" width="600" height="320" style="display:block;width:600px;height:320px;object-fit:cover;margin:10px 0;">`;
+        const tag = `<img src="${path}" alt="Gambar artikel" style="display:block;width:600px;max-width:100%;height:auto;margin:10px 0;">`;
         if (sourceMode) {
           const pos = source.selectionStart == null ? source.value.length : source.selectionStart;
           source.value = source.value.slice(0, pos) + tag + source.value.slice(pos);
@@ -539,6 +656,7 @@
           const images = editor.querySelectorAll('img');
           const inserted = images[images.length - 1];
           if (inserted && inserted.scrollIntoView) inserted.scrollIntoView({ block: 'nearest' });
+          if (inserted) selectImage(inserted);
         }
         setEditorStatus('Gambar disisipkan.');
       } catch (err) {
