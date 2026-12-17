@@ -93,9 +93,9 @@
     {
       "role": "System Analyst & Associate PM",
       "company": "Goodeva Technology - Bekasi",
-      "period": "Jan 2026 - Present",
+      "period": "Jan 2026 - Des 2026",
       "period_start": "Jan 2026",
-      "period_end": "Present",
+      "period_end": "Des 2026",
       "description": "",
       "job_desk": [
         "Mengumpulkan, menganalisis, dan memformulasikan kebutuhan sistem dan fitur dari pengguna maupun stakeholder bisnis.",
@@ -329,7 +329,7 @@
     },
     {
       "label": "Domisili",
-      "value": "Bekasi",
+      "value": "Jakasetia, Bekasi",
       "icon": "fas fa-house",
       "type": "text"
     }
@@ -377,7 +377,7 @@
       "excerpt": "Workflow n8n \"Riset CRUD Notions\" memungkinkan pengguna mengelola tiket di Notion hanya lewat chat. Pesan yang masuk diproses oleh AI Agent (Google Gemini), dirapikan, lalu diarahkan oleh \"Delegate Rules\" ke salah satu dari tiga cabang:\n1. Create: data tiket (judul, due date, requester, divisi, prioritas) dipetakan, parameternya disusun, lalu dikirim ke API Notion untuk membuat tiket baru.\n2. Update: tiket dicari berdasarkan judul di Notion, body parameter disusun ulang, lalu perubahan dikirim ke tiket yang sudah ada.\n3. Delete: tiket dicari berdasarkan judul, lalu dihapus melalui proses hapus di Notion.\nSetiap cabang ditutup dengan pesan konfirmasi keberhasilan, sehingga pengguna tidak perlu membuka Notion secara manual.",
       "date": "14 Desember 2026",
       "readTime": "25 Menit",
-      "content": "<img src=\"src/images/blog-uploads/blog-1797224423738-e9ad0f59.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"><p>Workflow n8n \"Riset CRUD Notions\" memungkinkan pengguna mengelola tiket di Notion hanya lewat chat. Pesan yang masuk diproses oleh AI Agent (Google Gemini), dirapikan, lalu diarahkan oleh \"Delegate Rules\" ke salah satu dari tiga cabang:</p><div><p><ul dir=\"ltr\"><li><strong>Create:</strong> data tiket (judul, due date, requester, divisi, prioritas) dipetakan, parameternya disusun, lalu dikirim ke API Notion untuk membuat tiket baru.</li></ul><ul dir=\"ltr\"><li><strong>Update:</strong> tiket dicari berdasarkan judul di Notion, body parameter disusun ulang, lalu perubahan dikirim ke tiket yang sudah ada.</li></ul><ul dir=\"ltr\"><li><strong>Delete:</strong> tiket dicari berdasarkan judul, lalu dihapus melalui proses hapus di Notion.</li></ul></p><p>Setiap cabang ditutup dengan pesan konfirmasi keberhasilan, sehingga pengguna tidak perlu membuka Notion secara manual.</p><p><img src=\"src/images/blog-uploads/blog-1797224492468-544dc786.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"></p><p>Pada versi ini, agent masih kaku dan belum bisa menampilkan data-data pada WO / daftar list</p></div>"
+      "content": "<img src=\"src/images/blog-uploads/blog-1797224423738-e9ad0f59.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"><p>Workflow n8n \"Riset CRUD Notions\" memungkinkan pengguna mengelola tiket di Notion hanya lewat chat. Pesan yang masuk diproses oleh AI Agent (Google Gemini), dirapikan, lalu diarahkan oleh \"Delegate Rules\" ke salah satu dari tiga cabang.</p><p><strong style=\"font-size: 0.875rem;\">Create:</strong><span style=\"font-size: 0.875rem;\"> data tiket (judul, due date, requester, divisi, prioritas) dipetakan, parameternya disusun, lalu dikirim ke API Notion untuk membuat tiket baru.&nbsp;</span><strong style=\"font-size: 0.875rem;\">Update:</strong><span style=\"font-size: 0.875rem;\"> tiket dicari berdasarkan judul di Notion, body parameter disusun ulang, lalu perubahan dikirim ke tiket yang sudah ada.&nbsp;</span><strong style=\"font-size: 0.875rem;\">Delete:</strong><span style=\"font-size: 0.875rem;\"> tiket dicari berdasarkan judul, lalu dihapus melalui proses hapus di Notion.</span></p><div><p></p><p>Setiap cabang ditutup dengan pesan konfirmasi keberhasilan, sehingga pengguna tidak perlu membuka Notion secara manual.</p><p><img src=\"src/images/blog-uploads/blog-1797224492468-544dc786.png\" alt=\"Gambar artikel\" width=\"600\" height=\"320\"></p><p>Pada versi ini, agent masih kaku dan belum bisa menampilkan data-data pada WO / daftar list</p></div>"
     },
     {
       "id": 40,

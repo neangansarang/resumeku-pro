@@ -62,9 +62,20 @@ function renderSidebar(data) {
   if (c.phone || c.email || c.location || c.whatsapp || c.telegram) {
     html += `<div class="sidebar-section"><div class="sidebar-section-title">// Kontak</div>`;
     if (c.phone) html += `<div class="contact-item"><i class="fas fa-phone"></i> ${c.phone}</div>`;
-    if (c.whatsapp) html += `<div class="contact-item"><i class="fab fa-whatsapp"></i> ${c.whatsapp}</div>`;
-    if (c.telegram) html += `<div class="contact-item"><i class="fab fa-telegram"></i> ${c.telegram}</div>`;
-    if (c.email) html += `<div class="contact-item"><i class="fas fa-envelope"></i> ${c.email}</div>`;
+    if (c.whatsapp) {
+      const waUrl = /^https?:\/\//i.test(c.whatsapp) ? c.whatsapp : `https://${c.whatsapp}`;
+      html += `<a class="contact-item contact-link" href="${waUrl}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> ${c.whatsapp}</a>`;
+    }
+    if (c.telegram) {
+      const tg = String(c.telegram).trim();
+      const tgUrl = /^https?:\/\//i.test(tg)
+        ? tg
+        : /^@/.test(tg)
+          ? `https://t.me/${tg.slice(1)}`
+          : `https://t.me/${tg}`;
+      html += `<a class="contact-item contact-link" href="${tgUrl}" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram"></i> ${c.telegram}</a>`;
+    }
+    if (c.email) html += `<a class="contact-item contact-link" href="mailto:${c.email}"><i class="fas fa-envelope"></i> ${c.email}</a>`;
     if (c.location) html += `<div class="contact-item"><i class="fas fa-map-marker-alt"></i> ${c.location}</div>`;
     html += `</div>`;
   }
@@ -94,7 +105,7 @@ function renderSidebar(data) {
   if (sm.length) {
     html += `<div class="sidebar-section"><div class="sidebar-section-title">// Sosial Media</div><div class="social-grid">`;
     sm.forEach(s => {
-      html += `<div class="social-item"><i class="${s.icon || 'fas fa-link'}"></i> ${s.url.replace(/https?:\/\/(www\.)?/,'')}</div>`;
+      html += `<a class="social-item" href="${s.url}" target="_blank" rel="noopener noreferrer"><i class="${s.icon || 'fas fa-link'}"></i> ${s.url.replace(/https?:\/\/(www\.)?/,'')}</a>`;
     });
     html += `</div></div>`;
   }

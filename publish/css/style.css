@@ -322,7 +322,11 @@
     color: var(--stone-600);
     margin-bottom: 8px;
     line-height: 1.4;
+    text-decoration: none;
   }
+  .contact-link { cursor: pointer; transition: color 0.15s; }
+  .contact-link:hover { color: var(--stone-800); }
+  .contact-link:hover i { background: var(--stone-300); }
   .contact-item i {
     width: 26px; height: 26px;
     border-radius: 5px;
@@ -342,7 +346,12 @@
     gap: 6px;
     font-size: 11px;
     color: var(--stone-600);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.15s;
   }
+  .social-item:hover { color: var(--stone-800); }
+  .social-item:hover i { background: var(--stone-300); }
   .social-item i {
     width: 22px; height: 22px;
     border-radius: 5px;
