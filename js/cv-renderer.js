@@ -44,6 +44,64 @@ function formatPeriod(item) {
   return item.year || '';
 }
 
+const MONTH_INDEX_ID = {
+  jan: 0, januari: 0,
+  feb: 1, februari: 1, peb: 1,
+  mar: 2, maret: 2,
+  apr: 3, april: 3,
+  mei: 4,
+  jun: 5, juni: 5,
+  jul: 6, juli: 6,
+  agu: 7, ags: 7, agustus: 7, aug: 7,
+  sep: 8, sept: 8, september: 8,
+  okt: 9, oktober: 9, oct: 9,
+  nov: 10, november: 10,
+  des: 11, desember: 11, dec: 11
+};
+
+function parseMonthYear(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const text = String(value).trim();
+  const full = text.match(/([A-Za-z]+)\s+(\d{4})/);
+  if (full) {
+    const month = MONTH_INDEX_ID[full[1].toLowerCase()];
+    if (month !== undefined) return { year: parseInt(full[2], 10), month };
+  }
+  const yearOnly = text.match(/(\d{4})/);
+  if (yearOnly) return { year: parseInt(yearOnly[1], 10), month: 0 };
+  return null;
+}
+
+function formatDuration(start, end, fallbackPeriod) {
+  let startValue = start;
+  let endValue = end;
+
+  if ((!startValue || !endValue) && fallbackPeriod) {
+    const parts = String(fallbackPeriod).split(/\s*[-–—]\s*/);
+    if (!startValue) startValue = parts[0];
+    if (!endValue && parts.length > 1) endValue = parts[parts.length - 1];
+  }
+
+  const s = parseMonthYear(startValue);
+  if (!s) return '';
+
+  const isPresent = !endValue || /present|sekarang|now|current|saat ini/i.test(String(endValue));
+  const e = isPresent
+    ? (() => { const now = new Date(); return { year: now.getFullYear(), month: now.getMonth() }; })()
+    : parseMonthYear(endValue);
+  if (!e) return '';
+
+  const total = (e.year - s.year) * 12 + (e.month - s.month);
+  if (total <= 0) return '';
+
+  const years = Math.floor(total / 12);
+  const months = total % 12;
+  const parts = [];
+  if (years) parts.push(`${years} Tahun`);
+  if (months) parts.push(`${months} Bulan`);
+  return parts.join(' ');
+}
+
 function renderSidebar(data) {
   const sidebar = document.getElementById('cv-sidebar');
   const p = data.profile || {};
@@ -160,16 +218,18 @@ function renderMain(data) {
     html += `<div><div class="main-section-title">// Pengalaman Kerja</div>`;
     exps.forEach((e, i) => {
       const isPresent = e.period_end === 'Present';
+      const periodText = e.period || (e.period_start ? e.period_start + (e.period_end ? ' – ' + e.period_end : '') : '');
+      const duration = formatDuration(e.period_start, e.period_end, periodText);
       html += `<div class="exp-item${isPresent ? ' expanded' : ''}">
         <div class="exp-header" onclick="toggleExp(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleExp(this);}">
           <div class="exp-role">${e.role}</div>
           <div class="exp-right">
             ${isPresent ? '<div class="exp-badge">ACTIVE</div>' : ''}
-            <div class="exp-period">${e.period || (e.period_start ? e.period_start + (e.period_end ? ' – ' + e.period_end : '') : '')}</div>
+            <div class="exp-period">${periodText}</div>
             <div class="exp-toggle"><i class="fas fa-chevron-${isPresent ? 'up' : 'down'}"></i></div>
           </div>
         </div>
-        <div class="exp-company">${e.company}</div>
+        <div class="exp-company">${e.company}${duration ? ` - ${duration}` : ''}</div>
         <div class="exp-detail">`;
       if (e.job_desk && e.job_desk.length) {
         html += `<div class="exp-sub-title">Responsibilities</div>
