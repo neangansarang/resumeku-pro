@@ -336,6 +336,17 @@
   ],
   "posts": [
     {
+      "id": 47,
+      "parent_id": null,
+      "img": "src/images/blog-uploads/blog-1797430294510-201ffa69.png",
+      "category": "Development",
+      "title": "Memanfaatkan Google App Script (GAS) integrasi dengan Frontend Sederhana",
+      "excerpt": "Apps Script (atau Google Apps Script) adalah platform pengembangan berbasis cloud dari Google yang memakai JavaScript untuk mengotomatiskan, memperluas, dan menghubungkan berbagai layanan Google Workspace.",
+      "date": "16 Desember 2026",
+      "readTime": "8 Menit",
+      "content": "<p>Pada tulisan kali ini saya ingin membagikan pengalaman dalam mengintegrasikan Google App Script, yang dimana saya gunakan untuk pencatatan otomatis dari aktifitas yang sering dijalankan dan itu memerlukan log hasil proses</p><img src=\"src/images/blog-uploads/blog-1797430400524-3c20bab7.png\" alt=\"Gambar artikel\" style=\"width: 850px; max-width: 100%; height: auto; margin-left: auto; margin-right: auto;\" class=\"\" width=\"535\" data-align=\"center\"><p>Cukup simple konsepnya tapi ini lumayan membantu buat reporting, buat log masuk aktifitas, contoh saya punya generator berita acara hasil UAT, yang dapat menghasilkan laporan dalam bentuk PDF</p><div><img src=\"src/images/blog-uploads/blog-1797511794601-5f88f0b8.png\" alt=\"Gambar artikel\" style=\"width: 806px; max-width: 100%; height: auto; margin-left: auto; margin-right: auto;\" class=\"\" width=\"806\" data-align=\"center\"></div><p>Saya merasa aktifitas tersebut perlu di recap masuk kedalam log database, karena saya belum memiliki hosting khusus database, saya coba berfikir memanfaatkan yang sudah tools yang sudah ada, yaitu membuka komunikasi melalui <b>Google App Script</b></p><div><img src=\"src/images/blog-uploads/blog-1797512012628-bfc01155.png\" alt=\"Gambar artikel\" style=\"width: 600px; margin-left: auto; margin-right: auto;\" class=\"\" data-align=\"center\"></div><p>Jadi source code ini dibuat untuk menjadi sebuah API, jembatan UI Generator saya yang akan menyimpan ke spreedsheet</p><div><img src=\"src/images/blog-uploads/blog-1797512113828-626230ea.png\" alt=\"Gambar artikel\" style=\"width: 806px; max-width: 100%; height: auto; margin-left: auto; margin-right: auto;\" class=\"\" width=\"806\" data-align=\"center\"></div><p>Buatkan file spreedshet pada, untuk menghubungkannya dengan API, untuk menghubungkan dengan AppScript cukup, pada file Spreedshet, pilih Extensi, lalu pilih Apps Script dan akan langsung membuka file baru, dan akan secara otomatis terhubung</p><p><img src=\"src/images/blog-uploads/blog-1797514841435-8f17d56d.png\" alt=\"Gambar artikel\" style=\"width: 806px; max-width: 100%; height: auto; margin-left: auto; margin-right: auto;\" class=\"\" width=\"806\" data-align=\"center\"></p><p>Berikut diagram flow nya</p><p><img src=\"src/images/blog-uploads/blog-1797514977260-b9cac7f1.png\" alt=\"Gambar artikel\" style=\"width: 806px; max-width: 100%; height: auto; margin-left: auto; margin-right: auto;\" class=\"\" width=\"806\" data-align=\"center\"></p>"
+    },
+    {
       "id": 46,
       "parent_id": 40,
       "img": "src/images/blog-uploads/blog-1797408738040-bfbac7af.png",

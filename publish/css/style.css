@@ -75,9 +75,10 @@
     letter-spacing: 1.5px;
     line-height: 1;
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
-    width: 11%; /* atau tentukan lebar tertentu */
+    gap: 6px;
+    width: auto;
     margin-left: -5px;
   }
   .icon {
@@ -699,6 +700,9 @@
   .post-detail-body ul { padding-left: 16px; margin-bottom: 13px; }
   .post-detail-body ul li { font-size: 12.5px; color: var(--stone-600); line-height: 1.75; margin-bottom: 3px; }
   .post-detail-body img { display: block; width: 100%; max-width: 100%; height: auto; object-fit: contain; border-radius: 6px; margin: 14px 0; }
+  .post-detail-body img[data-align="left"] { margin-left: 0; margin-right: auto; }
+  .post-detail-body img[data-align="center"] { margin-left: auto; margin-right: auto; }
+  .post-detail-body img[data-align="right"] { margin-left: auto; margin-right: 0; }
   .post-detail-body blockquote {
     border-left: 3px solid var(--sage);
     background: var(--stone-50);
