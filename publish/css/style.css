@@ -153,8 +153,18 @@
     position: relative;
   }
 
-  .cv-card-right {
+  .cv-right-column {
     flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-self: flex-start;
+  }
+
+  .cv-card-right {
+    flex: none;
+    width: 100%;
     min-width: 0;
     background: var(--white);
     border-radius: 8px;
@@ -163,8 +173,10 @@
     display: flex;
     flex-direction: column;
     gap: 30px;
-    align-self: flex-start;
+    align-self: stretch;
   }
+
+  .cv-card-right.is-empty { display: none; }
 
   .right-section-title {
     font-size: 9.5px;
@@ -239,6 +251,76 @@
     font-size: 11.5px;
     color: var(--stone-600);
     line-height: 1.55;
+  }
+
+  /* ── LATEST POST JOURNAL (kolom kanan CV) ── */
+  .latest-journal-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .latest-journal-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 8px;
+    margin: 0 -8px;
+    border-bottom: 1px solid var(--stone-200);
+    border-radius: 6px;
+    transition: background .2s;
+  }
+  .latest-journal-item:first-child { padding-top: 0; }
+  .latest-journal-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .latest-journal-item.is-clickable { cursor: pointer; }
+  .latest-journal-item.is-clickable:hover { background: var(--stone-50); }
+  .latest-journal-item.is-clickable:hover .latest-journal-title { color: var(--sage); }
+  .latest-journal-item.is-clickable:focus-visible {
+    outline: 2px solid var(--sage);
+    outline-offset: 2px;
+  }
+  .latest-journal-body { flex: 1; min-width: 0; }
+  .latest-journal-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--stone-800);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .latest-journal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-top: 5px;
+  }
+  .latest-journal-category {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    color: var(--sage);
+    background: var(--sage-light);
+    padding: 2px 8px;
+    border-radius: 50px;
+    line-height: 1.5;
+  }
+  .latest-journal-time {
+    font-size: 10.5px;
+    color: var(--stone-500);
+    white-space: nowrap;
+  }
+  .latest-journal-arrow {
+    flex-shrink: 0;
+    font-size: 9px;
+    color: var(--stone-400);
+    transition: transform .2s, color .2s;
+  }
+  .latest-journal-item.is-clickable:hover .latest-journal-arrow {
+    transform: translateX(2px);
+    color: var(--sage);
   }
 
   .interest-tags {
@@ -789,6 +871,7 @@
     body { --body-pad-x: 100px; }
     .book-wrapper { flex-wrap: wrap; gap: 20px; }
     .cv-card { width: 100%; flex-shrink: 1; }
+    .cv-right-column { width: 100%; }
     .cv-card-right { width: 100%; }
   }
 

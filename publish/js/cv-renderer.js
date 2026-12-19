@@ -72,6 +72,92 @@ function parseMonthYear(value) {
   return null;
 }
 
+function escapeCvHtml(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+/**
+ * Parse tanggal journal. Mendukung:
+ * - "16 Desember 2026" / "16 Dec 2026"
+ * - "2026-12-16"
+ * - dengan jam opsional: "16 Desember 2026 14:30", "2026-12-16T14:30"
+ * @returns {{date: Date, hasTime: boolean}|null}
+ */
+function parsePostDate(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const text = String(value).trim();
+
+  // Format ISO / numerik: 2026-12-16 [14:30]
+  const iso = text.match(/(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+  if (iso) {
+    const hasTime = iso[4] !== undefined;
+    const d = new Date(+iso[1], +iso[2] - 1, +iso[3], +(iso[4] || 0), +(iso[5] || 0), +(iso[6] || 0));
+    return isNaN(d.getTime()) ? null : { date: d, hasTime };
+  }
+
+  // Format Indonesia: 16 Desember 2026 [14:30]
+  const id = text.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})(?:[\s,]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+  if (id) {
+    const month = MONTH_INDEX_ID[id[2].toLowerCase()];
+    if (month !== undefined) {
+      const hasTime = id[4] !== undefined;
+      const d = new Date(+id[3], month, +id[1], +(id[4] || 0), +(id[5] || 0), +(id[6] || 0));
+      return isNaN(d.getTime()) ? null : { date: d, hasTime };
+    }
+  }
+
+  return null;
+}
+
+function formatPostDateID(parsed) {
+  if (!parsed || !parsed.date) return '';
+  const d = parsed.date;
+  const base = d.toLocaleDateString('id-ID', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+  });
+  if (!parsed.hasTime) return base;
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return `${base} ${hh}:${mm}`;
+}
+
+/**
+ * Hitung umur journal dalam bahasa Indonesia.
+ * Jika tanggal tidak punya jam, hitungan memakai selisih hari kalender agar
+ * tidak menampilkan jam yang menyesatkan.
+ */
+function formatTimeAgo(parsed, now = new Date()) {
+  if (!parsed || !parsed.date) return '';
+  const then = parsed.date;
+  const diffMs = now.getTime() - then.getTime();
+  if (diffMs < 0) return 'baru saja';
+
+  if (!parsed.hasTime) {
+    const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    const days = Math.round((startOfDay(now) - startOfDay(then)) / 86400000);
+    if (days <= 0) return 'hari ini';
+    if (days < 30) return `${days} hari lalu`;
+    const months = Math.floor(days / 30);
+    if (months < 12) return `${months} bulan lalu`;
+    return `${Math.floor(months / 12)} tahun lalu`;
+  }
+
+  const seconds = Math.floor(diffMs / 1000);
+  if (seconds < 10) return 'baru saja';
+  if (seconds < 60) return `${seconds} detik lalu`;
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return `${minutes} menit lalu`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} jam lalu`;
+  const days = Math.floor(hours / 24);
+  if (days < 30) return `${days} hari lalu`;
+  const months = Math.floor(days / 30);
+  if (months < 12) return `${months} bulan lalu`;
+  return `${Math.floor(months / 12)} tahun lalu`;
+}
+
 function formatDuration(start, end, fallbackPeriod) {
   let startValue = start;
   let endValue = end;
@@ -293,15 +379,8 @@ function renderMain(data) {
   main.innerHTML = html;
 }
 
-function renderRight(data) {
-  const right = document.getElementById('cv-right');
-  const awards = data.awards || [];
-  awardsData = awards;
-
-  if (!awards.length) {
-    right.innerHTML = '';
-    return;
-  }
+function renderAwardsCard(awards) {
+  if (!awards.length) return '';
 
   let html = `<div class="right-section"><div class="right-section-title">// Penghargaan & Sertifikasi</div>`;
   awards.forEach((a, i) => {
@@ -318,9 +397,64 @@ function renderRight(data) {
       </div>
     </div>`;
   });
-  html += `</div>`;
+  return html + `</div>`;
+}
 
-  right.innerHTML = html;
+function renderLatestJournalCard(posts) {
+  if (!posts.length) return '';
+
+  let html = `<div class="right-section latest-journal">
+    <div class="right-section-title">// Latest Post Journal</div>
+    <div class="latest-journal-list">`;
+  posts.forEach(({ post, parsed }) => {
+    const timeAgo = formatTimeAgo(parsed);
+    const fullDate = formatPostDateID(parsed) || post.date || '';
+    const hasId = post.id !== null && post.id !== undefined && post.id !== '';
+    const actionAttrs = hasId
+      ? ` role="button" tabindex="0" data-post-id="${escapeCvHtml(String(post.id))}" aria-label="Buka artikel: ${escapeCvHtml(post.title || 'Tanpa Judul')}" onclick="openPostById('blog', this.dataset.postId)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPostById('blog', this.dataset.postId);}"`
+      : '';
+    html += `<div class="latest-journal-item${hasId ? ' is-clickable' : ''}"${actionAttrs}>
+      <div class="latest-journal-body">
+        <div class="latest-journal-title">${escapeCvHtml(post.title || 'Tanpa Judul')}</div>
+        <div class="latest-journal-meta">
+          ${post.category ? `<span class="latest-journal-category">${escapeCvHtml(post.category)}</span>` : ''}
+          ${timeAgo || post.date ? `<span class="latest-journal-time" title="${escapeCvHtml(fullDate)}">${escapeCvHtml(timeAgo || post.date)}</span>` : ''}
+        </div>
+      </div>
+      ${hasId ? '<i class="fas fa-chevron-right latest-journal-arrow" aria-hidden="true"></i>' : ''}
+    </div>`;
+  });
+  return html + `</div></div>`;
+}
+
+function renderRight(data) {
+  const right = document.getElementById('cv-right');
+  const journal = document.getElementById('cv-journal');
+  const awards = data.awards || [];
+  awardsData = awards;
+  if (!right && !journal) return;
+
+  const latestPosts = (Array.isArray(data.posts) ? data.posts : [])
+    .map(post => ({ post, parsed: parsePostDate(post.date) }))
+    .sort((a, b) => {
+      const aTime = a.parsed ? a.parsed.date.getTime() : -Infinity;
+      const bTime = b.parsed ? b.parsed.date.getTime() : -Infinity;
+      if (bTime !== aTime) return bTime - aTime;
+      return (Number(b.post.id) || 0) - (Number(a.post.id) || 0);
+    })
+    .slice(0, 10);
+
+  if (right) {
+    const awardsHtml = renderAwardsCard(awards);
+    right.innerHTML = awardsHtml;
+    right.classList.toggle('is-empty', !awardsHtml);
+  }
+
+  if (journal) {
+    const journalHtml = renderLatestJournalCard(latestPosts);
+    journal.innerHTML = journalHtml;
+    journal.classList.toggle('is-empty', !journalHtml);
+  }
 }
 
 /* ── AWARD ATTACHMENT MODAL ── */

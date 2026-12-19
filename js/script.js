@@ -232,6 +232,15 @@ function openPost(key, i) {
   saveDetailState(key, p);
 }
 
+function openPostById(key, id) {
+  const cfg = SECTIONS[key];
+  if (!cfg) return;
+  const index = cfg.items().findIndex(p => p.id != null && String(p.id) === String(id));
+  if (index < 0) return;
+  switchPage(key);
+  openPost(key, index);
+}
+
 function closePost(key) {
   const k = key || openSection;
   if (!k) return;
