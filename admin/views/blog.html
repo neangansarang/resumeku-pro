@@ -184,6 +184,9 @@
             <button type="button" data-action="code" class="toolbar-btn px-2 py-1 text-xs border border-stone-300 rounded hover:bg-stone-100">&lt;/&gt; Code</button>
             <button type="button" data-action="quote" class="toolbar-btn px-2 py-1 text-xs border border-stone-300 rounded hover:bg-stone-100">❝ Quote</button>
             <button type="button" data-action="image" class="toolbar-btn px-2 py-1 text-xs border border-stone-300 rounded hover:bg-stone-100">🖼 Gambar</button>
+            <button type="button" data-action="img-left" class="toolbar-btn px-2 py-1 text-xs border border-stone-300 rounded hover:bg-stone-100" title="Posisikan gambar di kiri">⬅ Kiri</button>
+            <button type="button" data-action="img-center" class="toolbar-btn px-2 py-1 text-xs border border-stone-300 rounded hover:bg-stone-100" title="Posisikan gambar di tengah">↔ Tengah</button>
+            <button type="button" data-action="img-right" class="toolbar-btn px-2 py-1 text-xs border border-stone-300 rounded hover:bg-stone-100" title="Posisikan gambar di kanan">➡ Kanan</button>
             <button type="button" id="sourceBtn" class="px-2 py-1 text-xs border border-stone-300 rounded hover:bg-stone-100">Edit HTML</button>
             <span id="editorStatus" class="text-xs text-stone-500 ml-1"></span>
           </div>
@@ -397,6 +400,8 @@
       document.getElementById('modal').classList.remove('hidden');
       const form = document.getElementById('itemForm');
       form.reset();
+      // Hidden input tidak ikut di-reset oleh form.reset(), jadi kosongkan manual.
+      form.querySelector('[name="id"]').value = '';
       buildParentOptions(data ? data.id : null);
       document.getElementById('modalTitle').textContent = data ? 'Edit Artikel' : (presetParentId ? 'Tambah Sub Tulisan' : 'Tambah Artikel');
       document.getElementById('btnUpdate').classList.toggle('hidden', !data);
@@ -482,6 +487,8 @@
             saveRange();
             inlineImageInput.value = '';
             inlineImageInput.click();
+          } else if (action === 'img-left' || action === 'img-center' || action === 'img-right') {
+            applyImageAlign(action.replace('img-', ''));
           }
         } catch (err) {
           console.error('[blog] editor:', err);
@@ -590,6 +597,28 @@
       if (selectedImg) setEditorStatus('Lebar gambar: ' + Math.round(selectedImg.getBoundingClientRect().width) + 'px');
     }
 
+    function applyImageAlign(align) {
+      if (!selectedImg || !editor.contains(selectedImg)) {
+        setEditorStatus('Pilih gambar dulu, lalu pilih posisi.');
+        return;
+      }
+      if (align === 'center') {
+        selectedImg.style.marginLeft = 'auto';
+        selectedImg.style.marginRight = 'auto';
+      } else if (align === 'right') {
+        selectedImg.style.marginLeft = 'auto';
+        selectedImg.style.marginRight = '0';
+      } else {
+        selectedImg.style.marginLeft = '0';
+        selectedImg.style.marginRight = 'auto';
+      }
+      selectedImg.setAttribute('data-align', align === 'center' ? 'center' : align === 'right' ? 'right' : 'left');
+      if (!sourceMode) source.value = editor.innerHTML;
+      positionResizeHandle();
+      const label = align === 'center' ? 'tengah' : align === 'right' ? 'kanan' : 'kiri';
+      setEditorStatus('Posisi gambar: ' + label + '.');
+    }
+
     editor.addEventListener('click', e => {
       const target = e.target;
       const img = target && target.closest ? target.closest('img') : null;
@@ -601,6 +630,7 @@
     });
     document.addEventListener('pointerdown', e => {
       if (e.target === resizeHandle || editor.contains(e.target)) return;
+      if (e.target.closest && e.target.closest('#editorToolbar')) return;
       selectImage(null);
     });
     document.getElementById('modal').addEventListener('scroll', positionResizeHandle, true);

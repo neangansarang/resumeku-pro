@@ -332,14 +332,15 @@ router.put('/projects/:id', (req, res) => {
   const { name, system_info, description, tech_stack, images, problem, solution, link } = req.body;
   const db = getDb();
   const current = db.prepare('SELECT images FROM projects WHERE id = ?').get(req.params.id);
+  if (!current) {
+    return res.status(404).json({ success: false, error: 'Project tidak ditemukan.' });
+  }
   const imageValue = projectImageValue(images);
   db.prepare('UPDATE projects SET name = ?, system_info = ?, description = ?, tech_stack = ?, images = ?, problem = ?, solution = ?, link = ? WHERE id = ?')
     .run(name, system_info || '', description || '', tech_stack || '', imageValue, problem || '', solution || '', link || '', req.params.id);
-  if (current) {
-    const kept = splitProjectImages(imageValue);
-    const removed = splitProjectImages(current.images).filter(p => !kept.includes(p));
-    removeProjectImageFiles(removed.join(','));
-  }
+  const kept = splitProjectImages(imageValue);
+  const removed = splitProjectImages(current.images).filter(p => !kept.includes(p));
+  removeProjectImageFiles(removed.join(','));
   syncJson();
   res.json({ success: true });
 });

@@ -44,6 +44,150 @@ function formatPeriod(item) {
   return item.year || '';
 }
 
+const MONTH_INDEX_ID = {
+  jan: 0, januari: 0,
+  feb: 1, februari: 1, peb: 1,
+  mar: 2, maret: 2,
+  apr: 3, april: 3,
+  mei: 4,
+  jun: 5, juni: 5,
+  jul: 6, juli: 6,
+  agu: 7, ags: 7, agustus: 7, aug: 7,
+  sep: 8, sept: 8, september: 8,
+  okt: 9, oktober: 9, oct: 9,
+  nov: 10, november: 10,
+  des: 11, desember: 11, dec: 11
+};
+
+function parseMonthYear(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const text = String(value).trim();
+  const full = text.match(/([A-Za-z]+)\s+(\d{4})/);
+  if (full) {
+    const month = MONTH_INDEX_ID[full[1].toLowerCase()];
+    if (month !== undefined) return { year: parseInt(full[2], 10), month };
+  }
+  const yearOnly = text.match(/(\d{4})/);
+  if (yearOnly) return { year: parseInt(yearOnly[1], 10), month: 0 };
+  return null;
+}
+
+function escapeCvHtml(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+/**
+ * Parse tanggal journal. Mendukung:
+ * - "16 Desember 2026" / "16 Dec 2026"
+ * - "2026-12-16"
+ * - dengan jam opsional: "16 Desember 2026 14:30", "2026-12-16T14:30"
+ * @returns {{date: Date, hasTime: boolean}|null}
+ */
+function parsePostDate(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const text = String(value).trim();
+
+  // Format ISO / numerik: 2026-12-16 [14:30]
+  const iso = text.match(/(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+  if (iso) {
+    const hasTime = iso[4] !== undefined;
+    const d = new Date(+iso[1], +iso[2] - 1, +iso[3], +(iso[4] || 0), +(iso[5] || 0), +(iso[6] || 0));
+    return isNaN(d.getTime()) ? null : { date: d, hasTime };
+  }
+
+  // Format Indonesia: 16 Desember 2026 [14:30]
+  const id = text.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})(?:[\s,]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+  if (id) {
+    const month = MONTH_INDEX_ID[id[2].toLowerCase()];
+    if (month !== undefined) {
+      const hasTime = id[4] !== undefined;
+      const d = new Date(+id[3], month, +id[1], +(id[4] || 0), +(id[5] || 0), +(id[6] || 0));
+      return isNaN(d.getTime()) ? null : { date: d, hasTime };
+    }
+  }
+
+  return null;
+}
+
+function formatPostDateID(parsed) {
+  if (!parsed || !parsed.date) return '';
+  const d = parsed.date;
+  const base = d.toLocaleDateString('id-ID', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+  });
+  if (!parsed.hasTime) return base;
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return `${base} ${hh}:${mm}`;
+}
+
+/**
+ * Hitung umur journal dalam bahasa Indonesia.
+ * Jika tanggal tidak punya jam, hitungan memakai selisih hari kalender agar
+ * tidak menampilkan jam yang menyesatkan.
+ */
+function formatTimeAgo(parsed, now = new Date()) {
+  if (!parsed || !parsed.date) return '';
+  const then = parsed.date;
+  const diffMs = now.getTime() - then.getTime();
+  if (diffMs < 0) return 'baru saja';
+
+  if (!parsed.hasTime) {
+    const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    const days = Math.round((startOfDay(now) - startOfDay(then)) / 86400000);
+    if (days <= 0) return 'hari ini';
+    if (days < 30) return `${days} hari lalu`;
+    const months = Math.floor(days / 30);
+    if (months < 12) return `${months} bulan lalu`;
+    return `${Math.floor(months / 12)} tahun lalu`;
+  }
+
+  const seconds = Math.floor(diffMs / 1000);
+  if (seconds < 10) return 'baru saja';
+  if (seconds < 60) return `${seconds} detik lalu`;
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return `${minutes} menit lalu`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} jam lalu`;
+  const days = Math.floor(hours / 24);
+  if (days < 30) return `${days} hari lalu`;
+  const months = Math.floor(days / 30);
+  if (months < 12) return `${months} bulan lalu`;
+  return `${Math.floor(months / 12)} tahun lalu`;
+}
+
+function formatDuration(start, end, fallbackPeriod) {
+  let startValue = start;
+  let endValue = end;
+
+  if ((!startValue || !endValue) && fallbackPeriod) {
+    const parts = String(fallbackPeriod).split(/\s*[-–—]\s*/);
+    if (!startValue) startValue = parts[0];
+    if (!endValue && parts.length > 1) endValue = parts[parts.length - 1];
+  }
+
+  const s = parseMonthYear(startValue);
+  if (!s) return '';
+
+  const isPresent = !endValue || /present|sekarang|now|current|saat ini/i.test(String(endValue));
+  const e = isPresent
+    ? (() => { const now = new Date(); return { year: now.getFullYear(), month: now.getMonth() }; })()
+    : parseMonthYear(endValue);
+  if (!e) return '';
+
+  const total = (e.year - s.year) * 12 + (e.month - s.month);
+  if (total <= 0) return '';
+
+  const years = Math.floor(total / 12);
+  const months = total % 12;
+  const parts = [];
+  if (years) parts.push(`${years} Tahun`);
+  if (months) parts.push(`${months} Bulan`);
+  return parts.join(' ');
+}
+
 function renderSidebar(data) {
   const sidebar = document.getElementById('cv-sidebar');
   const p = data.profile || {};
@@ -62,9 +206,20 @@ function renderSidebar(data) {
   if (c.phone || c.email || c.location || c.whatsapp || c.telegram) {
     html += `<div class="sidebar-section"><div class="sidebar-section-title">// Kontak</div>`;
     if (c.phone) html += `<div class="contact-item"><i class="fas fa-phone"></i> ${c.phone}</div>`;
-    if (c.whatsapp) html += `<div class="contact-item"><i class="fab fa-whatsapp"></i> ${c.whatsapp}</div>`;
-    if (c.telegram) html += `<div class="contact-item"><i class="fab fa-telegram"></i> ${c.telegram}</div>`;
-    if (c.email) html += `<div class="contact-item"><i class="fas fa-envelope"></i> ${c.email}</div>`;
+    if (c.whatsapp) {
+      const waUrl = /^https?:\/\//i.test(c.whatsapp) ? c.whatsapp : `https://${c.whatsapp}`;
+      html += `<a class="contact-item contact-link" href="${waUrl}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> ${c.whatsapp}</a>`;
+    }
+    if (c.telegram) {
+      const tg = String(c.telegram).trim();
+      const tgUrl = /^https?:\/\//i.test(tg)
+        ? tg
+        : /^@/.test(tg)
+          ? `https://t.me/${tg.slice(1)}`
+          : `https://t.me/${tg}`;
+      html += `<a class="contact-item contact-link" href="${tgUrl}" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram"></i> ${c.telegram}</a>`;
+    }
+    if (c.email) html += `<a class="contact-item contact-link" href="mailto:${c.email}"><i class="fas fa-envelope"></i> ${c.email}</a>`;
     if (c.location) html += `<div class="contact-item"><i class="fas fa-map-marker-alt"></i> ${c.location}</div>`;
     html += `</div>`;
   }
@@ -94,7 +249,7 @@ function renderSidebar(data) {
   if (sm.length) {
     html += `<div class="sidebar-section"><div class="sidebar-section-title">// Sosial Media</div><div class="social-grid">`;
     sm.forEach(s => {
-      html += `<div class="social-item"><i class="${s.icon || 'fas fa-link'}"></i> ${s.url.replace(/https?:\/\/(www\.)?/,'')}</div>`;
+      html += `<a class="social-item" href="${s.url}" target="_blank" rel="noopener noreferrer"><i class="${s.icon || 'fas fa-link'}"></i> ${s.url.replace(/https?:\/\/(www\.)?/,'')}</a>`;
     });
     html += `</div></div>`;
   }
@@ -149,16 +304,18 @@ function renderMain(data) {
     html += `<div><div class="main-section-title">// Pengalaman Kerja</div>`;
     exps.forEach((e, i) => {
       const isPresent = e.period_end === 'Present';
+      const periodText = e.period || (e.period_start ? e.period_start + (e.period_end ? ' – ' + e.period_end : '') : '');
+      const duration = formatDuration(e.period_start, e.period_end, periodText);
       html += `<div class="exp-item${isPresent ? ' expanded' : ''}">
         <div class="exp-header" onclick="toggleExp(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleExp(this);}">
           <div class="exp-role">${e.role}</div>
           <div class="exp-right">
             ${isPresent ? '<div class="exp-badge">ACTIVE</div>' : ''}
-            <div class="exp-period">${e.period || (e.period_start ? e.period_start + (e.period_end ? ' – ' + e.period_end : '') : '')}</div>
+            <div class="exp-period">${periodText}</div>
             <div class="exp-toggle"><i class="fas fa-chevron-${isPresent ? 'up' : 'down'}"></i></div>
           </div>
         </div>
-        <div class="exp-company">${e.company}</div>
+        <div class="exp-company">${e.company}${duration ? ` - ${duration}` : ''}</div>
         <div class="exp-detail">`;
       if (e.job_desk && e.job_desk.length) {
         html += `<div class="exp-sub-title">Responsibilities</div>
@@ -222,15 +379,8 @@ function renderMain(data) {
   main.innerHTML = html;
 }
 
-function renderRight(data) {
-  const right = document.getElementById('cv-right');
-  const awards = data.awards || [];
-  awardsData = awards;
-
-  if (!awards.length) {
-    right.innerHTML = '';
-    return;
-  }
+function renderAwardsCard(awards) {
+  if (!awards.length) return '';
 
   let html = `<div class="right-section"><div class="right-section-title">// Penghargaan & Sertifikasi</div>`;
   awards.forEach((a, i) => {
@@ -247,9 +397,64 @@ function renderRight(data) {
       </div>
     </div>`;
   });
-  html += `</div>`;
+  return html + `</div>`;
+}
 
-  right.innerHTML = html;
+function renderLatestJournalCard(posts) {
+  if (!posts.length) return '';
+
+  let html = `<div class="right-section latest-journal">
+    <div class="right-section-title">// Latest Post Journal</div>
+    <div class="latest-journal-list">`;
+  posts.forEach(({ post, parsed }) => {
+    const timeAgo = formatTimeAgo(parsed);
+    const fullDate = formatPostDateID(parsed) || post.date || '';
+    const hasId = post.id !== null && post.id !== undefined && post.id !== '';
+    const actionAttrs = hasId
+      ? ` role="button" tabindex="0" data-post-id="${escapeCvHtml(String(post.id))}" aria-label="Buka artikel: ${escapeCvHtml(post.title || 'Tanpa Judul')}" onclick="openPostById('blog', this.dataset.postId)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPostById('blog', this.dataset.postId);}"`
+      : '';
+    html += `<div class="latest-journal-item${hasId ? ' is-clickable' : ''}"${actionAttrs}>
+      <div class="latest-journal-body">
+        <div class="latest-journal-title">${escapeCvHtml(post.title || 'Tanpa Judul')}</div>
+        <div class="latest-journal-meta">
+          ${post.category ? `<span class="latest-journal-category">${escapeCvHtml(post.category)}</span>` : ''}
+          ${timeAgo || post.date ? `<span class="latest-journal-time" title="${escapeCvHtml(fullDate)}">${escapeCvHtml(timeAgo || post.date)}</span>` : ''}
+        </div>
+      </div>
+      ${hasId ? '<i class="fas fa-chevron-right latest-journal-arrow" aria-hidden="true"></i>' : ''}
+    </div>`;
+  });
+  return html + `</div></div>`;
+}
+
+function renderRight(data) {
+  const right = document.getElementById('cv-right');
+  const journal = document.getElementById('cv-journal');
+  const awards = data.awards || [];
+  awardsData = awards;
+  if (!right && !journal) return;
+
+  const latestPosts = (Array.isArray(data.posts) ? data.posts : [])
+    .map(post => ({ post, parsed: parsePostDate(post.date) }))
+    .sort((a, b) => {
+      const aTime = a.parsed ? a.parsed.date.getTime() : -Infinity;
+      const bTime = b.parsed ? b.parsed.date.getTime() : -Infinity;
+      if (bTime !== aTime) return bTime - aTime;
+      return (Number(b.post.id) || 0) - (Number(a.post.id) || 0);
+    })
+    .slice(0, 10);
+
+  if (right) {
+    const awardsHtml = renderAwardsCard(awards);
+    right.innerHTML = awardsHtml;
+    right.classList.toggle('is-empty', !awardsHtml);
+  }
+
+  if (journal) {
+    const journalHtml = renderLatestJournalCard(latestPosts);
+    journal.innerHTML = journalHtml;
+    journal.classList.toggle('is-empty', !journalHtml);
+  }
 }
 
 /* ── AWARD ATTACHMENT MODAL ── */
@@ -353,6 +558,17 @@ function buildProjectCarousel(urls, name) {
   const img = document.createElement('img');
   img.className = 'project-carousel-image';
   img.alt = name || 'Gambar proyek';
+  img.tabIndex = 0;
+  img.setAttribute('role', 'button');
+  img.setAttribute('aria-label', 'Perbesar gambar proyek');
+  img.title = 'Klik untuk memperbesar';
+  img.onclick = () => openProjectImageLightbox();
+  img.onkeydown = e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openProjectImageLightbox();
+    }
+  };
   frame.appendChild(img);
 
   if (urls.length > 1) {
@@ -392,6 +608,17 @@ function buildProjectCarousel(urls, name) {
     wrap.appendChild(dots);
   }
   return wrap;
+}
+
+function openProjectImageLightbox() {
+  if (!projectCarousel.images.length || typeof openImageLightboxGallery !== 'function') return;
+  const titleEl = document.getElementById('project-modal-title');
+  const name = (titleEl && titleEl.textContent) || 'Gambar proyek';
+  const items = projectCarousel.images.map((src, i) => ({
+    src,
+    alt: `${name} - gambar ${i + 1}`
+  }));
+  openImageLightboxGallery(items, projectCarousel.index, index => projectCarouselGo(index));
 }
 
 function renderProjectCarousel() {
@@ -483,6 +710,9 @@ function closeProjectModal() {
 }
 
 document.addEventListener('keydown', e => {
+  // Saat lightbox terbuka, biarkan lightbox yang menangani Escape dan panah.
+  const lightbox = document.getElementById('image-lightbox');
+  if (lightbox && !lightbox.classList.contains('hidden')) return;
   if (e.key === 'Escape') { closeAwardModal(); closeProjectModal(); }
   const projectOpen = !document.getElementById('project-modal').classList.contains('hidden');
   if (projectOpen && e.key === 'ArrowLeft') projectCarouselStep(-1);
