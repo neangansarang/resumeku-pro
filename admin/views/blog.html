@@ -400,6 +400,8 @@
       document.getElementById('modal').classList.remove('hidden');
       const form = document.getElementById('itemForm');
       form.reset();
+      // Hidden input tidak ikut di-reset oleh form.reset(), jadi kosongkan manual.
+      form.querySelector('[name="id"]').value = '';
       buildParentOptions(data ? data.id : null);
       document.getElementById('modalTitle').textContent = data ? 'Edit Artikel' : (presetParentId ? 'Tambah Sub Tulisan' : 'Tambah Artikel');
       document.getElementById('btnUpdate').classList.toggle('hidden', !data);

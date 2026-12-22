@@ -117,6 +117,8 @@
       document.getElementById('modal').classList.remove('hidden');
       const form = document.getElementById('itemForm');
       form.reset();
+      // Hidden input tidak ikut di-reset oleh form.reset(), jadi kosongkan manual.
+      form.querySelector('[name="id"]').value = '';
       document.getElementById('modalTitle').textContent = data ? 'Edit Skill' : 'Tambah Skill';
       if (data) {
         form.querySelector('[name="id"]').value = data.id;

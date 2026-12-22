@@ -558,6 +558,17 @@ function buildProjectCarousel(urls, name) {
   const img = document.createElement('img');
   img.className = 'project-carousel-image';
   img.alt = name || 'Gambar proyek';
+  img.tabIndex = 0;
+  img.setAttribute('role', 'button');
+  img.setAttribute('aria-label', 'Perbesar gambar proyek');
+  img.title = 'Klik untuk memperbesar';
+  img.onclick = () => openProjectImageLightbox();
+  img.onkeydown = e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openProjectImageLightbox();
+    }
+  };
   frame.appendChild(img);
 
   if (urls.length > 1) {
@@ -597,6 +608,17 @@ function buildProjectCarousel(urls, name) {
     wrap.appendChild(dots);
   }
   return wrap;
+}
+
+function openProjectImageLightbox() {
+  if (!projectCarousel.images.length || typeof openImageLightboxGallery !== 'function') return;
+  const titleEl = document.getElementById('project-modal-title');
+  const name = (titleEl && titleEl.textContent) || 'Gambar proyek';
+  const items = projectCarousel.images.map((src, i) => ({
+    src,
+    alt: `${name} - gambar ${i + 1}`
+  }));
+  openImageLightboxGallery(items, projectCarousel.index, index => projectCarouselGo(index));
 }
 
 function renderProjectCarousel() {
@@ -688,6 +710,9 @@ function closeProjectModal() {
 }
 
 document.addEventListener('keydown', e => {
+  // Saat lightbox terbuka, biarkan lightbox yang menangani Escape dan panah.
+  const lightbox = document.getElementById('image-lightbox');
+  if (lightbox && !lightbox.classList.contains('hidden')) return;
   if (e.key === 'Escape') { closeAwardModal(); closeProjectModal(); }
   const projectOpen = !document.getElementById('project-modal').classList.contains('hidden');
   if (projectOpen && e.key === 'ArrowLeft') projectCarouselStep(-1);
