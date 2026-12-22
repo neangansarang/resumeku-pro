@@ -133,8 +133,8 @@
 
   /* ── BOOK WRAPPER ── */
   .cv-card {
-    width: 880px;
-    flex-shrink: 0;
+    width: 100%;
+    min-width: 0;
     background: var(--white);
     border-radius: 8px 8px 6px 8px;
     box-shadow: var(--shadow);
@@ -147,19 +147,21 @@
 
 
   .book-wrapper {
-    display: flex;
+    display: grid;
+    grid-template-columns: 6fr 4fr;
     gap: 28px;
     margin: 0 0px;
     position: relative;
+    align-items: start;
   }
 
   .cv-right-column {
-    flex: 1;
+    width: 100%;
     min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 20px;
-    align-self: flex-start;
+    align-self: start;
   }
 
   .cv-card-right {
@@ -266,7 +268,6 @@
     margin: 0 -8px;
     border-bottom: 1px solid var(--stone-200);
     border-radius: 6px;
-    transition: background .2s;
   }
   .latest-journal-item:first-child { padding-top: 0; }
   .latest-journal-item:last-child {
@@ -274,8 +275,6 @@
     border-bottom: none;
   }
   .latest-journal-item.is-clickable { cursor: pointer; }
-  .latest-journal-item.is-clickable:hover { background: var(--stone-50); }
-  .latest-journal-item.is-clickable:hover .latest-journal-title { color: var(--sage); }
   .latest-journal-item.is-clickable:focus-visible {
     outline: 2px solid var(--sage);
     outline-offset: 2px;
@@ -316,11 +315,6 @@
     flex-shrink: 0;
     font-size: 9px;
     color: var(--stone-400);
-    transition: transform .2s, color .2s;
-  }
-  .latest-journal-item.is-clickable:hover .latest-journal-arrow {
-    transform: translateX(2px);
-    color: var(--sage);
   }
 
   .interest-tags {
@@ -869,8 +863,8 @@
 
   @media (max-width: 1550px) {
     body { --body-pad-x: 100px; }
-    .book-wrapper { flex-wrap: wrap; gap: 20px; }
-    .cv-card { width: 100%; flex-shrink: 1; }
+    .book-wrapper { grid-template-columns: 1fr; gap: 20px; }
+    .cv-card { width: 100%; }
     .cv-right-column { width: 100%; }
     .cv-card-right { width: 100%; }
   }
